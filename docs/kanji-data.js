@@ -4097,7 +4097,7 @@ const URARA_KANJI = [
   },
   {
     "char": "持",
-    "level": "N2",
+    "level": "N4",
     "korean": "가질 지",
     "meaning": "가지다, 지니다",
     "on": [
@@ -4814,6 +4814,1836 @@ const URARA_KANJI = [
         "word": "耳元",
         "reading": "みみもと",
         "meaning": "귓가"
+      }
+    ]
+  },
+  {
+    "char": "同",
+    "level": "N4",
+    "korean": "한가지 동",
+    "meaning": "같다, 함께",
+    "on": [
+      "どう"
+    ],
+    "kun": [
+      "おな.じ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "どう",
+        "word": "同時",
+        "reading": "どうじ",
+        "meaning": "동시에"
+      },
+      {
+        "type": "k",
+        "key": "おな",
+        "word": "同じ",
+        "reading": "おなじ",
+        "meaning": "같다"
+      }
+    ]
+  },
+  {
+    "char": "事",
+    "level": "N4",
+    "korean": "일 사",
+    "meaning": "일, 사건",
+    "on": [
+      "じ",
+      "ず"
+    ],
+    "kun": [
+      "こと"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "じ",
+        "word": "仕事",
+        "reading": "しごと",
+        "meaning": "일"
+      },
+      {
+        "type": "o",
+        "key": "じ",
+        "word": "事故",
+        "reading": "じこ",
+        "meaning": "사고"
+      },
+      {
+        "type": "k",
+        "key": "こと",
+        "word": "事",
+        "reading": "こと",
+        "meaning": "일, 사항"
+      }
+    ]
+  },
+  {
+    "char": "自",
+    "level": "N4",
+    "korean": "스스로 자",
+    "meaning": "스스로, 자기",
+    "on": [
+      "じ",
+      "し"
+    ],
+    "kun": [
+      "みずか.ら"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "じ",
+        "word": "自分",
+        "reading": "じぶん",
+        "meaning": "자기 자신"
+      },
+      {
+        "type": "o",
+        "key": "し",
+        "word": "自然",
+        "reading": "しぜん",
+        "meaning": "자연"
+      },
+      {
+        "type": "k",
+        "key": "みずか",
+        "word": "自ら",
+        "reading": "みずから",
+        "meaning": "스스로"
+      }
+    ]
+  },
+  {
+    "char": "民",
+    "level": "N4",
+    "korean": "백성 민",
+    "meaning": "백성, 국민",
+    "on": [
+      "みん"
+    ],
+    "kun": [
+      "たみ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "みん",
+        "word": "国民",
+        "reading": "こくみん",
+        "meaning": "국민"
+      },
+      {
+        "type": "o",
+        "key": "みん",
+        "word": "市民",
+        "reading": "しみん",
+        "meaning": "시민"
+      },
+      {
+        "type": "k",
+        "key": "たみ",
+        "word": "民",
+        "reading": "たみ",
+        "meaning": "백성"
+      }
+    ]
+  },
+  {
+    "char": "発",
+    "level": "N4",
+    "korean": "필 발",
+    "meaning": "출발하다, 일으키다",
+    "on": [
+      "はつ",
+      "ほつ"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "はつ",
+        "word": "発音",
+        "reading": "はつおん",
+        "meaning": "발음"
+      },
+      {
+        "type": "o",
+        "key": "はつ",
+        "word": "出発",
+        "reading": "しゅっぱつ",
+        "meaning": "출발"
+      },
+      {
+        "type": "o",
+        "key": "ほつ",
+        "word": "発作",
+        "reading": "ほっさ",
+        "meaning": "발작"
+      }
+    ]
+  },
+  {
+    "char": "者",
+    "level": "N4",
+    "korean": "놈 자",
+    "meaning": "사람, ~하는 사람",
+    "on": [
+      "しゃ"
+    ],
+    "kun": [
+      "もの"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しゃ",
+        "word": "医者",
+        "reading": "いしゃ",
+        "meaning": "의사"
+      },
+      {
+        "type": "o",
+        "key": "しゃ",
+        "word": "記者",
+        "reading": "きしゃ",
+        "meaning": "기자"
+      },
+      {
+        "type": "k",
+        "key": "もの",
+        "word": "若者",
+        "reading": "わかもの",
+        "meaning": "젊은이"
+      }
+    ]
+  },
+  {
+    "char": "地",
+    "level": "N4",
+    "korean": "땅 지",
+    "meaning": "땅, 지역",
+    "on": [
+      "ち",
+      "じ"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ち",
+        "word": "地図",
+        "reading": "ちず",
+        "meaning": "지도"
+      },
+      {
+        "type": "o",
+        "key": "ち",
+        "word": "地下鉄",
+        "reading": "ちかてつ",
+        "meaning": "지하철"
+      },
+      {
+        "type": "o",
+        "key": "じ",
+        "word": "地震",
+        "reading": "じしん",
+        "meaning": "지진"
+      }
+    ]
+  },
+  {
+    "char": "合",
+    "level": "N4",
+    "korean": "합할 합",
+    "meaning": "맞다, 합치다",
+    "on": [
+      "ごう",
+      "がっ",
+      "かっ"
+    ],
+    "kun": [
+      "あ.う",
+      "あ.わす",
+      "あ.わせる"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ごう",
+        "word": "合計",
+        "reading": "ごうけい",
+        "meaning": "합계"
+      },
+      {
+        "type": "o",
+        "key": "がっ",
+        "word": "合唱",
+        "reading": "がっしょう",
+        "meaning": "합창"
+      },
+      {
+        "type": "o",
+        "key": "かっ",
+        "word": "合戦",
+        "reading": "かっせん",
+        "meaning": "싸움"
+      },
+      {
+        "type": "k",
+        "key": "あ",
+        "word": "合う",
+        "reading": "あう",
+        "meaning": "맞다"
+      },
+      {
+        "type": "k",
+        "key": "あ",
+        "word": "合わせる",
+        "reading": "あわせる",
+        "meaning": "맞추다"
+      }
+    ]
+  },
+  {
+    "char": "市",
+    "level": "N4",
+    "korean": "저자 시",
+    "meaning": "도시, 시장",
+    "on": [
+      "し"
+    ],
+    "kun": [
+      "いち"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "し",
+        "word": "市民",
+        "reading": "しみん",
+        "meaning": "시민"
+      },
+      {
+        "type": "o",
+        "key": "し",
+        "word": "市役所",
+        "reading": "しやくしょ",
+        "meaning": "시청"
+      },
+      {
+        "type": "k",
+        "key": "いち",
+        "word": "市",
+        "reading": "いち",
+        "meaning": "시장"
+      }
+    ]
+  },
+  {
+    "char": "業",
+    "level": "N4",
+    "korean": "업 업",
+    "meaning": "일, 직업, 기술",
+    "on": [
+      "ぎょう",
+      "ごう"
+    ],
+    "kun": [
+      "わざ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ぎょう",
+        "word": "授業",
+        "reading": "じゅぎょう",
+        "meaning": "수업"
+      },
+      {
+        "type": "o",
+        "key": "ごう",
+        "word": "業",
+        "reading": "ごう",
+        "meaning": "업, 업보"
+      },
+      {
+        "type": "k",
+        "key": "わざ",
+        "word": "業",
+        "reading": "わざ",
+        "meaning": "기예"
+      }
+    ]
+  },
+  {
+    "char": "方",
+    "level": "N4",
+    "korean": "모 방",
+    "meaning": "방향, 방법, 사람",
+    "on": [
+      "ほう"
+    ],
+    "kun": [
+      "かた"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ほう",
+        "word": "方法",
+        "reading": "ほうほう",
+        "meaning": "방법"
+      },
+      {
+        "type": "o",
+        "key": "ほう",
+        "word": "方向",
+        "reading": "ほうこう",
+        "meaning": "방향"
+      },
+      {
+        "type": "k",
+        "key": "かた",
+        "word": "方",
+        "reading": "かた",
+        "meaning": "분"
+      },
+      {
+        "type": "k",
+        "key": "かた",
+        "word": "読み方",
+        "reading": "よみかた",
+        "meaning": "읽는 법"
+      }
+    ]
+  },
+  {
+    "char": "回",
+    "level": "N4",
+    "korean": "돌 회",
+    "meaning": "돌다, 횟수",
+    "on": [
+      "かい",
+      "え"
+    ],
+    "kun": [
+      "まわ.る",
+      "まわ.す"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "かい",
+        "word": "今回",
+        "reading": "こんかい",
+        "meaning": "이번"
+      },
+      {
+        "type": "o",
+        "key": "かい",
+        "word": "回数",
+        "reading": "かいすう",
+        "meaning": "횟수"
+      },
+      {
+        "type": "k",
+        "key": "まわ",
+        "word": "回る",
+        "reading": "まわる",
+        "meaning": "돌다"
+      },
+      {
+        "type": "k",
+        "key": "まわ",
+        "word": "回す",
+        "reading": "まわす",
+        "meaning": "돌리다"
+      }
+    ]
+  },
+  {
+    "char": "場",
+    "level": "N4",
+    "korean": "마당 장",
+    "meaning": "장소, 상황",
+    "on": [
+      "じょう"
+    ],
+    "kun": [
+      "ば"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "じょう",
+        "word": "工場",
+        "reading": "こうじょう",
+        "meaning": "공장"
+      },
+      {
+        "type": "o",
+        "key": "じょう",
+        "word": "会場",
+        "reading": "かいじょう",
+        "meaning": "회장, 행사장"
+      },
+      {
+        "type": "k",
+        "key": "ば",
+        "word": "場所",
+        "reading": "ばしょ",
+        "meaning": "장소"
+      },
+      {
+        "type": "k",
+        "key": "ば",
+        "word": "場合",
+        "reading": "ばあい",
+        "meaning": "경우"
+      }
+    ]
+  },
+  {
+    "char": "員",
+    "level": "N4",
+    "korean": "인원 원",
+    "meaning": "구성원, 직원",
+    "on": [
+      "いん"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "いん",
+        "word": "店員",
+        "reading": "てんいん",
+        "meaning": "점원"
+      },
+      {
+        "type": "o",
+        "key": "いん",
+        "word": "会社員",
+        "reading": "かいしゃいん",
+        "meaning": "회사원"
+      },
+      {
+        "type": "o",
+        "key": "いん",
+        "word": "駅員",
+        "reading": "えきいん",
+        "meaning": "역무원"
+      }
+    ]
+  },
+  {
+    "char": "開",
+    "level": "N4",
+    "korean": "열 개",
+    "meaning": "열다, 열리다",
+    "on": [
+      "かい"
+    ],
+    "kun": [
+      "ひら.く",
+      "ひら.ける",
+      "あ.く",
+      "あ.ける"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "かい",
+        "word": "開始",
+        "reading": "かいし",
+        "meaning": "개시"
+      },
+      {
+        "type": "o",
+        "key": "かい",
+        "word": "開店",
+        "reading": "かいてん",
+        "meaning": "개점"
+      },
+      {
+        "type": "k",
+        "key": "ひら",
+        "word": "開く",
+        "reading": "ひらく",
+        "meaning": "열다"
+      },
+      {
+        "type": "k",
+        "key": "あ",
+        "word": "開く",
+        "reading": "あく",
+        "meaning": "열리다"
+      },
+      {
+        "type": "k",
+        "key": "あ",
+        "word": "開ける",
+        "reading": "あける",
+        "meaning": "열다"
+      }
+    ]
+  },
+  {
+    "char": "力",
+    "level": "N4",
+    "korean": "힘 력",
+    "meaning": "힘, 능력",
+    "on": [
+      "りょく",
+      "りき"
+    ],
+    "kun": [
+      "ちから"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "りょく",
+        "word": "能力",
+        "reading": "のうりょく",
+        "meaning": "능력"
+      },
+      {
+        "type": "o",
+        "key": "りょく",
+        "word": "努力",
+        "reading": "どりょく",
+        "meaning": "노력"
+      },
+      {
+        "type": "o",
+        "key": "りき",
+        "word": "力士",
+        "reading": "りきし",
+        "meaning": "스모 선수"
+      },
+      {
+        "type": "k",
+        "key": "ちから",
+        "word": "力",
+        "reading": "ちから",
+        "meaning": "힘"
+      }
+    ]
+  },
+  {
+    "char": "問",
+    "level": "N4",
+    "korean": "물을 문",
+    "meaning": "묻다, 질문",
+    "on": [
+      "もん"
+    ],
+    "kun": [
+      "と.う",
+      "と.い"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "もん",
+        "word": "質問",
+        "reading": "しつもん",
+        "meaning": "질문"
+      },
+      {
+        "type": "o",
+        "key": "もん",
+        "word": "問題",
+        "reading": "もんだい",
+        "meaning": "문제"
+      },
+      {
+        "type": "k",
+        "key": "と",
+        "word": "問う",
+        "reading": "とう",
+        "meaning": "묻다"
+      },
+      {
+        "type": "k",
+        "key": "と",
+        "word": "問い",
+        "reading": "とい",
+        "meaning": "질문"
+      }
+    ]
+  },
+  {
+    "char": "代",
+    "level": "N4",
+    "korean": "대신할 대",
+    "meaning": "대신하다, 시대, 대금",
+    "on": [
+      "だい",
+      "たい"
+    ],
+    "kun": [
+      "か.わる",
+      "か.える",
+      "よ",
+      "しろ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "だい",
+        "word": "時代",
+        "reading": "じだい",
+        "meaning": "시대"
+      },
+      {
+        "type": "o",
+        "key": "だい",
+        "word": "代金",
+        "reading": "だいきん",
+        "meaning": "대금"
+      },
+      {
+        "type": "o",
+        "key": "たい",
+        "word": "交代",
+        "reading": "こうたい",
+        "meaning": "교대"
+      },
+      {
+        "type": "k",
+        "key": "か",
+        "word": "代わる",
+        "reading": "かわる",
+        "meaning": "대신하다"
+      },
+      {
+        "type": "k",
+        "key": "か",
+        "word": "代える",
+        "reading": "かえる",
+        "meaning": "대체하다"
+      }
+    ]
+  },
+  {
+    "char": "動",
+    "level": "N4",
+    "korean": "움직일 동",
+    "meaning": "움직이다",
+    "on": [
+      "どう"
+    ],
+    "kun": [
+      "うご.く",
+      "うご.かす"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "どう",
+        "word": "動物",
+        "reading": "どうぶつ",
+        "meaning": "동물"
+      },
+      {
+        "type": "o",
+        "key": "どう",
+        "word": "運動",
+        "reading": "うんどう",
+        "meaning": "운동"
+      },
+      {
+        "type": "k",
+        "key": "うご",
+        "word": "動く",
+        "reading": "うごく",
+        "meaning": "움직이다"
+      },
+      {
+        "type": "k",
+        "key": "うご",
+        "word": "動かす",
+        "reading": "うごかす",
+        "meaning": "움직이게 하다"
+      }
+    ]
+  },
+  {
+    "char": "京",
+    "level": "N4",
+    "korean": "서울 경",
+    "meaning": "수도",
+    "on": [
+      "きょう",
+      "けい"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "きょう",
+        "word": "東京",
+        "reading": "とうきょう",
+        "meaning": "도쿄"
+      },
+      {
+        "type": "o",
+        "key": "きょう",
+        "word": "京都",
+        "reading": "きょうと",
+        "meaning": "교토"
+      },
+      {
+        "type": "o",
+        "key": "けい",
+        "word": "京浜",
+        "reading": "けいひん",
+        "meaning": "도쿄·요코하마 지역"
+      },
+      {
+        "type": "o",
+        "key": "きょう",
+        "word": "上京",
+        "reading": "じょうきょう",
+        "meaning": "상경하다, 도쿄로 가다"
+      },
+      {
+        "type": "o",
+        "key": "きょう",
+        "word": "帰京",
+        "reading": "ききょう",
+        "meaning": "도쿄로 돌아가다"
+      }
+    ]
+  },
+  {
+    "char": "通",
+    "level": "N4",
+    "korean": "통할 통",
+    "meaning": "통하다, 다니다",
+    "on": [
+      "つう",
+      "つ"
+    ],
+    "kun": [
+      "とお.る",
+      "とお.す",
+      "かよ.う"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "つう",
+        "word": "交通",
+        "reading": "こうつう",
+        "meaning": "교통"
+      },
+      {
+        "type": "o",
+        "key": "つう",
+        "word": "通勤",
+        "reading": "つうきん",
+        "meaning": "통근"
+      },
+      {
+        "type": "k",
+        "key": "とお",
+        "word": "通る",
+        "reading": "とおる",
+        "meaning": "지나다"
+      },
+      {
+        "type": "k",
+        "key": "かよ",
+        "word": "通う",
+        "reading": "かよう",
+        "meaning": "다니다"
+      }
+    ]
+  },
+  {
+    "char": "理",
+    "level": "N4",
+    "korean": "다스릴 리",
+    "meaning": "이치, 원리",
+    "on": [
+      "り"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "り",
+        "word": "理由",
+        "reading": "りゆう",
+        "meaning": "이유"
+      },
+      {
+        "type": "o",
+        "key": "り",
+        "word": "料理",
+        "reading": "りょうり",
+        "meaning": "요리"
+      },
+      {
+        "type": "o",
+        "key": "り",
+        "word": "理解",
+        "reading": "りかい",
+        "meaning": "이해"
+      }
+    ]
+  },
+  {
+    "char": "体",
+    "level": "N4",
+    "korean": "몸 체",
+    "meaning": "몸, 형태",
+    "on": [
+      "たい",
+      "てい"
+    ],
+    "kun": [
+      "からだ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "たい",
+        "word": "体重",
+        "reading": "たいじゅう",
+        "meaning": "체중"
+      },
+      {
+        "type": "o",
+        "key": "たい",
+        "word": "体育",
+        "reading": "たいいく",
+        "meaning": "체육"
+      },
+      {
+        "type": "o",
+        "key": "てい",
+        "word": "体裁",
+        "reading": "ていさい",
+        "meaning": "겉모양"
+      },
+      {
+        "type": "k",
+        "key": "からだ",
+        "word": "体",
+        "reading": "からだ",
+        "meaning": "몸"
+      }
+    ]
+  },
+  {
+    "char": "田",
+    "level": "N4",
+    "korean": "밭 전",
+    "meaning": "논",
+    "on": [
+      "でん"
+    ],
+    "kun": [
+      "た"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "でん",
+        "word": "水田",
+        "reading": "すいでん",
+        "meaning": "논"
+      },
+      {
+        "type": "k",
+        "key": "た",
+        "word": "田",
+        "reading": "た",
+        "meaning": "논"
+      }
+    ]
+  },
+  {
+    "char": "主",
+    "level": "N4",
+    "korean": "주인 주",
+    "meaning": "주인, 주요하다",
+    "on": [
+      "しゅ",
+      "す"
+    ],
+    "kun": [
+      "ぬし",
+      "おも"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しゅ",
+        "word": "主人",
+        "reading": "しゅじん",
+        "meaning": "주인, 남편"
+      },
+      {
+        "type": "o",
+        "key": "しゅ",
+        "word": "主題",
+        "reading": "しゅだい",
+        "meaning": "주제"
+      },
+      {
+        "type": "k",
+        "key": "ぬし",
+        "word": "持ち主",
+        "reading": "もちぬし",
+        "meaning": "소유자"
+      },
+      {
+        "type": "k",
+        "key": "おも",
+        "word": "主な",
+        "reading": "おもな",
+        "meaning": "주된"
+      }
+    ]
+  },
+  {
+    "char": "題",
+    "level": "N4",
+    "korean": "제목 제",
+    "meaning": "제목, 문제",
+    "on": [
+      "だい"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "だい",
+        "word": "問題",
+        "reading": "もんだい",
+        "meaning": "문제"
+      },
+      {
+        "type": "o",
+        "key": "だい",
+        "word": "宿題",
+        "reading": "しゅくだい",
+        "meaning": "숙제"
+      },
+      {
+        "type": "o",
+        "key": "だい",
+        "word": "題名",
+        "reading": "だいめい",
+        "meaning": "제목"
+      }
+    ]
+  },
+  {
+    "char": "首",
+    "level": "N4",
+    "korean": "머리 수",
+    "meaning": "목, 우두머리",
+    "on": [
+      "しゅ"
+    ],
+    "kun": [
+      "くび"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しゅ",
+        "word": "首都",
+        "reading": "しゅと",
+        "meaning": "수도"
+      },
+      {
+        "type": "o",
+        "key": "しゅ",
+        "word": "首相",
+        "reading": "しゅしょう",
+        "meaning": "총리"
+      },
+      {
+        "type": "k",
+        "key": "くび",
+        "word": "首",
+        "reading": "くび",
+        "meaning": "목"
+      }
+    ]
+  },
+  {
+    "char": "意",
+    "level": "N4",
+    "korean": "뜻 의",
+    "meaning": "뜻, 생각",
+    "on": [
+      "い"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "い",
+        "word": "意味",
+        "reading": "いみ",
+        "meaning": "의미"
+      },
+      {
+        "type": "o",
+        "key": "い",
+        "word": "意見",
+        "reading": "いけん",
+        "meaning": "의견"
+      },
+      {
+        "type": "o",
+        "key": "い",
+        "word": "注意",
+        "reading": "ちゅうい",
+        "meaning": "주의"
+      }
+    ]
+  },
+  {
+    "char": "不",
+    "level": "N4",
+    "korean": "아닐 불",
+    "meaning": "아니다, 부정",
+    "on": [
+      "ふ",
+      "ぶ"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ふ",
+        "word": "不便",
+        "reading": "ふべん",
+        "meaning": "불편함"
+      },
+      {
+        "type": "o",
+        "key": "ふ",
+        "word": "不足",
+        "reading": "ふそく",
+        "meaning": "부족"
+      },
+      {
+        "type": "o",
+        "key": "ぶ",
+        "word": "不器用",
+        "reading": "ぶきよう",
+        "meaning": "서투름"
+      }
+    ]
+  },
+  {
+    "char": "作",
+    "level": "N4",
+    "korean": "지을 작",
+    "meaning": "만들다, 작품",
+    "on": [
+      "さく",
+      "さ"
+    ],
+    "kun": [
+      "つく.る"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "さく",
+        "word": "作文",
+        "reading": "さくぶん",
+        "meaning": "작문"
+      },
+      {
+        "type": "o",
+        "key": "さく",
+        "word": "作品",
+        "reading": "さくひん",
+        "meaning": "작품"
+      },
+      {
+        "type": "o",
+        "key": "さ",
+        "word": "作業",
+        "reading": "さぎょう",
+        "meaning": "작업"
+      },
+      {
+        "type": "k",
+        "key": "つく",
+        "word": "作る",
+        "reading": "つくる",
+        "meaning": "만들다"
+      }
+    ]
+  },
+  {
+    "char": "用",
+    "level": "N4",
+    "korean": "쓸 용",
+    "meaning": "쓰다, 용도",
+    "on": [
+      "よう"
+    ],
+    "kun": [
+      "もち.いる"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "よう",
+        "word": "用事",
+        "reading": "ようじ",
+        "meaning": "볼일"
+      },
+      {
+        "type": "o",
+        "key": "よう",
+        "word": "利用",
+        "reading": "りよう",
+        "meaning": "이용"
+      },
+      {
+        "type": "k",
+        "key": "もち",
+        "word": "用いる",
+        "reading": "もちいる",
+        "meaning": "사용하다"
+      }
+    ]
+  },
+  {
+    "char": "度",
+    "level": "N4",
+    "korean": "법도 도",
+    "meaning": "정도, 횟수",
+    "on": [
+      "ど",
+      "と",
+      "たく"
+    ],
+    "kun": [
+      "たび"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ど",
+        "word": "温度",
+        "reading": "おんど",
+        "meaning": "온도"
+      },
+      {
+        "type": "o",
+        "key": "ど",
+        "word": "今度",
+        "reading": "こんど",
+        "meaning": "이번, 다음번"
+      },
+      {
+        "type": "k",
+        "key": "たび",
+        "word": "度々",
+        "reading": "たびたび",
+        "meaning": "자주"
+      },
+      {
+        "type": "o",
+        "key": "と",
+        "word": "法度",
+        "reading": "はっと",
+        "meaning": "법도, 금지 규정"
+      }
+    ]
+  },
+  {
+    "char": "野",
+    "level": "N4",
+    "korean": "들 야",
+    "meaning": "들, 영역",
+    "on": [
+      "や"
+    ],
+    "kun": [
+      "の"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "や",
+        "word": "野菜",
+        "reading": "やさい",
+        "meaning": "채소"
+      },
+      {
+        "type": "o",
+        "key": "や",
+        "word": "分野",
+        "reading": "ぶんや",
+        "meaning": "분야"
+      },
+      {
+        "type": "k",
+        "key": "の",
+        "word": "野原",
+        "reading": "のはら",
+        "meaning": "들판"
+      }
+    ]
+  },
+  {
+    "char": "都",
+    "level": "N4",
+    "korean": "도읍 도",
+    "meaning": "도시, 수도",
+    "on": [
+      "と",
+      "つ"
+    ],
+    "kun": [
+      "みやこ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "と",
+        "word": "都市",
+        "reading": "とし",
+        "meaning": "도시"
+      },
+      {
+        "type": "o",
+        "key": "つ",
+        "word": "都合",
+        "reading": "つごう",
+        "meaning": "사정, 형편"
+      },
+      {
+        "type": "k",
+        "key": "みやこ",
+        "word": "都",
+        "reading": "みやこ",
+        "meaning": "도읍"
+      }
+    ]
+  },
+  {
+    "char": "以",
+    "level": "N4",
+    "korean": "써 이",
+    "meaning": "~부터, ~이상",
+    "on": [
+      "い"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "い",
+        "word": "以上",
+        "reading": "いじょう",
+        "meaning": "이상"
+      },
+      {
+        "type": "o",
+        "key": "い",
+        "word": "以下",
+        "reading": "いか",
+        "meaning": "이하"
+      },
+      {
+        "type": "o",
+        "key": "い",
+        "word": "以前",
+        "reading": "いぜん",
+        "meaning": "이전"
+      }
+    ]
+  },
+  {
+    "char": "思",
+    "level": "N4",
+    "korean": "생각 사",
+    "meaning": "생각하다",
+    "on": [
+      "し"
+    ],
+    "kun": [
+      "おも.う"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "し",
+        "word": "思想",
+        "reading": "しそう",
+        "meaning": "사상"
+      },
+      {
+        "type": "o",
+        "key": "し",
+        "word": "思考",
+        "reading": "しこう",
+        "meaning": "사고"
+      },
+      {
+        "type": "k",
+        "key": "おも",
+        "word": "思う",
+        "reading": "おもう",
+        "meaning": "생각하다"
+      }
+    ]
+  },
+  {
+    "char": "家",
+    "level": "N4",
+    "korean": "집 가",
+    "meaning": "집, 가정, 전문가",
+    "on": [
+      "か",
+      "け"
+    ],
+    "kun": [
+      "いえ",
+      "や"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "か",
+        "word": "家族",
+        "reading": "かぞく",
+        "meaning": "가족"
+      },
+      {
+        "type": "o",
+        "key": "か",
+        "word": "作家",
+        "reading": "さっか",
+        "meaning": "작가"
+      },
+      {
+        "type": "k",
+        "key": "いえ",
+        "word": "家",
+        "reading": "いえ",
+        "meaning": "집"
+      },
+      {
+        "type": "k",
+        "key": "や",
+        "word": "家賃",
+        "reading": "やちん",
+        "meaning": "집세"
+      },
+      {
+        "type": "o",
+        "key": "か",
+        "word": "家庭",
+        "reading": "かてい",
+        "meaning": "가정"
+      },
+      {
+        "type": "o",
+        "key": "け",
+        "word": "家来",
+        "reading": "けらい",
+        "meaning": "가신, 부하"
+      }
+    ]
+  },
+  {
+    "char": "世",
+    "level": "N4",
+    "korean": "세상 세",
+    "meaning": "세상, 세대",
+    "on": [
+      "せい",
+      "せ"
+    ],
+    "kun": [
+      "よ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "せい",
+        "word": "世紀",
+        "reading": "せいき",
+        "meaning": "세기"
+      },
+      {
+        "type": "o",
+        "key": "せ",
+        "word": "世界",
+        "reading": "せかい",
+        "meaning": "세계"
+      },
+      {
+        "type": "k",
+        "key": "よ",
+        "word": "世の中",
+        "reading": "よのなか",
+        "meaning": "세상"
+      }
+    ]
+  },
+  {
+    "char": "区",
+    "level": "N4",
+    "korean": "구분할 구",
+    "meaning": "구역, 구분",
+    "on": [
+      "く"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "く",
+        "word": "区別",
+        "reading": "くべつ",
+        "meaning": "구별"
+      },
+      {
+        "type": "o",
+        "key": "く",
+        "word": "地区",
+        "reading": "ちく",
+        "meaning": "지구"
+      },
+      {
+        "type": "o",
+        "key": "く",
+        "word": "区間",
+        "reading": "くかん",
+        "meaning": "구간"
+      }
+    ]
+  },
+  {
+    "char": "県",
+    "level": "N4",
+    "korean": "고을 현",
+    "meaning": "현, 행정구역",
+    "on": [
+      "けん"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "けん",
+        "word": "県",
+        "reading": "けん",
+        "meaning": "현"
+      },
+      {
+        "type": "o",
+        "key": "けん",
+        "word": "県庁",
+        "reading": "けんちょう",
+        "meaning": "현청"
+      },
+      {
+        "type": "o",
+        "key": "けん",
+        "word": "県内",
+        "reading": "けんない",
+        "meaning": "현내"
+      }
+    ]
+  },
+  {
+    "char": "進",
+    "level": "N4",
+    "korean": "나아갈 진",
+    "meaning": "나아가다, 진행하다",
+    "on": [
+      "しん"
+    ],
+    "kun": [
+      "すす.む",
+      "すす.める"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しん",
+        "word": "進学",
+        "reading": "しんがく",
+        "meaning": "진학"
+      },
+      {
+        "type": "o",
+        "key": "しん",
+        "word": "進歩",
+        "reading": "しんぽ",
+        "meaning": "진보"
+      },
+      {
+        "type": "k",
+        "key": "すす",
+        "word": "進む",
+        "reading": "すすむ",
+        "meaning": "나아가다"
+      },
+      {
+        "type": "k",
+        "key": "すす",
+        "word": "進める",
+        "reading": "すすめる",
+        "meaning": "진행하다"
+      }
+    ]
+  },
+  {
+    "char": "正",
+    "level": "N4",
+    "korean": "바를 정",
+    "meaning": "바르다, 올바르다",
+    "on": [
+      "せい",
+      "しょう"
+    ],
+    "kun": [
+      "ただ.しい",
+      "ただ.す",
+      "まさ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "せい",
+        "word": "正解",
+        "reading": "せいかい",
+        "meaning": "정답"
+      },
+      {
+        "type": "o",
+        "key": "しょう",
+        "word": "正月",
+        "reading": "しょうがつ",
+        "meaning": "정월"
+      },
+      {
+        "type": "k",
+        "key": "ただ",
+        "word": "正しい",
+        "reading": "ただしい",
+        "meaning": "올바르다"
+      },
+      {
+        "type": "k",
+        "key": "ただ",
+        "word": "正す",
+        "reading": "ただす",
+        "meaning": "바로잡다"
+      }
+    ]
+  },
+  {
+    "char": "院",
+    "level": "N4",
+    "korean": "집 원",
+    "meaning": "기관, 시설",
+    "on": [
+      "いん"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "いん",
+        "word": "病院",
+        "reading": "びょういん",
+        "meaning": "병원"
+      },
+      {
+        "type": "o",
+        "key": "いん",
+        "word": "大学院",
+        "reading": "だいがくいん",
+        "meaning": "대학원"
+      },
+      {
+        "type": "o",
+        "key": "いん",
+        "word": "入院",
+        "reading": "にゅういん",
+        "meaning": "입원"
+      }
+    ]
+  },
+  {
+    "char": "心",
+    "level": "N4",
+    "korean": "마음 심",
+    "meaning": "마음, 중심",
+    "on": [
+      "しん"
+    ],
+    "kun": [
+      "こころ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しん",
+        "word": "心配",
+        "reading": "しんぱい",
+        "meaning": "걱정"
+      },
+      {
+        "type": "o",
+        "key": "しん",
+        "word": "安心",
+        "reading": "あんしん",
+        "meaning": "안심"
+      },
+      {
+        "type": "k",
+        "key": "こころ",
+        "word": "心",
+        "reading": "こころ",
+        "meaning": "마음"
+      }
+    ]
+  },
+  {
+    "char": "界",
+    "level": "N4",
+    "korean": "지경 계",
+    "meaning": "경계, 세계, 분야",
+    "on": [
+      "かい"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "かい",
+        "word": "世界",
+        "reading": "せかい",
+        "meaning": "세계"
+      },
+      {
+        "type": "o",
+        "key": "かい",
+        "word": "業界",
+        "reading": "ぎょうかい",
+        "meaning": "업계"
+      },
+      {
+        "type": "o",
+        "key": "かい",
+        "word": "限界",
+        "reading": "げんかい",
+        "meaning": "한계"
+      }
+    ]
+  },
+  {
+    "char": "産",
+    "level": "N4",
+    "korean": "낳을 산",
+    "meaning": "낳다, 생산하다",
+    "on": [
+      "さん"
+    ],
+    "kun": [
+      "う.む",
+      "う.まれる",
+      "うぶ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "さん",
+        "word": "生産",
+        "reading": "せいさん",
+        "meaning": "생산"
+      },
+      {
+        "type": "o",
+        "key": "さん",
+        "word": "産業",
+        "reading": "さんぎょう",
+        "meaning": "산업"
+      },
+      {
+        "type": "k",
+        "key": "う",
+        "word": "産む",
+        "reading": "うむ",
+        "meaning": "낳다"
+      },
+      {
+        "type": "k",
+        "key": "うぶ",
+        "word": "産声",
+        "reading": "うぶごえ",
+        "meaning": "갓난아이의 첫 울음"
+      }
+    ]
+  },
+  {
+    "char": "教",
+    "level": "N4",
+    "korean": "가르칠 교",
+    "meaning": "가르치다, 가르침",
+    "on": [
+      "きょう"
+    ],
+    "kun": [
+      "おし.える",
+      "おそ.わる"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "きょう",
+        "word": "教室",
+        "reading": "きょうしつ",
+        "meaning": "교실"
+      },
+      {
+        "type": "o",
+        "key": "きょう",
+        "word": "教育",
+        "reading": "きょういく",
+        "meaning": "교육"
+      },
+      {
+        "type": "k",
+        "key": "おし",
+        "word": "教える",
+        "reading": "おしえる",
+        "meaning": "가르치다"
+      },
+      {
+        "type": "k",
+        "key": "おそ",
+        "word": "教わる",
+        "reading": "おそわる",
+        "meaning": "배우다"
       }
     ]
   }
