@@ -130,3 +130,6 @@ Remaining entries reviewed editorially, not independently dictionary-validated. 
 
 ## v0.3.8-alpha.2 Korean example translations — N5 batches 3–4
 200 additional Korean draft translations of pinned OpenJLPT/Tatoeba Japanese examples by Tatoeba sentence ID (docs/examples-ko-c.js, docs/examples-ko-d.js), CC BY-SA 4.0; Tatoeba originals CC BY 2.0 FR as above. Original data and IDs preserved. Drafts not independently reviewed; context-dependent and dated examples may require editorial review.
+
+## v0.3.8-alpha.3 Korean example translations — N5 batches 5–7
+300 additional Korean draft translations of pinned OpenJLPT/Tatoeba Japanese examples by Tatoeba sentence ID (docs/examples-ko-e.js, docs/examples-ko-f.js, docs/examples-ko-g.js), CC BY-SA 4.0; Tatoeba originals CC BY 2.0 FR as above. Original data and IDs preserved. Drafts not independently reviewed; source discrepancies and ambiguous examples are noted in README.

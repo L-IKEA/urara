@@ -110,7 +110,7 @@ test('targeted review overlays preserve original IDs, source glosses and example
 test('Korean example overlays are reused at runtime and preserve original sentences',()=>{
   const {run,value}=boot();
   const info=value('(()=>{let applied=0,missing=0,changed=0;for(const [id,rows] of Object.entries(URARA_EXAMPLES)){const result=examplesFor({id});for(let i=0;i<rows.length;i++){const e=rows[i],r=result[i];if(Object.hasOwn(URARA_EXAMPLE_KO,e.id)){applied++;if(r.ko!==URARA_EXAMPLE_KO[e.id])missing++;}else if(r.ko!==e.ko)missing++;if(r.ja!==e.ja||r.en!==e.en||r.f!==e.f||r.id!==e.id)changed++;}}return {applied,missing,changed}})()');
-  assert.deepEqual(info,{applied:479,missing:0,changed:0});
+  assert.deepEqual(info,{applied:820,missing:0,changed:0});
   const id=run('Object.keys(URARA_EXAMPLES).find(k=>URARA_EXAMPLES[k].some(e=>e.id===194412))');
   assert.ok(run('examplesPanel({id:'+JSON.stringify(id)+'}).includes("이미 스미스 씨를 만나 보셨군요.")'));
   assert.ok(run('examplesPanel({id:'+JSON.stringify(id)+'}).includes("한국어 번역 초안")'));
