@@ -10444,5 +10444,666 @@ const URARA_KANJI = [
         "meaning": "대출, 대여"
       }
     ]
+  },
+  {
+    "char": "堂",
+    "level": "N4",
+    "korean": "집 당",
+    "meaning": "전각, 큰 건물",
+    "on": [
+      "どう"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "どう",
+        "word": "食堂",
+        "reading": "しょくどう",
+        "meaning": "식당"
+      },
+      {
+        "type": "o",
+        "key": "どう",
+        "word": "講堂",
+        "reading": "こうどう",
+        "meaning": "강당"
+      },
+      {
+        "type": "o",
+        "key": "どう",
+        "word": "堂々",
+        "reading": "どうどう",
+        "meaning": "당당함"
+      }
+    ]
+  },
+  {
+    "char": "鳥",
+    "level": "N4",
+    "korean": "새 조",
+    "meaning": "새",
+    "on": [
+      "ちょう"
+    ],
+    "kun": [
+      "とり"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ちょう",
+        "word": "野鳥",
+        "reading": "やちょう",
+        "meaning": "야생 조류"
+      },
+      {
+        "type": "o",
+        "key": "ちょう",
+        "word": "白鳥",
+        "reading": "はくちょう",
+        "meaning": "백조"
+      },
+      {
+        "type": "k",
+        "key": "とり",
+        "word": "鳥",
+        "reading": "とり",
+        "meaning": "새"
+      },
+      {
+        "type": "k",
+        "key": "とり",
+        "word": "小鳥",
+        "reading": "ことり",
+        "meaning": "작은 새"
+      }
+    ]
+  },
+  {
+    "char": "飯",
+    "level": "N4",
+    "korean": "밥 반",
+    "meaning": "밥, 식사",
+    "on": [
+      "はん"
+    ],
+    "kun": [
+      "めし"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "はん",
+        "word": "御飯",
+        "reading": "ごはん",
+        "meaning": "밥"
+      },
+      {
+        "type": "o",
+        "key": "はん",
+        "word": "炊飯",
+        "reading": "すいはん",
+        "meaning": "밥을 지음"
+      },
+      {
+        "type": "k",
+        "key": "めし",
+        "word": "飯",
+        "reading": "めし",
+        "meaning": "밥"
+      },
+      {
+        "type": "k",
+        "key": "めし",
+        "word": "昼飯",
+        "reading": "ひるめし",
+        "meaning": "점심밥"
+      }
+    ]
+  },
+  {
+    "char": "勉",
+    "level": "N4",
+    "korean": "힘쓸 면",
+    "meaning": "힘쓰다, 노력하다",
+    "on": [
+      "べん"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "べん",
+        "word": "勉強",
+        "reading": "べんきょう",
+        "meaning": "공부"
+      },
+      {
+        "type": "o",
+        "key": "べん",
+        "word": "勤勉",
+        "reading": "きんべん",
+        "meaning": "근면함"
+      }
+    ]
+  },
+  {
+    "char": "冬",
+    "level": "N4",
+    "korean": "겨울 동",
+    "meaning": "겨울",
+    "on": [
+      "とう"
+    ],
+    "kun": [
+      "ふゆ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "とう",
+        "word": "冬季",
+        "reading": "とうき",
+        "meaning": "동계"
+      },
+      {
+        "type": "o",
+        "key": "とう",
+        "word": "冬至",
+        "reading": "とうじ",
+        "meaning": "동지"
+      },
+      {
+        "type": "k",
+        "key": "ふゆ",
+        "word": "冬",
+        "reading": "ふゆ",
+        "meaning": "겨울"
+      },
+      {
+        "type": "k",
+        "key": "ふゆ",
+        "word": "冬休み",
+        "reading": "ふゆやすみ",
+        "meaning": "겨울 방학"
+      }
+    ]
+  },
+  {
+    "char": "昼",
+    "level": "N4",
+    "korean": "낮 주",
+    "meaning": "낮, 한낮",
+    "on": [
+      "ちゅう"
+    ],
+    "kun": [
+      "ひる"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ちゅう",
+        "word": "昼食",
+        "reading": "ちゅうしょく",
+        "meaning": "점심 식사"
+      },
+      {
+        "type": "o",
+        "key": "ちゅう",
+        "word": "昼夜",
+        "reading": "ちゅうや",
+        "meaning": "낮과 밤"
+      },
+      {
+        "type": "k",
+        "key": "ひる",
+        "word": "昼",
+        "reading": "ひる",
+        "meaning": "낮"
+      },
+      {
+        "type": "k",
+        "key": "ひる",
+        "word": "昼休み",
+        "reading": "ひるやすみ",
+        "meaning": "점심시간"
+      }
+    ]
+  },
+  {
+    "char": "茶",
+    "level": "N4",
+    "korean": "차 다, 차 차",
+    "meaning": "차, 찻잎",
+    "on": [
+      "ちゃ",
+      "さ"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ちゃ",
+        "word": "お茶",
+        "reading": "おちゃ",
+        "meaning": "차"
+      },
+      {
+        "type": "o",
+        "key": "ちゃ",
+        "word": "紅茶",
+        "reading": "こうちゃ",
+        "meaning": "홍차"
+      },
+      {
+        "type": "o",
+        "key": "さ",
+        "word": "喫茶店",
+        "reading": "きっさてん",
+        "meaning": "찻집, 다방"
+      },
+      {
+        "type": "o",
+        "key": "ちゃ",
+        "word": "茶色",
+        "reading": "ちゃいろ",
+        "meaning": "갈색"
+      }
+    ]
+  },
+  {
+    "char": "弟",
+    "level": "N4",
+    "korean": "아우 제",
+    "meaning": "남동생, 제자",
+    "on": [
+      "てい",
+      "だい",
+      "で"
+    ],
+    "kun": [
+      "おとうと"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "で",
+        "word": "弟子",
+        "reading": "でし",
+        "meaning": "제자"
+      },
+      {
+        "type": "o",
+        "key": "だい",
+        "word": "兄弟",
+        "reading": "きょうだい",
+        "meaning": "형제자매"
+      },
+      {
+        "type": "k",
+        "key": "おとうと",
+        "word": "弟",
+        "reading": "おとうと",
+        "meaning": "남동생"
+      }
+    ]
+  },
+  {
+    "char": "洗",
+    "level": "N4",
+    "korean": "씻을 세",
+    "meaning": "씻다",
+    "on": [
+      "せん"
+    ],
+    "kun": [
+      "あら.う"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "せん",
+        "word": "洗濯",
+        "reading": "せんたく",
+        "meaning": "세탁"
+      },
+      {
+        "type": "o",
+        "key": "せん",
+        "word": "洗面",
+        "reading": "せんめん",
+        "meaning": "세면"
+      },
+      {
+        "type": "k",
+        "key": "あら",
+        "word": "洗う",
+        "reading": "あらう",
+        "meaning": "씻다"
+      }
+    ]
+  },
+  {
+    "char": "牛",
+    "level": "N4",
+    "korean": "소 우",
+    "meaning": "소",
+    "on": [
+      "ぎゅう"
+    ],
+    "kun": [
+      "うし"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ぎゅう",
+        "word": "牛肉",
+        "reading": "ぎゅうにく",
+        "meaning": "쇠고기"
+      },
+      {
+        "type": "o",
+        "key": "ぎゅう",
+        "word": "牛乳",
+        "reading": "ぎゅうにゅう",
+        "meaning": "우유"
+      },
+      {
+        "type": "k",
+        "key": "うし",
+        "word": "牛",
+        "reading": "うし",
+        "meaning": "소"
+      }
+    ]
+  },
+  {
+    "char": "兄",
+    "level": "N4",
+    "korean": "형 형",
+    "meaning": "형, 오빠",
+    "on": [
+      "けい",
+      "きょう"
+    ],
+    "kun": [
+      "あに"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "きょう",
+        "word": "兄弟",
+        "reading": "きょうだい",
+        "meaning": "형제자매"
+      },
+      {
+        "type": "o",
+        "key": "けい",
+        "word": "父兄",
+        "reading": "ふけい",
+        "meaning": "아버지와 형, 보호자"
+      },
+      {
+        "type": "k",
+        "key": "あに",
+        "word": "兄",
+        "reading": "あに",
+        "meaning": "형, 오빠"
+      }
+    ]
+  },
+  {
+    "char": "犬",
+    "level": "N4",
+    "korean": "개 견",
+    "meaning": "개",
+    "on": [
+      "けん"
+    ],
+    "kun": [
+      "いぬ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "けん",
+        "word": "愛犬",
+        "reading": "あいけん",
+        "meaning": "반려견"
+      },
+      {
+        "type": "o",
+        "key": "けん",
+        "word": "番犬",
+        "reading": "ばんけん",
+        "meaning": "집 지키는 개"
+      },
+      {
+        "type": "k",
+        "key": "いぬ",
+        "word": "犬",
+        "reading": "いぬ",
+        "meaning": "개"
+      },
+      {
+        "type": "k",
+        "key": "いぬ",
+        "word": "子犬",
+        "reading": "こいぬ",
+        "meaning": "강아지"
+      }
+    ]
+  },
+  {
+    "char": "菜",
+    "level": "N4",
+    "korean": "나물 채",
+    "meaning": "채소, 나물",
+    "on": [
+      "さい"
+    ],
+    "kun": [
+      "な"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "さい",
+        "word": "野菜",
+        "reading": "やさい",
+        "meaning": "채소"
+      },
+      {
+        "type": "o",
+        "key": "さい",
+        "word": "菜食",
+        "reading": "さいしょく",
+        "meaning": "채식"
+      },
+      {
+        "type": "k",
+        "key": "な",
+        "word": "菜の花",
+        "reading": "なのはな",
+        "meaning": "유채꽃"
+      }
+    ]
+  },
+  {
+    "char": "暑",
+    "level": "N4",
+    "korean": "더울 서",
+    "meaning": "날씨가 덥다",
+    "on": [
+      "しょ"
+    ],
+    "kun": [
+      "あつ.い"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しょ",
+        "word": "残暑",
+        "reading": "ざんしょ",
+        "meaning": "늦더위"
+      },
+      {
+        "type": "o",
+        "key": "しょ",
+        "word": "避暑",
+        "reading": "ひしょ",
+        "meaning": "피서"
+      },
+      {
+        "type": "k",
+        "key": "あつ",
+        "word": "暑い",
+        "reading": "あつい",
+        "meaning": "덥다"
+      }
+    ]
+  },
+  {
+    "char": "妹",
+    "level": "N4",
+    "korean": "누이 매",
+    "meaning": "여동생",
+    "on": [
+      "まい"
+    ],
+    "kun": [
+      "いもうと"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "まい",
+        "word": "姉妹",
+        "reading": "しまい",
+        "meaning": "자매"
+      },
+      {
+        "type": "k",
+        "key": "いもうと",
+        "word": "妹",
+        "reading": "いもうと",
+        "meaning": "여동생"
+      }
+    ]
+  },
+  {
+    "char": "寒",
+    "level": "N4",
+    "korean": "찰 한",
+    "meaning": "춥다, 추위",
+    "on": [
+      "かん"
+    ],
+    "kun": [
+      "さむ.い"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "かん",
+        "word": "寒波",
+        "reading": "かんぱ",
+        "meaning": "한파"
+      },
+      {
+        "type": "o",
+        "key": "かん",
+        "word": "寒冷",
+        "reading": "かんれい",
+        "meaning": "한랭함"
+      },
+      {
+        "type": "k",
+        "key": "さむ",
+        "word": "寒い",
+        "reading": "さむい",
+        "meaning": "춥다"
+      },
+      {
+        "type": "k",
+        "key": "さむ",
+        "word": "寒気",
+        "reading": "さむけ",
+        "meaning": "오한"
+      }
+    ]
+  },
+  {
+    "char": "姉",
+    "level": "N4",
+    "korean": "손윗누이 자",
+    "meaning": "누나, 언니",
+    "on": [
+      "し"
+    ],
+    "kun": [
+      "あね"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "し",
+        "word": "姉妹",
+        "reading": "しまい",
+        "meaning": "자매"
+      },
+      {
+        "type": "k",
+        "key": "あね",
+        "word": "姉",
+        "reading": "あね",
+        "meaning": "누나, 언니"
+      },
+      {
+        "type": "k",
+        "key": "あね",
+        "word": "姉上",
+        "reading": "あねうえ",
+        "meaning": "누님"
+      }
+    ]
+  },
+  {
+    "char": "漢",
+    "level": "N4",
+    "korean": "한나라 한",
+    "meaning": "한나라, 중국, 한자",
+    "on": [
+      "かん"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "かん",
+        "word": "漢字",
+        "reading": "かんじ",
+        "meaning": "한자"
+      },
+      {
+        "type": "o",
+        "key": "かん",
+        "word": "漢語",
+        "reading": "かんご",
+        "meaning": "한자어"
+      },
+      {
+        "type": "o",
+        "key": "かん",
+        "word": "漢方",
+        "reading": "かんぽう",
+        "meaning": "한방"
+      }
+    ]
   }
 ];
