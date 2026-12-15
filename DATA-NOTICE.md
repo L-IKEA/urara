@@ -60,3 +60,6 @@ OpenJLPT rebuilds from upstream monthly (`.github/workflows/update-data.yml`), a
 
 ## v0.3.2 examples
 Imported Japanese examples, English translations, available furigana and original Tatoeba sentence IDs from the pinned OpenJLPT JSON vocabulary files. Added Korean draft translations for 44 unique sentences, linked to existing source IDs without changing local vocabulary IDs. Each example in Urara links to its original Tatoeba sentence and contributor information. Derived example data (docs/examples-*.js) CC BY-SA 4.0; Tatoeba originals CC BY 2.0 FR as described above. No audio recordings imported.
+
+## v0.3.3 Korean vocabulary glosses
+965 Korean draft glosses (N5 447, N4 518) derived from the pinned OpenJLPT entries, distributed CC BY-SA 4.0 in docs/ko-n5.js and docs/ko-n4.js. Source IDs, original English glosses and example links are preserved. Draft translations have not been independently reviewed.
