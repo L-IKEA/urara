@@ -1,4 +1,4 @@
-// Original editorial starter data. Selected readings and unofficial learning bands; not exhaustive. See KANJI-STUDY.md.
+// Original editorial learning data. Selected readings and unofficial learning bands; not exhaustive. See KANJI-STUDY.md.
 const URARA_KANJI = [
   {
     "char": "日",
@@ -41,6 +41,34 @@ const URARA_KANJI = [
         "word": "三日",
         "reading": "みっか",
         "meaning": "3일"
+      },
+      {
+        "type": "o",
+        "key": "にち",
+        "word": "毎日",
+        "reading": "まいにち",
+        "meaning": "매일"
+      },
+      {
+        "type": "o",
+        "key": "じつ",
+        "word": "本日",
+        "reading": "ほんじつ",
+        "meaning": "오늘"
+      },
+      {
+        "type": "k",
+        "key": "ひ",
+        "word": "日帰り",
+        "reading": "ひがえり",
+        "meaning": "당일치기"
+      },
+      {
+        "type": "k",
+        "key": "か",
+        "word": "十日",
+        "reading": "とおか",
+        "meaning": "열흘"
       }
     ]
   },
@@ -78,6 +106,20 @@ const URARA_KANJI = [
         "word": "唯一",
         "reading": "ゆいいつ",
         "meaning": "유일"
+      },
+      {
+        "type": "o",
+        "key": "いち",
+        "word": "一日",
+        "reading": "いちにち",
+        "meaning": "하루, 온종일"
+      },
+      {
+        "type": "k",
+        "key": "ひと",
+        "word": "一人",
+        "reading": "ひとり",
+        "meaning": "한 사람"
       }
     ]
   },
@@ -137,6 +179,13 @@ const URARA_KANJI = [
         "word": "三つ",
         "reading": "みっつ",
         "meaning": "셋"
+      },
+      {
+        "type": "k",
+        "key": "みっ",
+        "word": "三日",
+        "reading": "みっか",
+        "meaning": "3일"
       }
     ]
   },
@@ -235,6 +284,13 @@ const URARA_KANJI = [
         "word": "六つ",
         "reading": "むっつ",
         "meaning": "여섯"
+      },
+      {
+        "type": "k",
+        "key": "むい",
+        "word": "六日",
+        "reading": "むいか",
+        "meaning": "6일"
       }
     ]
   },
@@ -265,6 +321,13 @@ const URARA_KANJI = [
         "word": "七つ",
         "reading": "ななつ",
         "meaning": "일곱"
+      },
+      {
+        "type": "k",
+        "key": "なの",
+        "word": "七日",
+        "reading": "なのか",
+        "meaning": "7일"
       }
     ]
   },
@@ -296,6 +359,13 @@ const URARA_KANJI = [
         "word": "八つ",
         "reading": "やっつ",
         "meaning": "여덟"
+      },
+      {
+        "type": "k",
+        "key": "よう",
+        "word": "八日",
+        "reading": "ようか",
+        "meaning": "8일"
       }
     ]
   },
@@ -363,6 +433,13 @@ const URARA_KANJI = [
         "word": "十",
         "reading": "とお",
         "meaning": "열"
+      },
+      {
+        "type": "o",
+        "key": "じっ",
+        "word": "十回",
+        "reading": "じっかい",
+        "meaning": "열 번"
       }
     ]
   },
@@ -616,6 +693,13 @@ const URARA_KANJI = [
         "word": "木刀",
         "reading": "ぼくとう",
         "meaning": "목검"
+      },
+      {
+        "type": "k",
+        "key": "こ",
+        "word": "木の葉",
+        "reading": "このは",
+        "meaning": "나뭇잎"
       }
     ]
   },
@@ -646,6 +730,20 @@ const URARA_KANJI = [
         "word": "お金",
         "reading": "おかね",
         "meaning": "돈"
+      },
+      {
+        "type": "o",
+        "key": "こん",
+        "word": "金色",
+        "reading": "こんじき",
+        "meaning": "금빛"
+      },
+      {
+        "type": "k",
+        "key": "かな",
+        "word": "金物",
+        "reading": "かなもの",
+        "meaning": "금속 제품"
       }
     ]
   },
@@ -760,7 +858,7 @@ const URARA_KANJI = [
   {
     "char": "女",
     "level": "N5",
-    "korean": "계집 녀",
+    "korean": "계집 녀(여)",
     "meaning": "여자",
     "on": [
       "じょ",
@@ -785,6 +883,20 @@ const URARA_KANJI = [
         "word": "女の子",
         "reading": "おんなのこ",
         "meaning": "여자아이"
+      },
+      {
+        "type": "o",
+        "key": "にょ",
+        "word": "天女",
+        "reading": "てんにょ",
+        "meaning": "선녀"
+      },
+      {
+        "type": "k",
+        "key": "め",
+        "word": "女神",
+        "reading": "めがみ",
+        "meaning": "여신"
       }
     ]
   },
@@ -814,6 +926,20 @@ const URARA_KANJI = [
         "word": "子供",
         "reading": "こども",
         "meaning": "아이"
+      },
+      {
+        "type": "o",
+        "key": "す",
+        "word": "椅子",
+        "reading": "いす",
+        "meaning": "의자"
+      },
+      {
+        "type": "k",
+        "key": "こ",
+        "word": "子犬",
+        "reading": "こいぬ",
+        "meaning": "강아지"
       }
     ]
   },
@@ -934,6 +1060,13 @@ const URARA_KANJI = [
         "word": "名前",
         "reading": "なまえ",
         "meaning": "이름"
+      },
+      {
+        "type": "o",
+        "key": "めい",
+        "word": "名刺",
+        "reading": "めいし",
+        "meaning": "명함"
       }
     ]
   },
@@ -1124,6 +1257,27 @@ const URARA_KANJI = [
         "word": "生",
         "reading": "なま",
         "meaning": "날것"
+      },
+      {
+        "type": "k",
+        "key": "は",
+        "word": "生える",
+        "reading": "はえる",
+        "meaning": "자라다, 나다"
+      },
+      {
+        "type": "k",
+        "key": "は",
+        "word": "生やす",
+        "reading": "はやす",
+        "meaning": "자라게 하다"
+      },
+      {
+        "type": "k",
+        "key": "う",
+        "word": "生む",
+        "reading": "うむ",
+        "meaning": "낳다"
       }
     ]
   },
@@ -1277,6 +1431,20 @@ const URARA_KANJI = [
         "word": "聞く",
         "reading": "きく",
         "meaning": "듣다, 묻다"
+      },
+      {
+        "type": "o",
+        "key": "もん",
+        "word": "前代未聞",
+        "reading": "ぜんだいみもん",
+        "meaning": "전대미문"
+      },
+      {
+        "type": "k",
+        "key": "き",
+        "word": "聞こえる",
+        "reading": "きこえる",
+        "meaning": "들리다"
       }
     ]
   },
@@ -1314,6 +1482,13 @@ const URARA_KANJI = [
         "word": "見える",
         "reading": "みえる",
         "meaning": "보이다"
+      },
+      {
+        "type": "k",
+        "key": "み",
+        "word": "見せる",
+        "reading": "みせる",
+        "meaning": "보여 주다"
       }
     ]
   },
@@ -1426,13 +1601,27 @@ const URARA_KANJI = [
         "word": "行う",
         "reading": "おこなう",
         "meaning": "행하다"
+      },
+      {
+        "type": "k",
+        "key": "ゆ",
+        "word": "行く",
+        "reading": "ゆく",
+        "meaning": "가다"
+      },
+      {
+        "type": "o",
+        "key": "あん",
+        "word": "行脚",
+        "reading": "あんぎゃ",
+        "meaning": "여행하며 돌아다님"
       }
     ]
   },
   {
     "char": "来",
     "level": "N5",
-    "korean": "올 래",
+    "korean": "올 래(내)",
     "meaning": "오다",
     "on": [
       "らい"
@@ -1493,6 +1682,13 @@ const URARA_KANJI = [
         "word": "入れる",
         "reading": "いれる",
         "meaning": "넣다"
+      },
+      {
+        "type": "k",
+        "key": "い",
+        "word": "入り口",
+        "reading": "いりぐち",
+        "meaning": "입구"
       }
     ]
   },
@@ -1530,6 +1726,13 @@ const URARA_KANJI = [
         "word": "出す",
         "reading": "だす",
         "meaning": "내다"
+      },
+      {
+        "type": "o",
+        "key": "すい",
+        "word": "出納",
+        "reading": "すいとう",
+        "meaning": "출납"
       }
     ]
   },
@@ -1560,6 +1763,13 @@ const URARA_KANJI = [
         "word": "休む",
         "reading": "やすむ",
         "meaning": "쉬다"
+      },
+      {
+        "type": "k",
+        "key": "やす",
+        "word": "休める",
+        "reading": "やすめる",
+        "meaning": "쉬게 하다"
       }
     ]
   },
@@ -1632,6 +1842,13 @@ const URARA_KANJI = [
         "word": "間",
         "reading": "ま",
         "meaning": "틈"
+      },
+      {
+        "type": "k",
+        "key": "ま",
+        "word": "間に合う",
+        "reading": "まにあう",
+        "meaning": "시간에 맞다"
       }
     ]
   },
@@ -1679,6 +1896,20 @@ const URARA_KANJI = [
         "word": "分ける",
         "reading": "わける",
         "meaning": "나누다"
+      },
+      {
+        "type": "o",
+        "key": "ぶ",
+        "word": "一分",
+        "reading": "いちぶ",
+        "meaning": "일부, 1퍼센트"
+      },
+      {
+        "type": "k",
+        "key": "わ",
+        "word": "分かれる",
+        "reading": "わかれる",
+        "meaning": "나뉘다"
       }
     ]
   },
@@ -1848,6 +2079,20 @@ const URARA_KANJI = [
         "word": "後",
         "reading": "あと",
         "meaning": "이후"
+      },
+      {
+        "type": "k",
+        "key": "のち",
+        "word": "後",
+        "reading": "のち",
+        "meaning": "나중"
+      },
+      {
+        "type": "k",
+        "key": "おく",
+        "word": "後れる",
+        "reading": "おくれる",
+        "meaning": "뒤처지다"
       }
     ]
   },
@@ -1891,6 +2136,20 @@ const URARA_KANJI = [
         "word": "上げる",
         "reading": "あげる",
         "meaning": "올리다"
+      },
+      {
+        "type": "k",
+        "key": "うわ",
+        "word": "上着",
+        "reading": "うわぎ",
+        "meaning": "겉옷"
+      },
+      {
+        "type": "k",
+        "key": "のぼ",
+        "word": "上る",
+        "reading": "のぼる",
+        "meaning": "오르다"
       }
     ]
   },
@@ -1942,6 +2201,20 @@ const URARA_KANJI = [
         "key": "さ",
         "word": "下げる",
         "reading": "さげる",
+        "meaning": "내리다"
+      },
+      {
+        "type": "k",
+        "key": "くだ",
+        "word": "下る",
+        "reading": "くだる",
+        "meaning": "내려가다"
+      },
+      {
+        "type": "k",
+        "key": "お",
+        "word": "下りる",
+        "reading": "おりる",
         "meaning": "내리다"
       }
     ]
@@ -2010,6 +2283,20 @@ const URARA_KANJI = [
         "word": "外す",
         "reading": "はずす",
         "meaning": "빼다"
+      },
+      {
+        "type": "o",
+        "key": "げ",
+        "word": "外科",
+        "reading": "げか",
+        "meaning": "외과"
+      },
+      {
+        "type": "k",
+        "key": "はず",
+        "word": "外れる",
+        "reading": "はずれる",
+        "meaning": "빠지다"
       }
     ]
   },
@@ -2067,6 +2354,13 @@ const URARA_KANJI = [
         "word": "右",
         "reading": "みぎ",
         "meaning": "오른쪽"
+      },
+      {
+        "type": "o",
+        "key": "う",
+        "word": "右折",
+        "reading": "うせつ",
+        "meaning": "우회전"
       }
     ]
   },
@@ -2124,6 +2418,13 @@ const URARA_KANJI = [
         "word": "西",
         "reading": "にし",
         "meaning": "서쪽"
+      },
+      {
+        "type": "o",
+        "key": "さい",
+        "word": "関西",
+        "reading": "かんさい",
+        "meaning": "간사이 지방"
       }
     ]
   },
@@ -2449,6 +2750,13 @@ const URARA_KANJI = [
         "word": "雨",
         "reading": "あめ",
         "meaning": "비"
+      },
+      {
+        "type": "k",
+        "key": "あま",
+        "word": "雨具",
+        "reading": "あまぐ",
+        "meaning": "우비, 우산 등"
       }
     ]
   },
@@ -2480,6 +2788,20 @@ const URARA_KANJI = [
         "word": "白い",
         "reading": "しろい",
         "meaning": "희다"
+      },
+      {
+        "type": "o",
+        "key": "びゃく",
+        "word": "白夜",
+        "reading": "びゃくや",
+        "meaning": "백야"
+      },
+      {
+        "type": "k",
+        "key": "しら",
+        "word": "白髪",
+        "reading": "しらが",
+        "meaning": "흰머리"
       }
     ]
   },
@@ -2643,6 +2965,20 @@ const URARA_KANJI = [
         "word": "早める",
         "reading": "はやめる",
         "meaning": "앞당기다"
+      },
+      {
+        "type": "o",
+        "key": "そう",
+        "word": "早期",
+        "reading": "そうき",
+        "meaning": "조기"
+      },
+      {
+        "type": "k",
+        "key": "はや",
+        "word": "早起き",
+        "reading": "はやおき",
+        "meaning": "일찍 일어남"
       }
     ]
   },
@@ -2870,7 +3206,7 @@ const URARA_KANJI = [
   },
   {
     "char": "買",
-    "level": "N4",
+    "level": "N5",
     "korean": "살 매",
     "meaning": "사다",
     "on": [
@@ -2927,7 +3263,7 @@ const URARA_KANJI = [
   },
   {
     "char": "新",
-    "level": "N4",
+    "level": "N5",
     "korean": "새 신",
     "meaning": "새롭다",
     "on": [
@@ -2952,12 +3288,19 @@ const URARA_KANJI = [
         "word": "新しい",
         "reading": "あたらしい",
         "meaning": "새롭다"
+      },
+      {
+        "type": "k",
+        "key": "あら",
+        "word": "新た",
+        "reading": "あらた",
+        "meaning": "새로움"
       }
     ]
   },
   {
     "char": "古",
-    "level": "N4",
+    "level": "N5",
     "korean": "옛 고",
     "meaning": "오래되다",
     "on": [
@@ -2986,7 +3329,7 @@ const URARA_KANJI = [
   },
   {
     "char": "多",
-    "level": "N4",
+    "level": "N5",
     "korean": "많을 다",
     "meaning": "많다",
     "on": [
@@ -3009,12 +3352,19 @@ const URARA_KANJI = [
         "word": "多い",
         "reading": "おおい",
         "meaning": "많다"
+      },
+      {
+        "type": "o",
+        "key": "た",
+        "word": "多分",
+        "reading": "たぶん",
+        "meaning": "아마, 대개"
       }
     ]
   },
   {
     "char": "少",
-    "level": "N4",
+    "level": "N5",
     "korean": "적을 소",
     "meaning": "적다, 조금",
     "on": [
@@ -3050,7 +3400,7 @@ const URARA_KANJI = [
   },
   {
     "char": "会",
-    "level": "N4",
+    "level": "N5",
     "korean": "모일 회",
     "meaning": "만나다, 모임",
     "on": [
@@ -3074,12 +3424,19 @@ const URARA_KANJI = [
         "word": "会う",
         "reading": "あう",
         "meaning": "만나다"
+      },
+      {
+        "type": "o",
+        "key": "え",
+        "word": "会釈",
+        "reading": "えしゃく",
+        "meaning": "가벼운 인사"
       }
     ]
   },
   {
     "char": "社",
-    "level": "N4",
+    "level": "N5",
     "korean": "모일 사",
     "meaning": "회사, 사회, 신사",
     "on": [
@@ -3107,7 +3464,7 @@ const URARA_KANJI = [
   },
   {
     "char": "週",
-    "level": "N4",
+    "level": "N5",
     "korean": "주일 주",
     "meaning": "주, 일주일",
     "on": [
@@ -3126,7 +3483,7 @@ const URARA_KANJI = [
   },
   {
     "char": "道",
-    "level": "N4",
+    "level": "N5",
     "korean": "길 도",
     "meaning": "길, 방법",
     "on": [
@@ -3150,12 +3507,19 @@ const URARA_KANJI = [
         "word": "道",
         "reading": "みち",
         "meaning": "길"
+      },
+      {
+        "type": "o",
+        "key": "とう",
+        "word": "神道",
+        "reading": "しんとう",
+        "meaning": "신토"
       }
     ]
   },
   {
     "char": "駅",
-    "level": "N4",
+    "level": "N5",
     "korean": "역 역",
     "meaning": "역",
     "on": [
@@ -3295,7 +3659,7 @@ const URARA_KANJI = [
   {
     "char": "楽",
     "level": "N4",
-    "korean": "즐길 락, 풍류 악",
+    "korean": "즐길 락(낙), 풍류 악",
     "meaning": "즐겁다, 편하다, 음악",
     "on": [
       "がく",
@@ -3910,6 +4274,525 @@ const URARA_KANJI = [
         "word": "措置",
         "reading": "そち",
         "meaning": "조치"
+      }
+    ]
+  },
+  {
+    "char": "立",
+    "level": "N5",
+    "korean": "설 립",
+    "meaning": "서다, 세우다",
+    "on": [
+      "りつ",
+      "りゅう"
+    ],
+    "kun": [
+      "た.つ",
+      "た.てる"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "りつ",
+        "word": "独立",
+        "reading": "どくりつ",
+        "meaning": "독립"
+      },
+      {
+        "type": "o",
+        "key": "りゅう",
+        "word": "建立",
+        "reading": "こんりゅう",
+        "meaning": "사찰이나 탑 등을 세움"
+      },
+      {
+        "type": "k",
+        "key": "た",
+        "word": "立つ",
+        "reading": "たつ",
+        "meaning": "서다"
+      },
+      {
+        "type": "k",
+        "key": "た",
+        "word": "立てる",
+        "reading": "たてる",
+        "meaning": "세우다"
+      }
+    ]
+  },
+  {
+    "char": "手",
+    "level": "N5",
+    "korean": "손 수",
+    "meaning": "손, 방법",
+    "on": [
+      "しゅ"
+    ],
+    "kun": [
+      "て",
+      "た"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しゅ",
+        "word": "選手",
+        "reading": "せんしゅ",
+        "meaning": "선수"
+      },
+      {
+        "type": "o",
+        "key": "しゅ",
+        "word": "拍手",
+        "reading": "はくしゅ",
+        "meaning": "박수"
+      },
+      {
+        "type": "k",
+        "key": "て",
+        "word": "手",
+        "reading": "て",
+        "meaning": "손"
+      },
+      {
+        "type": "k",
+        "key": "た",
+        "word": "手綱",
+        "reading": "たづな",
+        "meaning": "고삐"
+      }
+    ]
+  },
+  {
+    "char": "目",
+    "level": "N5",
+    "korean": "눈 목",
+    "meaning": "눈, 항목, 차례",
+    "on": [
+      "もく",
+      "ぼく"
+    ],
+    "kun": [
+      "め",
+      "ま"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "もく",
+        "word": "目標",
+        "reading": "もくひょう",
+        "meaning": "목표"
+      },
+      {
+        "type": "o",
+        "key": "もく",
+        "word": "目的",
+        "reading": "もくてき",
+        "meaning": "목적"
+      },
+      {
+        "type": "k",
+        "key": "め",
+        "word": "目",
+        "reading": "め",
+        "meaning": "눈"
+      },
+      {
+        "type": "k",
+        "key": "ま",
+        "word": "目の当たり",
+        "reading": "まのあたり",
+        "meaning": "눈앞에서"
+      }
+    ]
+  },
+  {
+    "char": "言",
+    "level": "N5",
+    "korean": "말씀 언",
+    "meaning": "말하다, 말",
+    "on": [
+      "げん",
+      "ごん"
+    ],
+    "kun": [
+      "い.う",
+      "こと"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "げん",
+        "word": "言語",
+        "reading": "げんご",
+        "meaning": "언어"
+      },
+      {
+        "type": "o",
+        "key": "ごん",
+        "word": "伝言",
+        "reading": "でんごん",
+        "meaning": "전언"
+      },
+      {
+        "type": "k",
+        "key": "い",
+        "word": "言う",
+        "reading": "いう",
+        "meaning": "말하다"
+      },
+      {
+        "type": "k",
+        "key": "こと",
+        "word": "言葉",
+        "reading": "ことば",
+        "meaning": "말"
+      }
+    ]
+  },
+  {
+    "char": "安",
+    "level": "N5",
+    "korean": "편안할 안",
+    "meaning": "편안하다, 싸다",
+    "on": [
+      "あん"
+    ],
+    "kun": [
+      "やす.い"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "あん",
+        "word": "安心",
+        "reading": "あんしん",
+        "meaning": "안심"
+      },
+      {
+        "type": "o",
+        "key": "あん",
+        "word": "安全",
+        "reading": "あんぜん",
+        "meaning": "안전"
+      },
+      {
+        "type": "k",
+        "key": "やす",
+        "word": "安い",
+        "reading": "やすい",
+        "meaning": "싸다"
+      }
+    ]
+  },
+  {
+    "char": "口",
+    "level": "N5",
+    "korean": "입 구",
+    "meaning": "입, 출입구",
+    "on": [
+      "こう",
+      "く"
+    ],
+    "kun": [
+      "くち"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "こう",
+        "word": "人口",
+        "reading": "じんこう",
+        "meaning": "인구"
+      },
+      {
+        "type": "o",
+        "key": "く",
+        "word": "口調",
+        "reading": "くちょう",
+        "meaning": "말투"
+      },
+      {
+        "type": "k",
+        "key": "くち",
+        "word": "口",
+        "reading": "くち",
+        "meaning": "입"
+      },
+      {
+        "type": "k",
+        "key": "くち",
+        "word": "入口",
+        "reading": "いりぐち",
+        "meaning": "입구"
+      }
+    ]
+  },
+  {
+    "char": "空",
+    "level": "N5",
+    "korean": "빌 공",
+    "meaning": "하늘, 비다",
+    "on": [
+      "くう"
+    ],
+    "kun": [
+      "そら",
+      "あ.く",
+      "あ.ける",
+      "から"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "くう",
+        "word": "空気",
+        "reading": "くうき",
+        "meaning": "공기"
+      },
+      {
+        "type": "o",
+        "key": "くう",
+        "word": "空港",
+        "reading": "くうこう",
+        "meaning": "공항"
+      },
+      {
+        "type": "k",
+        "key": "そら",
+        "word": "空",
+        "reading": "そら",
+        "meaning": "하늘"
+      },
+      {
+        "type": "k",
+        "key": "あ",
+        "word": "空く",
+        "reading": "あく",
+        "meaning": "비다"
+      },
+      {
+        "type": "k",
+        "key": "あ",
+        "word": "空ける",
+        "reading": "あける",
+        "meaning": "비우다"
+      },
+      {
+        "type": "k",
+        "key": "から",
+        "word": "空",
+        "reading": "から",
+        "meaning": "빈 상태"
+      }
+    ]
+  },
+  {
+    "char": "足",
+    "level": "N5",
+    "korean": "발 족",
+    "meaning": "발, 충분하다, 더하다",
+    "on": [
+      "そく"
+    ],
+    "kun": [
+      "あし",
+      "た.りる",
+      "た.る",
+      "た.す"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "そく",
+        "word": "遠足",
+        "reading": "えんそく",
+        "meaning": "소풍"
+      },
+      {
+        "type": "o",
+        "key": "そく",
+        "word": "不足",
+        "reading": "ふそく",
+        "meaning": "부족"
+      },
+      {
+        "type": "k",
+        "key": "あし",
+        "word": "足",
+        "reading": "あし",
+        "meaning": "발, 다리"
+      },
+      {
+        "type": "k",
+        "key": "た",
+        "word": "足りる",
+        "reading": "たりる",
+        "meaning": "충분하다"
+      },
+      {
+        "type": "k",
+        "key": "た",
+        "word": "足す",
+        "reading": "たす",
+        "meaning": "더하다"
+      }
+    ]
+  },
+  {
+    "char": "店",
+    "level": "N5",
+    "korean": "가게 점",
+    "meaning": "가게",
+    "on": [
+      "てん"
+    ],
+    "kun": [
+      "みせ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "てん",
+        "word": "書店",
+        "reading": "しょてん",
+        "meaning": "서점"
+      },
+      {
+        "type": "o",
+        "key": "てん",
+        "word": "店員",
+        "reading": "てんいん",
+        "meaning": "점원"
+      },
+      {
+        "type": "k",
+        "key": "みせ",
+        "word": "店",
+        "reading": "みせ",
+        "meaning": "가게"
+      }
+    ]
+  },
+  {
+    "char": "花",
+    "level": "N5",
+    "korean": "꽃 화",
+    "meaning": "꽃",
+    "on": [
+      "か"
+    ],
+    "kun": [
+      "はな"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "か",
+        "word": "花瓶",
+        "reading": "かびん",
+        "meaning": "꽃병"
+      },
+      {
+        "type": "o",
+        "key": "か",
+        "word": "開花",
+        "reading": "かいか",
+        "meaning": "개화"
+      },
+      {
+        "type": "k",
+        "key": "はな",
+        "word": "花",
+        "reading": "はな",
+        "meaning": "꽃"
+      },
+      {
+        "type": "k",
+        "key": "はな",
+        "word": "花見",
+        "reading": "はなみ",
+        "meaning": "꽃구경"
+      }
+    ]
+  },
+  {
+    "char": "魚",
+    "level": "N5",
+    "korean": "물고기 어",
+    "meaning": "물고기, 생선",
+    "on": [
+      "ぎょ"
+    ],
+    "kun": [
+      "うお",
+      "さかな"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ぎょ",
+        "word": "金魚",
+        "reading": "きんぎょ",
+        "meaning": "금붕어"
+      },
+      {
+        "type": "o",
+        "key": "ぎょ",
+        "word": "魚介",
+        "reading": "ぎょかい",
+        "meaning": "어패류"
+      },
+      {
+        "type": "k",
+        "key": "うお",
+        "word": "魚市場",
+        "reading": "うおいちば",
+        "meaning": "어시장"
+      },
+      {
+        "type": "k",
+        "key": "さかな",
+        "word": "魚",
+        "reading": "さかな",
+        "meaning": "물고기"
+      }
+    ]
+  },
+  {
+    "char": "耳",
+    "level": "N5",
+    "korean": "귀 이",
+    "meaning": "귀",
+    "on": [
+      "じ"
+    ],
+    "kun": [
+      "みみ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "じ",
+        "word": "耳鼻科",
+        "reading": "じびか",
+        "meaning": "이비인후과"
+      },
+      {
+        "type": "k",
+        "key": "みみ",
+        "word": "耳",
+        "reading": "みみ",
+        "meaning": "귀"
+      },
+      {
+        "type": "k",
+        "key": "みみ",
+        "word": "耳元",
+        "reading": "みみもと",
+        "meaning": "귓가"
       }
     ]
   }
