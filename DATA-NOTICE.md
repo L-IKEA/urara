@@ -99,3 +99,6 @@ Imported Japanese examples, English translations, available furigana and origina
 
 ## v0.3.5-alpha.11 N2 Korean glosses — batches 12–13
 200 Korean draft glosses derived from the pinned OpenJLPT entries, CC BY-SA 4.0 (docs/ko-n2-l.js, docs/ko-n2-m.js). Source IDs, English glosses and example links preserved. Draft translations are not independently reviewed. Review candidates: 治す/直す, 載せる/乗せる, 何分 (なにぶん), 歯磨き; Korean glosses prioritize common senses while the original source remains unchanged.
+
+## v0.3.5-alpha.12 N2 Korean glosses — batches 14–15
+200 Korean draft glosses derived from the pinned OpenJLPT entries, CC BY-SA 4.0 (docs/ko-n2-n.js, docs/ko-n2-o.js). Source IDs, English glosses and example links preserved. Draft translations are not independently reviewed. Review candidates: 引き返す, 日日 (ひにち), 隔てる; Korean glosses prioritize common senses while the original source remains unchanged. Orthographic variants of まざる and まじる require contextual review.
