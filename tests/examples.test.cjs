@@ -1,1 +1,22 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');const docs=path.join(__dirname,'../docs');const read=f=>fs.readFileSync(path.join(docs,f),'utf8');test('linked example data integrity',()=>{const ctx=vm.createContext({});for(const f of ['examples.js','examples-n5.js','examples-n4.js','examples-n3.js','examples-n2.js','examples-n1.js'])vm.runInContext(read(f),ctx);const data=vm.runInContext('URARA_EXAMPLES',ctx);const rows=Object.values(data).flat();assert.equal(rows.length,13715);assert.equal(Object.keys(data).length,7243);assert.equal(new Set(rows.map(e=>e.id)).size,12613);assert.equal(new Set(rows.filter(e=>e.ko).map(e=>e.id)).size,44);for(const e of rows){assert.ok(e.ja&&Number.isInteger(e.id));if(e.f)assert.equal(e.f.replace(/\{([^{}|]+)\|([^{}|]+)\}/g,'$1'),e.ja)}new vm.Script(read('app.js'));new vm.Script(read('sw.js'))});
+
+test('example translation overlay targets unique untranslated N5 IDs and matches coverage',()=>{
+  const ctx=vm.createContext({});
+  for(const f of ['examples.js','examples-n5.js','examples-n4.js','examples-n3.js','examples-n2.js','examples-n1.js','examples-ko-a.js'])vm.runInContext(read(f),ctx);
+  const {data,ko}=vm.runInContext('({data:URARA_EXAMPLES,ko:URARA_EXAMPLE_KO})',ctx);
+  const n5ctx=vm.createContext({});
+  for(const f of ['examples.js','examples-n5.js'])vm.runInContext(read(f),n5ctx);
+  const n5=Object.values(vm.runInContext('URARA_EXAMPLES',n5ctx)).flat();
+  const rows=Object.values(data).flat(), old=new Set(rows.filter(e=>e.ko).map(e=>e.id));
+  const eligible=[...new Set(n5.filter(e=>!old.has(e.id)).map(e=>e.id))].slice(0,100);
+  const keys=Object.keys(ko).map(Number);
+  assert.equal(keys.length,100);
+  assert.deepEqual([...keys].sort((a,b)=>a-b),[...eligible].sort((a,b)=>a-b));
+  for(const k of keys){assert.ok(!old.has(k));assert.ok(/[가-힣]/.test(ko[k]));}
+  const translated=e=>Object.hasOwn(ko,e.id)||!!e.ko;
+  const cov=JSON.parse(fs.readFileSync(path.join(docs,'../data/examples-coverage.json'),'utf8'));
+  assert.equal(rows.filter(translated).length,cov.koreanTranslatedEntries);
+  assert.equal(new Set(rows.filter(translated).map(e=>e.id)).size,cov.koreanTranslatedUnique);
+  assert.equal(new Set(n5.map(e=>e.id)).size,cov.n5UniqueSentences);
+  assert.equal(new Set(n5.filter(translated).map(e=>e.id)).size,cov.n5KoreanTranslatedUnique);
+});
