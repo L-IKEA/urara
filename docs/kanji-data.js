@@ -5812,6 +5812,20 @@ const URARA_KANJI = [
         "word": "主な",
         "reading": "おもな",
         "meaning": "주된"
+      },
+      {
+        "type": "k",
+        "key": "おも",
+        "word": "主に",
+        "reading": "おもに",
+        "meaning": "주로"
+      },
+      {
+        "type": "o",
+        "key": "しゅ",
+        "word": "御主人",
+        "reading": "ごしゅじん",
+        "meaning": "남편(상대방에 대한 존칭)"
       }
     ]
   },
