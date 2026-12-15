@@ -16,12 +16,18 @@ test('example translation overlay targets unique untranslated N5 IDs and matches
   vm.runInContext(read('examples-ko-f.js'),ctx);
   const sixth=Object.keys(vm.runInContext('URARA_EXAMPLE_KO',ctx)).map(Number);
   vm.runInContext(read('examples-ko-g.js'),ctx);
+  const seventh=Object.keys(vm.runInContext('URARA_EXAMPLE_KO',ctx)).map(Number);
+  vm.runInContext(read('examples-ko-h.js'),ctx);
+  const eighth=Object.keys(vm.runInContext('URARA_EXAMPLE_KO',ctx)).map(Number);
+  vm.runInContext(read('examples-ko-i.js'),ctx);
+  const ninth=Object.keys(vm.runInContext('URARA_EXAMPLE_KO',ctx)).map(Number);
+  vm.runInContext(read('examples-ko-j.js'),ctx);
   const {data,ko}=vm.runInContext('({data:URARA_EXAMPLES,ko:URARA_EXAMPLE_KO})',ctx);
   const n5ctx=vm.createContext({});
   for(const f of ['examples.js','examples-n5.js'])vm.runInContext(read(f),n5ctx);
   const n5=Object.values(vm.runInContext('URARA_EXAMPLES',n5ctx)).flat();
   const rows=Object.values(data).flat(), old=new Set(rows.filter(e=>e.ko).map(e=>e.id));
-  const eligible=[...new Set(n5.filter(e=>!old.has(e.id)).map(e=>e.id))].slice(0,700);
+  const eligible=[...new Set(n5.filter(e=>!old.has(e.id)).map(e=>e.id))].slice(0,1000);
   const keys=Object.keys(ko).map(Number);
   assert.equal(first.length,100);
   assert.deepEqual([...first].sort((a,b)=>a-b),eligible.slice(0,100).sort((a,b)=>a-b));
@@ -33,7 +39,11 @@ test('example translation overlay targets unique untranslated N5 IDs and matches
     assert.equal(ids.length,count);
     assert.deepEqual([...ids].sort((a,b)=>a-b),eligible.slice(0,count).sort((a,b)=>a-b));
   }
-  assert.equal(keys.length,700);
+  for(const [ids,count] of [[seventh,700],[eighth,800],[ninth,900]]){
+    assert.equal(ids.length,count);
+    assert.deepEqual([...ids].sort((a,b)=>a-b),eligible.slice(0,count).sort((a,b)=>a-b));
+  }
+  assert.equal(keys.length,1000);
   assert.deepEqual([...keys].sort((a,b)=>a-b),[...eligible].sort((a,b)=>a-b));
   for(const k of keys){assert.ok(!old.has(k));assert.ok(/[가-힣]/.test(ko[k]));}
   const translated=e=>Object.hasOwn(ko,e.id)||!!e.ko;
