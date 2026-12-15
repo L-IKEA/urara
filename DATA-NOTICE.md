@@ -57,3 +57,6 @@ levels follow the consensus of common JLPT preparation materials.
 Per the EDRDG license, projects redistributing this data should keep it reasonably current.
 OpenJLPT rebuilds from upstream monthly (`.github/workflows/update-data.yml`), and
 `data/json/meta.json` records the upstream versions used.
+
+## v0.3.2 examples
+Imported Japanese examples, English translations, available furigana and original Tatoeba sentence IDs from the pinned OpenJLPT JSON vocabulary files. Added Korean draft translations for 44 unique sentences, linked to existing source IDs without changing local vocabulary IDs. Each example in Urara links to its original Tatoeba sentence and contributor information. Derived example data (docs/examples-*.js) CC BY-SA 4.0; Tatoeba originals CC BY 2.0 FR as described above. No audio recordings imported.
