@@ -78,3 +78,6 @@ Imported Japanese examples, English translations, available furigana and origina
 
 ## v0.3.5-alpha.4 N2 Korean glosses — batch 4
 100 Korean draft glosses derived from the pinned OpenJLPT entries, CC BY-SA 4.0 (docs/ko-n2-d.js). Source IDs, English glosses and example links preserved. Draft translations are not independently reviewed.
+
+## v0.3.5-alpha.5 N2 Korean glosses — batch 5
+100 Korean draft glosses derived from the pinned OpenJLPT entries, CC BY-SA 4.0 (docs/ko-n2-e.js). Source IDs, English glosses and example links preserved. Draft translations are not independently reviewed.
