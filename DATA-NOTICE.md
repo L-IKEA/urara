@@ -96,3 +96,6 @@ Imported Japanese examples, English translations, available furigana and origina
 
 ## v0.3.5-alpha.10 N2 Korean glosses — batches 10–11
 200 Korean draft glosses derived from the pinned OpenJLPT entries, CC BY-SA 4.0 (docs/ko-n2-j.js, docs/ko-n2-k.js). Source IDs, English glosses and example links preserved. Draft translations are not independently reviewed. Suspected source discrepancies: ダム, 努める, だらしない. Korean drafts reflect common Japanese senses; source data remains unchanged for later review.
+
+## v0.3.5-alpha.11 N2 Korean glosses — batches 12–13
+200 Korean draft glosses derived from the pinned OpenJLPT entries, CC BY-SA 4.0 (docs/ko-n2-l.js, docs/ko-n2-m.js). Source IDs, English glosses and example links preserved. Draft translations are not independently reviewed. Review candidates: 治す/直す, 載せる/乗せる, 何分 (なにぶん), 歯磨き; Korean glosses prioritize common senses while the original source remains unchanged.
