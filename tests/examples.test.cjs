@@ -2,15 +2,20 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 
 test('example translation overlay targets unique untranslated N5 IDs and matches coverage',()=>{
   const ctx=vm.createContext({});
-  for(const f of ['examples.js','examples-n5.js','examples-n4.js','examples-n3.js','examples-n2.js','examples-n1.js','examples-ko-a.js'])vm.runInContext(read(f),ctx);
+  for(const f of ['examples.js','examples-n5.js','examples-n4.js','examples-n3.js','examples-n2.js','examples-n1.js'])vm.runInContext(read(f),ctx);
+  vm.runInContext(read('examples-ko-a.js'),ctx);
+  const first=Object.keys(vm.runInContext('URARA_EXAMPLE_KO',ctx)).map(Number);
+  vm.runInContext(read('examples-ko-b.js'),ctx);
   const {data,ko}=vm.runInContext('({data:URARA_EXAMPLES,ko:URARA_EXAMPLE_KO})',ctx);
   const n5ctx=vm.createContext({});
   for(const f of ['examples.js','examples-n5.js'])vm.runInContext(read(f),n5ctx);
   const n5=Object.values(vm.runInContext('URARA_EXAMPLES',n5ctx)).flat();
   const rows=Object.values(data).flat(), old=new Set(rows.filter(e=>e.ko).map(e=>e.id));
-  const eligible=[...new Set(n5.filter(e=>!old.has(e.id)).map(e=>e.id))].slice(0,100);
+  const eligible=[...new Set(n5.filter(e=>!old.has(e.id)).map(e=>e.id))].slice(0,200);
   const keys=Object.keys(ko).map(Number);
-  assert.equal(keys.length,100);
+  assert.equal(first.length,100);
+  assert.deepEqual([...first].sort((a,b)=>a-b),eligible.slice(0,100).sort((a,b)=>a-b));
+  assert.equal(keys.length,200);
   assert.deepEqual([...keys].sort((a,b)=>a-b),[...eligible].sort((a,b)=>a-b));
   for(const k of keys){assert.ok(!old.has(k));assert.ok(/[가-힣]/.test(ko[k]));}
   const translated=e=>Object.hasOwn(ko,e.id)||!!e.ko;
