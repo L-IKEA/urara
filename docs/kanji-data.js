@@ -318,7 +318,7 @@ const URARA_KANJI = [
         "key": "きゅう",
         "word": "九十",
         "reading": "きゅうじゅう",
-        "meaning": "90"
+        "meaning": "구십 (90)"
       },
       {
         "type": "o",
