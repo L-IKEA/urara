@@ -1,0 +1,27 @@
+// Korean translation drafts, CC BY-SA 4.0; DATA-NOTICE.md.
+Object.assign(URARA_KO,{
+  "openjlpt-77ff01a624": "열도, 여러 섬이 줄지어 있는 섬 무리",
+  "openjlpt-8a35b4b03d": "수준, 단계, 레벨",
+  "openjlpt-da17d2355a": "벽돌",
+  "openjlpt-b34032ae3f": "연합, 여러 단체나 세력이 하나로 뭉침",
+  "openjlpt-f98e192838": "렌즈",
+  "openjlpt-037cf136b2": "양초, 초",
+  "openjlpt-9575772ddd": "로마자, 라틴 문자, 일본어의 로마자 표기",
+  "openjlpt-ee39a2f4d5": "녹음, 소리를 기록함",
+  "openjlpt-c11357e446": "사물함, 보관함, 로커",
+  "openjlpt-8de88c21d5": "로비, 건물의 대기 공간",
+  "openjlpt-285a01fc78": "논하다, 논의하다, 논쟁하다(論じる와 같은 뜻)",
+  "openjlpt-de8f13d5c6": "일영, 일본어에서 영어로",
+  "openjlpt-2670496738": "갈라지다, 나뉘다, 분기하다",
+  "openjlpt-787560a4dd": "젊어 보이다, 생기 넘치다",
+  "openjlpt-3b96c00a5b": "솟아나다, 샘솟다, 감정이나 생각이 생기다",
+  "openjlpt-8decf51bfa": "사과하다, 잘못을 빌다",
+  "openjlpt-be99846d43": "일본 전통 의복, 기모노",
+  "openjlpt-20f1c0d4bc": "비교적, 상대적으로",
+  "openjlpt-4383ca8dd3": "나눗셈",
+  "openjlpt-92f24db03c": "비교적, 꽤, 생각보다",
+  "openjlpt-e25f2eacb5": "할인, 일정 비율이나 금액을 깎음",
+  "openjlpt-bf1161cb2c": "나무로 만든 그릇, 일본식 국그릇",
+  "openjlpt-c1a788035c": "사기그릇, 밥공기나 찻잔 등의 그릇",
+  "openjlpt-4e397a279c": "원피스, 상하의가 붙어 있는 여성용 드레스"
+});

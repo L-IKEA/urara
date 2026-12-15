@@ -105,3 +105,6 @@ Imported Japanese examples, English translations, available furigana and origina
 
 ## v0.3.5-alpha.13 N2 Korean glosses — batches 16–17
 200 Korean draft glosses derived from the pinned OpenJLPT entries, CC BY-SA 4.0 (docs/ko-n2-p.js, docs/ko-n2-q.js). Source IDs, English glosses and example links preserved. Draft translations are not independently reviewed. Review candidates: 交ぜる, 三日月, みじめ, ランチ; Korean glosses prioritize common senses while the original source remains unchanged.
+
+## v0.3.5 N2 Korean glosses — final batch 18
+24 Korean draft glosses derived from the pinned OpenJLPT entries, CC BY-SA 4.0 (docs/ko-n2-r.js). All 1724 OpenJLPT N2 cards now have Korean draft glosses. Source IDs, English glosses and example links preserved. Review candidate: 湧く/沸く. Draft translations and unofficial JLPT levels are not independently reviewed.
