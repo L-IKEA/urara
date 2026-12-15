@@ -1,0 +1,89 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const root = path.join(__dirname,'..'), docs = path.join(root,'docs');
+const read = f => fs.readFileSync(path.join(docs,f),'utf8');
+const json = f => JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
+const scripts = [...read('index.html').matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
+function boot(saved = {}) {
+  const storage = new Map(Object.entries(saved)), handlers = {};
+  const nodes = new Map();
+  const node = key => { if (!nodes.has(key)) nodes.set(key,{innerHTML:'',style:{},hidden:true}); return nodes.get(key); };
+  const ctx = vm.createContext({
+    document:{querySelector:node,querySelectorAll:()=>[],addEventListener:(n,f)=>handlers[n]=f},
+    window:{addEventListener:()=>{}}, navigator:{}, location:{protocol:'file:'},
+    localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
+    setTimeout:()=>0,clearTimeout:()=>{},confirm:()=>true
+  });
+  for(const file of scripts) vm.runInContext(read(file),ctx,{filename:file});
+  const run = code => vm.runInContext(code,ctx);
+  const value = code => JSON.parse(run('JSON.stringify('+code+')'));
+  return {run,value,storage,handlers,nodes};
+}
+test('runtime deck counts match coverage metadata; N5–N2 complete',()=>{
+  const {run,value}=boot();
+  const c=json('data/korean-coverage.json');
+  assert.equal(run('all().length'),c.korean);
+  assert.equal(run('TRANSLATED_WORDS.length'),c.translated);
+  assert.deepEqual(value('Object.fromEntries(levels.map(l=>[l,all().filter(w=>w.level===l).length]))'),c.counts);
+  run('state.english=true');
+  assert.equal(run('all().length'),c.total);
+  assert.equal(run('UNTRANSLATED_WORDS.length'),c.english);
+  assert.equal(run('all().filter(w=>w.level!=="N1"&&w.lang==="en").length'),0);
+  assert.equal(run('new Set(all().map(w=>w.id)).size'),c.total);
+});
+test('PWA caches all scripts and manifest assets; cache version matches package',()=>{
+  const sw=read('sw.js'), m=JSON.parse(read('manifest.webmanifest'));
+  const cache=vm.runInNewContext(sw+'\n({cache:CACHE,assets:ASSETS})',{self:{addEventListener:()=>{}}});
+  assert.equal(cache.cache,'urara-v'+json('package.json').version);
+  assert.equal(new Set(cache.assets).size,cache.assets.length);
+  for(const file of scripts) assert.ok(cache.assets.includes('./'+file),file);
+  for(const file of ['index.html','style.css','manifest.webmanifest',...m.icons.map(i=>i.src)]) assert.ok(cache.assets.includes('./'+file),file);
+  for(const file of cache.assets) assert.ok(fs.existsSync(path.join(docs,file)),file);
+});
+test('example links resolve to cards; same sentence ID retains Japanese text',()=>{
+  const {value}=boot();
+  const info=value('(()=>{const ids=new Set([...LOCAL_WORDS,...OPENJLPT_WORDS].map(w=>w.sourceId||w.id));const texts=new Map();let orphan=0,conflict=0;for(const [k,rows] of Object.entries(URARA_EXAMPLES)){if(!ids.has(k))orphan++;for(const e of rows){if(texts.has(e.id)&&texts.get(e.id)!==e.ja)conflict++;texts.set(e.id,e.ja)}}return {orphan,conflict}})()');
+  assert.equal(info.orphan,0);assert.equal(info.conflict,0);
+});
+test('legacy backup retains records for newly translated OpenJLPT cards',()=>{
+  const id='openjlpt-77ff01a624', key=id+'|kanji';
+  const old={version:1,goal:30,level:'N2',records:{[key]:{due:123,interval:3,count:4,good:3,last:100}},daily:{'2026-01-01':4}};
+  const {run,value,storage}=boot({'kotoba-v1':JSON.stringify(old)});
+  assert.equal(run('state.level'),'N2');
+  assert.equal(run('all().find(w=>w.id==="'+id+'").lang'),'ko');
+  assert.deepEqual(value('state.records['+JSON.stringify(key)+']'),old.records[key]);
+  assert.equal(run('save()'),true);
+  assert.equal(JSON.parse(storage.get('urara-v1')).records[key].count,4);
+});
+test('rating updates only selected mode, daily count, and persistence',()=>{
+  const {run,value,storage}=boot();
+  run("begin('N2','reading','new',10);this.id=study.deck[0].w.id;study.reveal=true;rate('again')");
+  const id=run('id');
+  assert.equal(run('study.i'),1);
+  assert.equal(run('today()'),1);
+  assert.equal(run('state.records[id+"|kanji"]'),undefined);
+  const record=value('state.records[id+"|reading"]');
+  assert.equal(record.interval,10/1440);
+  assert.equal(record.count,1);assert.equal(record.good,0);
+  assert.ok(Math.abs(record.due-record.last-600000)<1);
+  assert.equal(JSON.parse(storage.get('urara-v1')).records[id+'|reading'].count,1);
+});
+test('quiz choices are unique, language-matched, and contain correct answer',()=>{
+  const {run,value}=boot();
+  run("begin('N2','quiz','new',10)");
+  const choices=value('study.choices'), correct=run('study.deck[0].w.meaning');
+  assert.equal(choices.length,4);assert.equal(new Set(choices).size,4);
+  assert.ok(choices.includes(correct));assert.ok(choices.every(c=>/[가-힣]/.test(c)));
+});
+test('TSV import rejects duplicates of hidden English cards and repeated rows',async()=>{
+  const {run,value,handlers}=boot();
+  const w=value('UNTRANSLATED_WORDS[0]');
+  const row=[w.level,w.word,w.reading,'중복 테스트'].join('\t');
+  const fresh='N2\t試験用新規語ZZ\tしけんようしんきご\t테스트 단어';
+  await handlers.change({target:{id:'wordsFile',files:[{text:async()=>[row,fresh,fresh].join('\n')}],value:'x'}});
+  assert.equal(run('state.custom.length'),1);
+  assert.equal(run('state.custom[0].word'),'試験用新規語ZZ');
+});
