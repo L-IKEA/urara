@@ -87,3 +87,22 @@ test('TSV import rejects duplicates of hidden English cards and repeated rows',a
   assert.equal(run('state.custom.length'),1);
   assert.equal(run('state.custom[0].word'),'試験用新規語ZZ');
 });
+
+test('targeted review overlays preserve original IDs, source glosses and examples',()=>{
+  const {run,value}=boot();
+  const entries=value('Object.entries(URARA_REVIEW)');
+  assert.equal(entries.length,22);
+  for(const [id,r] of entries){
+    const row=value('OPENJLPT_WORDS.find(w=>w.id==='+JSON.stringify(id)+')');
+    const card=value('all().find(w=>w.id==='+JSON.stringify(id)+')');
+    assert.ok(row&&card,id);assert.equal(row.word,r.word);assert.equal(row.reading,r.reading);
+    assert.equal(card.meaning,r.meaning);assert.equal(card.pos,r.pos);
+    assert.equal(card.meaningEn,row.meaning);assert.equal(card.sourcePos,row.pos);
+    assert.ok(card.reviewNote&&/[가-힣]/.test(card.meaning));
+    assert.equal(run('examplesFor(all().find(w=>w.id==='+JSON.stringify(id)+')).length'),run('examplesFor(OPENJLPT_WORDS.find(w=>w.id==='+JSON.stringify(id)+')).length'));
+  }
+  assert.equal(run('all().find(w=>w.word==="せめて").pos'),'adv');
+  assert.equal(run('all().length'),4972);
+  run('detailId="openjlpt-5b1670aea6"');
+  assert.ok(run('wordDetail()').includes('검수 메모'));
+});

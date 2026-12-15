@@ -108,3 +108,16 @@ Imported Japanese examples, English translations, available furigana and origina
 
 ## v0.3.5 N2 Korean glosses — final batch 18
 24 Korean draft glosses derived from the pinned OpenJLPT entries, CC BY-SA 4.0 (docs/ko-n2-r.js). All 1724 OpenJLPT N2 cards now have Korean draft glosses. Source IDs, English glosses and example links preserved. Review candidate: 湧く/沸く. Draft translations and unofficial JLPT levels are not independently reviewed.
+
+## v0.3.7 targeted editorial review
+22 OpenJLPT-derived cards in docs/ko-review.js, CC BY-SA 4.0. Original datasets unchanged. Korean meanings and notes are editorial paraphrases, not dictionary quotations. Selected reference checks (Kotobank / Digital Daijisen and other displayed dictionaries):
+- せめて https://kotobank.jp/word/%E3%81%9B%E3%82%81%E3%81%A6-548899
+- 何分 https://kotobank.jp/word/%E4%BD%95%E5%88%86-589306
+- 努める https://kotobank.jp/word/%E5%8A%AA%E3%82%81%E3%82%8B-572055
+- だらしない https://kotobank.jp/word/%E3%81%A0%E3%82%89%E3%81%97%E3%81%AA%E3%81%84-322655
+- 隔てる https://kotobank.jp/word/%E9%9A%94%E3%81%A6%E3%82%8B-624912
+- 引き返す https://kotobank.jp/word/%E5%BC%95%E8%BF%94%E3%81%99-609010
+- 交ぜる https://kotobank.jp/word/%E4%BA%A4%E3%81%9C%E3%82%8B-2083605
+- 混じる https://kotobank.jp/word/%E6%B7%B7%E3%81%98%E3%82%8B-506174
+- 湧く https://kotobank.jp/word/%E6%B9%A7%E3%81%8F-664874
+Remaining entries reviewed editorially, not independently dictionary-validated. Orthographic distinctions are usage tendencies, not absolute rules.
