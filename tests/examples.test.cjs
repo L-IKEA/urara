@@ -56,8 +56,21 @@ test('example translation overlay targets unique untranslated N5 IDs and matches
   assert.equal(keys.length,1211);
   assert.deepEqual([...keys].sort((a,b)=>a-b),[...eligible].sort((a,b)=>a-b));
   for(const k of keys){assert.ok(!old.has(k));assert.ok(/[가-힣]/.test(ko[k]));}
-  const translated=e=>Object.hasOwn(ko,e.id)||!!e.ko;
+  const newctx=vm.createContext({});
+  vm.runInContext('const URARA_EXAMPLE_KO = Object.create(null)',newctx);
+  vm.runInContext(read('examples-ko-next.js'),newctx);
+  const next=vm.runInContext('URARA_EXAMPLE_KO',newctx);
+  const allIds=new Set(rows.map(e=>e.id));
+  for(const [key,value] of Object.entries(next)){
+    const id=Number(key);
+    assert.ok(allIds.has(id) && !old.has(id) && !Object.hasOwn(ko,key), 'A new draft must target an untranslated ID');
+    assert.ok(typeof value==='string' && /[가-힣]/.test(value));
+  }
+  assert.match(read('index.html'),/examples-ko-next\.js"><\/script><script src="app\.js"/);
+  assert.match(read('sw.js'),/examples-ko-next\.js/);
+  const translated=e=>Object.hasOwn(ko,e.id)||Object.hasOwn(next,e.id)||!!e.ko;
   const cov=JSON.parse(fs.readFileSync(path.join(docs,'../data/examples-coverage.json'),'utf8'));
+  assert.equal(Object.keys(next).length + keys.length,cov.overlayKoreanTranslatedUnique);
   assert.equal(rows.filter(translated).length,cov.koreanTranslatedEntries);
   assert.equal(new Set(rows.filter(translated).map(e=>e.id)).size,cov.koreanTranslatedUnique);
   assert.equal(new Set(n5.map(e=>e.id)).size,cov.n5UniqueSentences);

@@ -1,4 +1,4 @@
-# Urara v0.3.8-alpha.5
+# Urara v0.3.8-alpha.6
 
 개인용 한국어 일본어 학습 앱. 프레임워크나 외부 서버 없이 실행 가능한 PWA 소스입니다.
 
@@ -203,3 +203,9 @@ Settings → Pages → Deploy from a branch → main /docs → Save. 예상 주�
 - docs/examples-ko-k.js, examples-ko-l.js, examples-ko-m.js 추가. 기존 ID, 번역, 일본어·영어 원문, 후리가나 및 학습 기록 유지. 전문 검수 미완료.
 - 원문/영어 불일치 검수 후보: 201079(유명한 선생님), 78052(부모 모두 생존하는 것은 아니라는 부분 부정), 219866(부정문), 150168(しもやけ는 동창). 문맥·원문 검수 후보: 79781(문장 구두점), 143446(대양 수에 관한 오래된 분류), 235285(어색한 문법). 일본어 우선 번역이며 원문 진술의 사실성을 보증하지 않음.
 - 다른 급수에서 공유되는 N5 번역도 재사용: N4 29/1222, N3 41/3098, N2 36/3002, N1 22/4640. 급수별 고유 문장 수는 중복될 수 있으므로 합산하지 않음.
+
+## Continuing Korean example drafts
+
+- `node scripts/examples-ko.cjs status` shows global and level coverage. `node scripts/examples-ko.cjs queue 100` lists the next untranslated IDs, in level order and deduplicated across levels.
+- Translate from the Japanese original. Prepare a JSON array of `{"id":123,"ko":"한국어 문장","note":"Optional review note"}` entries in queue order (up to 100), run `node scripts/examples-ko.cjs apply batch.json`, and run `npm test`. The script updates the overlay, coverage and cache version. Existing source text and earlier translations are left intact.
+- Structural checks do not certify translation quality. The draft review notes are in `data/examples-ko-review.json`.
