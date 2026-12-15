@@ -423,6 +423,13 @@ const URARA_KANJI = [
       {
         "type": "o",
         "key": "じゅう",
+        "word": "十",
+        "reading": "じゅう",
+        "meaning": "열"
+      },
+      {
+        "type": "o",
+        "key": "じゅう",
         "word": "十円",
         "reading": "じゅうえん",
         "meaning": "10엔"
@@ -456,6 +463,13 @@ const URARA_KANJI = [
       {
         "type": "o",
         "key": "ひゃく",
+        "word": "百",
+        "reading": "ひゃく",
+        "meaning": "백"
+      },
+      {
+        "type": "o",
+        "key": "ひゃく",
         "word": "百円",
         "reading": "ひゃくえん",
         "meaning": "100엔"
@@ -474,6 +488,13 @@ const URARA_KANJI = [
       "ち"
     ],
     "examples": [
+      {
+        "type": "o",
+        "key": "せん",
+        "word": "千",
+        "reading": "せん",
+        "meaning": "천"
+      },
       {
         "type": "o",
         "key": "せん",
