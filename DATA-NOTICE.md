@@ -90,3 +90,6 @@ Imported Japanese examples, English translations, available furigana and origina
 
 ## v0.3.5-alpha.8 N2 Korean glosses — batch 8
 100 Korean draft glosses derived from the pinned OpenJLPT entries, CC BY-SA 4.0 (docs/ko-n2-h.js). Source IDs, English glosses and example links preserved. Draft translations are not independently reviewed.
+
+## v0.3.5-alpha.9 N2 Korean glosses — batch 9
+100 Korean draft glosses derived from the pinned OpenJLPT entries, CC BY-SA 4.0 (docs/ko-n2-i.js). Source IDs, English glosses and example links preserved. Draft translations are not independently reviewed. The source entry for せめて appears to conflate an adverb with a noun; the Korean draft reflects the usual adverb sense and flags the discrepancy for review.
