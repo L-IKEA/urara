@@ -15051,5 +15051,1969 @@ const URARA_KANJI = [
         "meaning": "직장"
       }
     ]
+  },
+  {
+    "char": "与",
+    "level": "N3",
+    "korean": "줄 여",
+    "meaning": "주다, 부여하다",
+    "on": [
+      "よ"
+    ],
+    "kun": [
+      "あた.える"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "よ",
+        "word": "給与",
+        "reading": "きゅうよ",
+        "meaning": "급여"
+      },
+      {
+        "type": "o",
+        "key": "よ",
+        "word": "関与",
+        "reading": "かんよ",
+        "meaning": "관여"
+      },
+      {
+        "type": "k",
+        "key": "あた",
+        "word": "与える",
+        "reading": "あたえる",
+        "meaning": "주다"
+      }
+    ]
+  },
+  {
+    "char": "供",
+    "level": "N3",
+    "korean": "이바지할 공",
+    "meaning": "제공하다, 함께하다",
+    "on": [
+      "きょう",
+      "く"
+    ],
+    "kun": [
+      "そな.える",
+      "とも"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "きょう",
+        "word": "提供",
+        "reading": "ていきょう",
+        "meaning": "제공"
+      },
+      {
+        "type": "o",
+        "key": "きょう",
+        "word": "供給",
+        "reading": "きょうきゅう",
+        "meaning": "공급"
+      },
+      {
+        "type": "o",
+        "key": "く",
+        "word": "供養",
+        "reading": "くよう",
+        "meaning": "공양, 추모"
+      },
+      {
+        "type": "k",
+        "key": "そな",
+        "word": "供える",
+        "reading": "そなえる",
+        "meaning": "바치다"
+      },
+      {
+        "type": "k",
+        "key": "とも",
+        "word": "供",
+        "reading": "とも",
+        "meaning": "동행하는 사람"
+      }
+    ]
+  },
+  {
+    "char": "役",
+    "level": "N3",
+    "korean": "부릴 역",
+    "meaning": "역할, 직무",
+    "on": [
+      "やく",
+      "えき"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "やく",
+        "word": "役割",
+        "reading": "やくわり",
+        "meaning": "역할"
+      },
+      {
+        "type": "o",
+        "key": "やく",
+        "word": "役所",
+        "reading": "やくしょ",
+        "meaning": "관공서"
+      },
+      {
+        "type": "o",
+        "key": "えき",
+        "word": "兵役",
+        "reading": "へいえき",
+        "meaning": "병역"
+      }
+    ]
+  },
+  {
+    "char": "構",
+    "level": "N3",
+    "korean": "얽을 구",
+    "meaning": "구성하다, 신경 쓰다",
+    "on": [
+      "こう"
+    ],
+    "kun": [
+      "かま.える",
+      "かま.う"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "こう",
+        "word": "構造",
+        "reading": "こうぞう",
+        "meaning": "구조"
+      },
+      {
+        "type": "o",
+        "key": "こう",
+        "word": "結構",
+        "reading": "けっこう",
+        "meaning": "상당히, 괜찮음"
+      },
+      {
+        "type": "k",
+        "key": "かま",
+        "word": "構える",
+        "reading": "かまえる",
+        "meaning": "자세를 취하다"
+      },
+      {
+        "type": "k",
+        "key": "かま",
+        "word": "構う",
+        "reading": "かまう",
+        "meaning": "상관하다"
+      }
+    ]
+  },
+  {
+    "char": "割",
+    "level": "N3",
+    "korean": "벨 할",
+    "meaning": "나누다, 비율, 깨지다",
+    "on": [
+      "かつ"
+    ],
+    "kun": [
+      "わ.る",
+      "わり",
+      "わ.れる",
+      "さ.く"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "かつ",
+        "word": "分割",
+        "reading": "ぶんかつ",
+        "meaning": "분할"
+      },
+      {
+        "type": "k",
+        "key": "わ",
+        "word": "割る",
+        "reading": "わる",
+        "meaning": "나누다, 깨다"
+      },
+      {
+        "type": "k",
+        "key": "わ",
+        "word": "割れる",
+        "reading": "われる",
+        "meaning": "깨지다"
+      },
+      {
+        "type": "k",
+        "key": "わり",
+        "word": "割合",
+        "reading": "わりあい",
+        "meaning": "비율"
+      }
+    ]
+  },
+  {
+    "char": "費",
+    "level": "N3",
+    "korean": "쓸 비",
+    "meaning": "비용, 쓰다",
+    "on": [
+      "ひ"
+    ],
+    "kun": [
+      "つい.やす",
+      "つい.える"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ひ",
+        "word": "費用",
+        "reading": "ひよう",
+        "meaning": "비용"
+      },
+      {
+        "type": "o",
+        "key": "ひ",
+        "word": "消費",
+        "reading": "しょうひ",
+        "meaning": "소비"
+      },
+      {
+        "type": "k",
+        "key": "つい",
+        "word": "費やす",
+        "reading": "ついやす",
+        "meaning": "소비하다, 들이다"
+      }
+    ]
+  },
+  {
+    "char": "付",
+    "level": "N3",
+    "korean": "부칠 부",
+    "meaning": "붙이다, 붙다",
+    "on": [
+      "ふ"
+    ],
+    "kun": [
+      "つ.ける",
+      "つ.く"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ふ",
+        "word": "付近",
+        "reading": "ふきん",
+        "meaning": "부근"
+      },
+      {
+        "type": "o",
+        "key": "ふ",
+        "word": "付属",
+        "reading": "ふぞく",
+        "meaning": "부속"
+      },
+      {
+        "type": "k",
+        "key": "つ",
+        "word": "付ける",
+        "reading": "つける",
+        "meaning": "붙이다"
+      },
+      {
+        "type": "k",
+        "key": "つ",
+        "word": "付く",
+        "reading": "つく",
+        "meaning": "붙다"
+      }
+    ]
+  },
+  {
+    "char": "由",
+    "level": "N3",
+    "korean": "말미암을 유",
+    "meaning": "이유, 유래",
+    "on": [
+      "ゆ",
+      "ゆう",
+      "ゆい"
+    ],
+    "kun": [
+      "よし"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ゆう",
+        "word": "理由",
+        "reading": "りゆう",
+        "meaning": "이유"
+      },
+      {
+        "type": "o",
+        "key": "ゆう",
+        "word": "自由",
+        "reading": "じゆう",
+        "meaning": "자유"
+      },
+      {
+        "type": "o",
+        "key": "ゆい",
+        "word": "由緒",
+        "reading": "ゆいしょ",
+        "meaning": "유서, 유래"
+      },
+      {
+        "type": "o",
+        "key": "ゆ",
+        "word": "由来",
+        "reading": "ゆらい",
+        "meaning": "유래"
+      }
+    ]
+  },
+  {
+    "char": "難",
+    "level": "N3",
+    "korean": "어려울 난",
+    "meaning": "어렵다, 곤란",
+    "on": [
+      "なん"
+    ],
+    "kun": [
+      "かた.い",
+      "むずか.しい"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "なん",
+        "word": "困難",
+        "reading": "こんなん",
+        "meaning": "곤란"
+      },
+      {
+        "type": "o",
+        "key": "なん",
+        "word": "難問",
+        "reading": "なんもん",
+        "meaning": "난제"
+      },
+      {
+        "type": "k",
+        "key": "むずか",
+        "word": "難しい",
+        "reading": "むずかしい",
+        "meaning": "어렵다"
+      },
+      {
+        "type": "k",
+        "key": "かた",
+        "word": "有り難い",
+        "reading": "ありがたい",
+        "meaning": "고맙다"
+      }
+    ]
+  },
+  {
+    "char": "優",
+    "level": "N3",
+    "korean": "넉넉할 우",
+    "meaning": "우수하다, 상냥하다",
+    "on": [
+      "ゆう"
+    ],
+    "kun": [
+      "やさ.しい",
+      "すぐ.れる"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ゆう",
+        "word": "優勝",
+        "reading": "ゆうしょう",
+        "meaning": "우승"
+      },
+      {
+        "type": "o",
+        "key": "ゆう",
+        "word": "優秀",
+        "reading": "ゆうしゅう",
+        "meaning": "우수함"
+      },
+      {
+        "type": "k",
+        "key": "やさ",
+        "word": "優しい",
+        "reading": "やさしい",
+        "meaning": "상냥하다"
+      },
+      {
+        "type": "k",
+        "key": "すぐ",
+        "word": "優れる",
+        "reading": "すぐれる",
+        "meaning": "뛰어나다"
+      }
+    ]
+  },
+  {
+    "char": "夫",
+    "level": "N3",
+    "korean": "지아비 부",
+    "meaning": "남편, 성인 남자",
+    "on": [
+      "ふ",
+      "ふう"
+    ],
+    "kun": [
+      "おっと"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ふ",
+        "word": "夫人",
+        "reading": "ふじん",
+        "meaning": "부인"
+      },
+      {
+        "type": "o",
+        "key": "ふう",
+        "word": "夫婦",
+        "reading": "ふうふ",
+        "meaning": "부부"
+      },
+      {
+        "type": "k",
+        "key": "おっと",
+        "word": "夫",
+        "reading": "おっと",
+        "meaning": "남편"
+      }
+    ]
+  },
+  {
+    "char": "収",
+    "level": "N3",
+    "korean": "거둘 수",
+    "meaning": "거두다, 수입",
+    "on": [
+      "しゅう"
+    ],
+    "kun": [
+      "おさ.める",
+      "おさ.まる"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しゅう",
+        "word": "収入",
+        "reading": "しゅうにゅう",
+        "meaning": "수입"
+      },
+      {
+        "type": "o",
+        "key": "しゅう",
+        "word": "収集",
+        "reading": "しゅうしゅう",
+        "meaning": "수집"
+      },
+      {
+        "type": "k",
+        "key": "おさ",
+        "word": "収める",
+        "reading": "おさめる",
+        "meaning": "거두다"
+      }
+    ]
+  },
+  {
+    "char": "断",
+    "level": "N3",
+    "korean": "끊을 단",
+    "meaning": "끊다, 거절하다, 판단하다",
+    "on": [
+      "だん"
+    ],
+    "kun": [
+      "た.つ",
+      "ことわ.る"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "だん",
+        "word": "判断",
+        "reading": "はんだん",
+        "meaning": "판단"
+      },
+      {
+        "type": "o",
+        "key": "だん",
+        "word": "断水",
+        "reading": "だんすい",
+        "meaning": "단수"
+      },
+      {
+        "type": "k",
+        "key": "た",
+        "word": "断つ",
+        "reading": "たつ",
+        "meaning": "끊다"
+      },
+      {
+        "type": "k",
+        "key": "ことわ",
+        "word": "断る",
+        "reading": "ことわる",
+        "meaning": "거절하다"
+      }
+    ]
+  },
+  {
+    "char": "石",
+    "level": "N3",
+    "korean": "돌 석",
+    "meaning": "돌",
+    "on": [
+      "せき",
+      "しゃく",
+      "こく"
+    ],
+    "kun": [
+      "いし"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "せき",
+        "word": "石油",
+        "reading": "せきゆ",
+        "meaning": "석유"
+      },
+      {
+        "type": "o",
+        "key": "せき",
+        "word": "宝石",
+        "reading": "ほうせき",
+        "meaning": "보석"
+      },
+      {
+        "type": "k",
+        "key": "いし",
+        "word": "石",
+        "reading": "いし",
+        "meaning": "돌"
+      }
+    ]
+  },
+  {
+    "char": "違",
+    "level": "N3",
+    "korean": "어긋날 위",
+    "meaning": "다르다, 어기다",
+    "on": [
+      "い"
+    ],
+    "kun": [
+      "ちが.う",
+      "ちが.える"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "い",
+        "word": "違反",
+        "reading": "いはん",
+        "meaning": "위반"
+      },
+      {
+        "type": "o",
+        "key": "い",
+        "word": "相違",
+        "reading": "そうい",
+        "meaning": "차이"
+      },
+      {
+        "type": "k",
+        "key": "ちが",
+        "word": "違う",
+        "reading": "ちがう",
+        "meaning": "다르다"
+      },
+      {
+        "type": "k",
+        "key": "ちが",
+        "word": "間違える",
+        "reading": "まちがえる",
+        "meaning": "틀리다"
+      }
+    ]
+  },
+  {
+    "char": "消",
+    "level": "N3",
+    "korean": "사라질 소",
+    "meaning": "사라지다, 끄다",
+    "on": [
+      "しょう"
+    ],
+    "kun": [
+      "き.える",
+      "け.す"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しょう",
+        "word": "消費",
+        "reading": "しょうひ",
+        "meaning": "소비"
+      },
+      {
+        "type": "o",
+        "key": "しょう",
+        "word": "消火",
+        "reading": "しょうか",
+        "meaning": "소화, 불을 끔"
+      },
+      {
+        "type": "k",
+        "key": "き",
+        "word": "消える",
+        "reading": "きえる",
+        "meaning": "사라지다"
+      },
+      {
+        "type": "k",
+        "key": "け",
+        "word": "消す",
+        "reading": "けす",
+        "meaning": "끄다, 지우다"
+      }
+    ]
+  },
+  {
+    "char": "神",
+    "level": "N3",
+    "korean": "귀신 신",
+    "meaning": "신, 정신",
+    "on": [
+      "しん",
+      "じん"
+    ],
+    "kun": [
+      "かみ",
+      "かん",
+      "こう"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しん",
+        "word": "神経",
+        "reading": "しんけい",
+        "meaning": "신경"
+      },
+      {
+        "type": "o",
+        "key": "じん",
+        "word": "神社",
+        "reading": "じんじゃ",
+        "meaning": "신사"
+      },
+      {
+        "type": "k",
+        "key": "かみ",
+        "word": "神",
+        "reading": "かみ",
+        "meaning": "신"
+      },
+      {
+        "type": "k",
+        "key": "かん",
+        "word": "神主",
+        "reading": "かんぬし",
+        "meaning": "신사의 신관"
+      }
+    ]
+  },
+  {
+    "char": "番",
+    "level": "N3",
+    "korean": "차례 번",
+    "meaning": "차례, 번호, 당번",
+    "on": [
+      "ばん"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ばん",
+        "word": "番号",
+        "reading": "ばんごう",
+        "meaning": "번호"
+      },
+      {
+        "type": "o",
+        "key": "ばん",
+        "word": "番組",
+        "reading": "ばんぐみ",
+        "meaning": "방송 프로그램"
+      },
+      {
+        "type": "o",
+        "key": "ばん",
+        "word": "一番",
+        "reading": "いちばん",
+        "meaning": "첫째, 가장"
+      }
+    ]
+  },
+  {
+    "char": "規",
+    "level": "N3",
+    "korean": "법 규",
+    "meaning": "규칙, 기준",
+    "on": [
+      "き"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "き",
+        "word": "規則",
+        "reading": "きそく",
+        "meaning": "규칙"
+      },
+      {
+        "type": "o",
+        "key": "き",
+        "word": "規模",
+        "reading": "きぼ",
+        "meaning": "규모"
+      },
+      {
+        "type": "o",
+        "key": "き",
+        "word": "定規",
+        "reading": "じょうぎ",
+        "meaning": "자, 잣대"
+      }
+    ]
+  },
+  {
+    "char": "術",
+    "level": "N3",
+    "korean": "재주 술",
+    "meaning": "기술, 방법",
+    "on": [
+      "じゅつ"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "じゅつ",
+        "word": "技術",
+        "reading": "ぎじゅつ",
+        "meaning": "기술"
+      },
+      {
+        "type": "o",
+        "key": "じゅつ",
+        "word": "芸術",
+        "reading": "げいじゅつ",
+        "meaning": "예술"
+      },
+      {
+        "type": "o",
+        "key": "じゅつ",
+        "word": "手術",
+        "reading": "しゅじゅつ",
+        "meaning": "수술"
+      }
+    ]
+  },
+  {
+    "char": "備",
+    "level": "N3",
+    "korean": "갖출 비",
+    "meaning": "준비하다, 갖추다",
+    "on": [
+      "び"
+    ],
+    "kun": [
+      "そな.える",
+      "そな.わる"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "び",
+        "word": "準備",
+        "reading": "じゅんび",
+        "meaning": "준비"
+      },
+      {
+        "type": "o",
+        "key": "び",
+        "word": "設備",
+        "reading": "せつび",
+        "meaning": "설비"
+      },
+      {
+        "type": "k",
+        "key": "そな",
+        "word": "備える",
+        "reading": "そなえる",
+        "meaning": "갖추다, 대비하다"
+      },
+      {
+        "type": "k",
+        "key": "そな",
+        "word": "備わる",
+        "reading": "そなわる",
+        "meaning": "갖추어져 있다"
+      }
+    ]
+  },
+  {
+    "char": "宅",
+    "level": "N3",
+    "korean": "집 택",
+    "meaning": "집, 거처",
+    "on": [
+      "たく"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "たく",
+        "word": "住宅",
+        "reading": "じゅうたく",
+        "meaning": "주택"
+      },
+      {
+        "type": "o",
+        "key": "たく",
+        "word": "自宅",
+        "reading": "じたく",
+        "meaning": "자택"
+      },
+      {
+        "type": "o",
+        "key": "たく",
+        "word": "帰宅",
+        "reading": "きたく",
+        "meaning": "귀가"
+      }
+    ]
+  },
+  {
+    "char": "害",
+    "level": "N3",
+    "korean": "해칠 해",
+    "meaning": "해, 피해",
+    "on": [
+      "がい"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "がい",
+        "word": "被害",
+        "reading": "ひがい",
+        "meaning": "피해"
+      },
+      {
+        "type": "o",
+        "key": "がい",
+        "word": "障害",
+        "reading": "しょうがい",
+        "meaning": "장애"
+      },
+      {
+        "type": "o",
+        "key": "がい",
+        "word": "害",
+        "reading": "がい",
+        "meaning": "해"
+      }
+    ]
+  },
+  {
+    "char": "配",
+    "level": "N3",
+    "korean": "나눌 배",
+    "meaning": "나누다, 배치하다",
+    "on": [
+      "はい"
+    ],
+    "kun": [
+      "くば.る"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "はい",
+        "word": "心配",
+        "reading": "しんぱい",
+        "meaning": "걱정"
+      },
+      {
+        "type": "o",
+        "key": "はい",
+        "word": "配達",
+        "reading": "はいたつ",
+        "meaning": "배달"
+      },
+      {
+        "type": "o",
+        "key": "はい",
+        "word": "配置",
+        "reading": "はいち",
+        "meaning": "배치"
+      },
+      {
+        "type": "k",
+        "key": "くば",
+        "word": "配る",
+        "reading": "くばる",
+        "meaning": "나누어 주다"
+      }
+    ]
+  },
+  {
+    "char": "警",
+    "level": "N3",
+    "korean": "깨우칠 경",
+    "meaning": "경계, 경고",
+    "on": [
+      "けい"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "けい",
+        "word": "警察",
+        "reading": "けいさつ",
+        "meaning": "경찰"
+      },
+      {
+        "type": "o",
+        "key": "けい",
+        "word": "警告",
+        "reading": "けいこく",
+        "meaning": "경고"
+      },
+      {
+        "type": "o",
+        "key": "けい",
+        "word": "警備",
+        "reading": "けいび",
+        "meaning": "경비"
+      }
+    ]
+  },
+  {
+    "char": "育",
+    "level": "N3",
+    "korean": "기를 육",
+    "meaning": "기르다, 자라다",
+    "on": [
+      "いく"
+    ],
+    "kun": [
+      "そだ.つ",
+      "そだ.てる",
+      "はぐく.む"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "いく",
+        "word": "教育",
+        "reading": "きょういく",
+        "meaning": "교육"
+      },
+      {
+        "type": "o",
+        "key": "いく",
+        "word": "体育",
+        "reading": "たいいく",
+        "meaning": "체육"
+      },
+      {
+        "type": "k",
+        "key": "そだ",
+        "word": "育つ",
+        "reading": "そだつ",
+        "meaning": "자라다"
+      },
+      {
+        "type": "k",
+        "key": "そだ",
+        "word": "育てる",
+        "reading": "そだてる",
+        "meaning": "기르다"
+      },
+      {
+        "type": "k",
+        "key": "はぐく",
+        "word": "育む",
+        "reading": "はぐくむ",
+        "meaning": "길러 내다"
+      }
+    ]
+  },
+  {
+    "char": "席",
+    "level": "N3",
+    "korean": "자리 석",
+    "meaning": "자리, 좌석",
+    "on": [
+      "せき"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "せき",
+        "word": "席",
+        "reading": "せき",
+        "meaning": "자리"
+      },
+      {
+        "type": "o",
+        "key": "せき",
+        "word": "出席",
+        "reading": "しゅっせき",
+        "meaning": "출석"
+      },
+      {
+        "type": "o",
+        "key": "せき",
+        "word": "欠席",
+        "reading": "けっせき",
+        "meaning": "결석"
+      }
+    ]
+  },
+  {
+    "char": "訪",
+    "level": "N3",
+    "korean": "찾을 방",
+    "meaning": "방문하다, 찾아오다",
+    "on": [
+      "ほう"
+    ],
+    "kun": [
+      "おとず.れる",
+      "たず.ねる"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ほう",
+        "word": "訪問",
+        "reading": "ほうもん",
+        "meaning": "방문"
+      },
+      {
+        "type": "o",
+        "key": "ほう",
+        "word": "来訪",
+        "reading": "らいほう",
+        "meaning": "찾아옴"
+      },
+      {
+        "type": "k",
+        "key": "おとず",
+        "word": "訪れる",
+        "reading": "おとずれる",
+        "meaning": "찾아오다"
+      },
+      {
+        "type": "k",
+        "key": "たず",
+        "word": "訪ねる",
+        "reading": "たずねる",
+        "meaning": "방문하다"
+      }
+    ]
+  },
+  {
+    "char": "残",
+    "level": "N3",
+    "korean": "남을 잔",
+    "meaning": "남다, 남기다",
+    "on": [
+      "ざん"
+    ],
+    "kun": [
+      "のこ.る",
+      "のこ.す"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ざん",
+        "word": "残念",
+        "reading": "ざんねん",
+        "meaning": "아쉬움"
+      },
+      {
+        "type": "o",
+        "key": "ざん",
+        "word": "残業",
+        "reading": "ざんぎょう",
+        "meaning": "초과 근무"
+      },
+      {
+        "type": "k",
+        "key": "のこ",
+        "word": "残る",
+        "reading": "のこる",
+        "meaning": "남다"
+      },
+      {
+        "type": "k",
+        "key": "のこ",
+        "word": "残す",
+        "reading": "のこす",
+        "meaning": "남기다"
+      }
+    ]
+  },
+  {
+    "char": "想",
+    "level": "N3",
+    "korean": "생각 상",
+    "meaning": "생각, 상상",
+    "on": [
+      "そう",
+      "そ"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "そう",
+        "word": "想像",
+        "reading": "そうぞう",
+        "meaning": "상상"
+      },
+      {
+        "type": "o",
+        "key": "そう",
+        "word": "感想",
+        "reading": "かんそう",
+        "meaning": "감상"
+      },
+      {
+        "type": "o",
+        "key": "そう",
+        "word": "予想",
+        "reading": "よそう",
+        "meaning": "예상"
+      },
+      {
+        "type": "o",
+        "key": "そ",
+        "word": "愛想",
+        "reading": "あいそ",
+        "meaning": "붙임성"
+      }
+    ]
+  },
+  {
+    "char": "念",
+    "level": "N3",
+    "korean": "생각 념",
+    "meaning": "생각, 마음, 염원",
+    "on": [
+      "ねん"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ねん",
+        "word": "残念",
+        "reading": "ざんねん",
+        "meaning": "아쉬움"
+      },
+      {
+        "type": "o",
+        "key": "ねん",
+        "word": "記念",
+        "reading": "きねん",
+        "meaning": "기념"
+      },
+      {
+        "type": "o",
+        "key": "ねん",
+        "word": "念",
+        "reading": "ねん",
+        "meaning": "생각, 마음"
+      }
+    ]
+  },
+  {
+    "char": "助",
+    "level": "N3",
+    "korean": "도울 조",
+    "meaning": "돕다, 구하다",
+    "on": [
+      "じょ"
+    ],
+    "kun": [
+      "たす.ける",
+      "たす.かる",
+      "すけ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "じょ",
+        "word": "援助",
+        "reading": "えんじょ",
+        "meaning": "원조"
+      },
+      {
+        "type": "o",
+        "key": "じょ",
+        "word": "助手",
+        "reading": "じょしゅ",
+        "meaning": "조수"
+      },
+      {
+        "type": "k",
+        "key": "たす",
+        "word": "助ける",
+        "reading": "たすける",
+        "meaning": "돕다, 구하다"
+      },
+      {
+        "type": "k",
+        "key": "たす",
+        "word": "助かる",
+        "reading": "たすかる",
+        "meaning": "구조되다, 도움이 되다"
+      }
+    ]
+  },
+  {
+    "char": "労",
+    "level": "N3",
+    "korean": "수고로울 로",
+    "meaning": "수고, 노동",
+    "on": [
+      "ろう"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ろう",
+        "word": "労働",
+        "reading": "ろうどう",
+        "meaning": "노동"
+      },
+      {
+        "type": "o",
+        "key": "ろう",
+        "word": "苦労",
+        "reading": "くろう",
+        "meaning": "고생"
+      },
+      {
+        "type": "o",
+        "key": "ろう",
+        "word": "疲労",
+        "reading": "ひろう",
+        "meaning": "피로"
+      }
+    ]
+  },
+  {
+    "char": "例",
+    "level": "N3",
+    "korean": "법식 례",
+    "meaning": "예, 사례, 관례",
+    "on": [
+      "れい"
+    ],
+    "kun": [
+      "たと.える"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "れい",
+        "word": "例",
+        "reading": "れい",
+        "meaning": "예"
+      },
+      {
+        "type": "o",
+        "key": "れい",
+        "word": "例外",
+        "reading": "れいがい",
+        "meaning": "예외"
+      },
+      {
+        "type": "k",
+        "key": "たと",
+        "word": "例える",
+        "reading": "たとえる",
+        "meaning": "비유하다"
+      },
+      {
+        "type": "k",
+        "key": "たと",
+        "word": "例えば",
+        "reading": "たとえば",
+        "meaning": "예를 들면"
+      }
+    ]
+  },
+  {
+    "char": "然",
+    "level": "N3",
+    "korean": "그럴 연",
+    "meaning": "그러함, 상태",
+    "on": [
+      "ぜん",
+      "ねん"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ぜん",
+        "word": "自然",
+        "reading": "しぜん",
+        "meaning": "자연"
+      },
+      {
+        "type": "o",
+        "key": "ぜん",
+        "word": "当然",
+        "reading": "とうぜん",
+        "meaning": "당연"
+      },
+      {
+        "type": "o",
+        "key": "ねん",
+        "word": "天然",
+        "reading": "てんねん",
+        "meaning": "천연"
+      }
+    ]
+  },
+  {
+    "char": "限",
+    "level": "N3",
+    "korean": "한할 한",
+    "meaning": "한계, 제한하다",
+    "on": [
+      "げん"
+    ],
+    "kun": [
+      "かぎ.る"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "げん",
+        "word": "限界",
+        "reading": "げんかい",
+        "meaning": "한계"
+      },
+      {
+        "type": "o",
+        "key": "げん",
+        "word": "制限",
+        "reading": "せいげん",
+        "meaning": "제한"
+      },
+      {
+        "type": "k",
+        "key": "かぎ",
+        "word": "限る",
+        "reading": "かぎる",
+        "meaning": "한정하다"
+      },
+      {
+        "type": "k",
+        "key": "かぎ",
+        "word": "限り",
+        "reading": "かぎり",
+        "meaning": "한도, 범위"
+      }
+    ]
+  },
+  {
+    "char": "追",
+    "level": "N3",
+    "korean": "쫓을 추",
+    "meaning": "쫓다, 뒤따르다",
+    "on": [
+      "つい"
+    ],
+    "kun": [
+      "お.う"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "つい",
+        "word": "追加",
+        "reading": "ついか",
+        "meaning": "추가"
+      },
+      {
+        "type": "o",
+        "key": "つい",
+        "word": "追求",
+        "reading": "ついきゅう",
+        "meaning": "추구"
+      },
+      {
+        "type": "k",
+        "key": "お",
+        "word": "追う",
+        "reading": "おう",
+        "meaning": "쫓다"
+      }
+    ]
+  },
+  {
+    "char": "商",
+    "level": "N3",
+    "korean": "장사 상",
+    "meaning": "장사, 거래",
+    "on": [
+      "しょう"
+    ],
+    "kun": [
+      "あきな.う"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しょう",
+        "word": "商品",
+        "reading": "しょうひん",
+        "meaning": "상품"
+      },
+      {
+        "type": "o",
+        "key": "しょう",
+        "word": "商店",
+        "reading": "しょうてん",
+        "meaning": "상점"
+      },
+      {
+        "type": "k",
+        "key": "あきな",
+        "word": "商う",
+        "reading": "あきなう",
+        "meaning": "장사하다"
+      }
+    ]
+  },
+  {
+    "char": "葉",
+    "level": "N3",
+    "korean": "잎 엽",
+    "meaning": "잎, 말",
+    "on": [
+      "よう"
+    ],
+    "kun": [
+      "は"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "よう",
+        "word": "紅葉",
+        "reading": "こうよう",
+        "meaning": "단풍"
+      },
+      {
+        "type": "o",
+        "key": "よう",
+        "word": "落葉",
+        "reading": "らくよう",
+        "meaning": "낙엽"
+      },
+      {
+        "type": "k",
+        "key": "は",
+        "word": "葉",
+        "reading": "は",
+        "meaning": "잎"
+      },
+      {
+        "type": "k",
+        "key": "は",
+        "word": "言葉",
+        "reading": "ことば",
+        "meaning": "말"
+      }
+    ]
+  },
+  {
+    "char": "伝",
+    "level": "N3",
+    "korean": "전할 전",
+    "meaning": "전하다, 전해지다",
+    "on": [
+      "でん"
+    ],
+    "kun": [
+      "つた.わる",
+      "つた.える",
+      "つた.う"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "でん",
+        "word": "伝言",
+        "reading": "でんごん",
+        "meaning": "전언"
+      },
+      {
+        "type": "o",
+        "key": "でん",
+        "word": "伝統",
+        "reading": "でんとう",
+        "meaning": "전통"
+      },
+      {
+        "type": "k",
+        "key": "つた",
+        "word": "伝える",
+        "reading": "つたえる",
+        "meaning": "전하다"
+      },
+      {
+        "type": "k",
+        "key": "つた",
+        "word": "伝わる",
+        "reading": "つたわる",
+        "meaning": "전해지다"
+      }
+    ]
+  },
+  {
+    "char": "形",
+    "level": "N3",
+    "korean": "모양 형",
+    "meaning": "모양, 형태",
+    "on": [
+      "けい",
+      "ぎょう"
+    ],
+    "kun": [
+      "かた",
+      "かたち"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "けい",
+        "word": "形式",
+        "reading": "けいしき",
+        "meaning": "형식"
+      },
+      {
+        "type": "o",
+        "key": "ぎょう",
+        "word": "人形",
+        "reading": "にんぎょう",
+        "meaning": "인형"
+      },
+      {
+        "type": "k",
+        "key": "かた",
+        "word": "形見",
+        "reading": "かたみ",
+        "meaning": "유품"
+      },
+      {
+        "type": "k",
+        "key": "かたち",
+        "word": "形",
+        "reading": "かたち",
+        "meaning": "모양"
+      }
+    ]
+  },
+  {
+    "char": "景",
+    "level": "N3",
+    "korean": "볕 경",
+    "meaning": "경치, 경관",
+    "on": [
+      "けい"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "けい",
+        "word": "風景",
+        "reading": "ふうけい",
+        "meaning": "풍경"
+      },
+      {
+        "type": "o",
+        "key": "けい",
+        "word": "景気",
+        "reading": "けいき",
+        "meaning": "경기"
+      }
+    ]
+  },
+  {
+    "char": "落",
+    "level": "N3",
+    "korean": "떨어질 락",
+    "meaning": "떨어지다, 떨어뜨리다",
+    "on": [
+      "らく"
+    ],
+    "kun": [
+      "お.ちる",
+      "お.とす"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "らく",
+        "word": "落第",
+        "reading": "らくだい",
+        "meaning": "낙제"
+      },
+      {
+        "type": "o",
+        "key": "らく",
+        "word": "落下",
+        "reading": "らっか",
+        "meaning": "낙하"
+      },
+      {
+        "type": "k",
+        "key": "お",
+        "word": "落ちる",
+        "reading": "おちる",
+        "meaning": "떨어지다"
+      },
+      {
+        "type": "k",
+        "key": "お",
+        "word": "落とす",
+        "reading": "おとす",
+        "meaning": "떨어뜨리다"
+      }
+    ]
+  },
+  {
+    "char": "退",
+    "level": "N3",
+    "korean": "물러날 퇴",
+    "meaning": "물러나다, 그만두다",
+    "on": [
+      "たい"
+    ],
+    "kun": [
+      "しりぞ.く",
+      "しりぞ.ける"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "たい",
+        "word": "退院",
+        "reading": "たいいん",
+        "meaning": "퇴원"
+      },
+      {
+        "type": "o",
+        "key": "たい",
+        "word": "退職",
+        "reading": "たいしょく",
+        "meaning": "퇴직"
+      },
+      {
+        "type": "k",
+        "key": "しりぞ",
+        "word": "退く",
+        "reading": "しりぞく",
+        "meaning": "물러나다"
+      }
+    ]
+  },
+  {
+    "char": "負",
+    "level": "N3",
+    "korean": "질 부",
+    "meaning": "지다, 짊어지다",
+    "on": [
+      "ふ"
+    ],
+    "kun": [
+      "ま.ける",
+      "ま.かす",
+      "お.う"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ふ",
+        "word": "負担",
+        "reading": "ふたん",
+        "meaning": "부담"
+      },
+      {
+        "type": "o",
+        "key": "ふ",
+        "word": "勝負",
+        "reading": "しょうぶ",
+        "meaning": "승부"
+      },
+      {
+        "type": "k",
+        "key": "ま",
+        "word": "負ける",
+        "reading": "まける",
+        "meaning": "지다"
+      },
+      {
+        "type": "k",
+        "key": "ま",
+        "word": "負かす",
+        "reading": "まかす",
+        "meaning": "이기다"
+      },
+      {
+        "type": "k",
+        "key": "お",
+        "word": "負う",
+        "reading": "おう",
+        "meaning": "짊어지다"
+      }
+    ]
+  },
+  {
+    "char": "渡",
+    "level": "N3",
+    "korean": "건널 도",
+    "meaning": "건너다, 건네다",
+    "on": [
+      "と"
+    ],
+    "kun": [
+      "わた.る",
+      "わた.す"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "と",
+        "word": "渡航",
+        "reading": "とこう",
+        "meaning": "해외로 건너감"
+      },
+      {
+        "type": "k",
+        "key": "わた",
+        "word": "渡る",
+        "reading": "わたる",
+        "meaning": "건너다"
+      },
+      {
+        "type": "k",
+        "key": "わた",
+        "word": "渡す",
+        "reading": "わたす",
+        "meaning": "건네다"
+      }
+    ]
+  },
+  {
+    "char": "失",
+    "level": "N3",
+    "korean": "잃을 실",
+    "meaning": "잃다, 잘못하다",
+    "on": [
+      "しつ"
+    ],
+    "kun": [
+      "うしな.う"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しつ",
+        "word": "失敗",
+        "reading": "しっぱい",
+        "meaning": "실패"
+      },
+      {
+        "type": "o",
+        "key": "しつ",
+        "word": "失礼",
+        "reading": "しつれい",
+        "meaning": "실례"
+      },
+      {
+        "type": "k",
+        "key": "うしな",
+        "word": "失う",
+        "reading": "うしなう",
+        "meaning": "잃다"
+      }
+    ]
+  },
+  {
+    "char": "差",
+    "level": "N3",
+    "korean": "다를 차",
+    "meaning": "차이, 내밀다",
+    "on": [
+      "さ"
+    ],
+    "kun": [
+      "さ.す"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "さ",
+        "word": "差",
+        "reading": "さ",
+        "meaning": "차이"
+      },
+      {
+        "type": "o",
+        "key": "さ",
+        "word": "差別",
+        "reading": "さべつ",
+        "meaning": "차별"
+      },
+      {
+        "type": "k",
+        "key": "さ",
+        "word": "差す",
+        "reading": "さす",
+        "meaning": "내밀다, 햇빛이 비치다"
+      }
+    ]
+  },
+  {
+    "char": "末",
+    "level": "N3",
+    "korean": "끝 말",
+    "meaning": "끝, 말기",
+    "on": [
+      "まつ",
+      "ばつ"
+    ],
+    "kun": [
+      "すえ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "まつ",
+        "word": "週末",
+        "reading": "しゅうまつ",
+        "meaning": "주말"
+      },
+      {
+        "type": "o",
+        "key": "まつ",
+        "word": "年末",
+        "reading": "ねんまつ",
+        "meaning": "연말"
+      },
+      {
+        "type": "k",
+        "key": "すえ",
+        "word": "末",
+        "reading": "すえ",
+        "meaning": "끝"
+      }
+    ]
+  },
+  {
+    "char": "守",
+    "level": "N3",
+    "korean": "지킬 수",
+    "meaning": "지키다, 보호하다",
+    "on": [
+      "しゅ",
+      "す"
+    ],
+    "kun": [
+      "まも.る",
+      "も.り"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しゅ",
+        "word": "守備",
+        "reading": "しゅび",
+        "meaning": "수비"
+      },
+      {
+        "type": "o",
+        "key": "す",
+        "word": "留守",
+        "reading": "るす",
+        "meaning": "부재중"
+      },
+      {
+        "type": "k",
+        "key": "まも",
+        "word": "守る",
+        "reading": "まもる",
+        "meaning": "지키다"
+      },
+      {
+        "type": "k",
+        "key": "も",
+        "word": "子守",
+        "reading": "こもり",
+        "meaning": "아이 돌봄"
+      }
+    ]
   }
 ];
