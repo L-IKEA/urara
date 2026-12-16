@@ -186,6 +186,13 @@ const URARA_KANJI = [
         "word": "三日",
         "reading": "みっか",
         "meaning": "3일"
+      },
+      {
+        "type": "k",
+        "key": "み",
+        "word": "三日月",
+        "reading": "みかづき",
+        "meaning": "초승달"
       }
     ]
   },
@@ -224,6 +231,13 @@ const URARA_KANJI = [
         "word": "四",
         "reading": "よん",
         "meaning": "넷"
+      },
+      {
+        "type": "k",
+        "key": "よ",
+        "word": "四つ角",
+        "reading": "よつかど",
+        "meaning": "네거리"
       }
     ]
   },
@@ -366,6 +380,13 @@ const URARA_KANJI = [
         "word": "八日",
         "reading": "ようか",
         "meaning": "8일"
+      },
+      {
+        "type": "k",
+        "key": "や",
+        "word": "八重",
+        "reading": "やえ",
+        "meaning": "여러 겹"
       }
     ]
   },
@@ -447,6 +468,13 @@ const URARA_KANJI = [
         "word": "十回",
         "reading": "じっかい",
         "meaning": "열 번"
+      },
+      {
+        "type": "k",
+        "key": "と",
+        "word": "十重",
+        "reading": "とえ",
+        "meaning": "열 겹"
       }
     ]
   },
@@ -501,6 +529,13 @@ const URARA_KANJI = [
         "word": "千円",
         "reading": "せんえん",
         "meaning": "1000엔"
+      },
+      {
+        "type": "k",
+        "key": "ち",
+        "word": "千鳥",
+        "reading": "ちどり",
+        "meaning": "물떼새"
       }
     ]
   },
@@ -649,6 +684,13 @@ const URARA_KANJI = [
         "word": "火",
         "reading": "ひ",
         "meaning": "불"
+      },
+      {
+        "type": "k",
+        "key": "ほ",
+        "word": "火影",
+        "reading": "ほかげ",
+        "meaning": "불빛"
       }
     ]
   },
@@ -918,6 +960,13 @@ const URARA_KANJI = [
         "word": "女神",
         "reading": "めがみ",
         "meaning": "여신"
+      },
+      {
+        "type": "o",
+        "key": "にょう",
+        "word": "女房",
+        "reading": "にょうぼう",
+        "meaning": "아내(주로 자기 아내를 가리킴)"
       }
     ]
   },
@@ -1066,7 +1115,7 @@ const URARA_KANJI = [
         "key": "めい",
         "word": "有名",
         "reading": "ゆうめい",
-        "meaning": "유명함"
+        "meaning": "유명함, 유명하다"
       },
       {
         "type": "o",
@@ -1299,6 +1348,27 @@ const URARA_KANJI = [
         "word": "生む",
         "reading": "うむ",
         "meaning": "낳다"
+      },
+      {
+        "type": "k",
+        "key": "お",
+        "word": "生い立ち",
+        "reading": "おいたち",
+        "meaning": "성장 과정, 자라 온 내력"
+      },
+      {
+        "type": "k",
+        "key": "き",
+        "word": "生地",
+        "reading": "きじ",
+        "meaning": "옷감, 반죽"
+      },
+      {
+        "type": "k",
+        "key": "い",
+        "word": "生かす",
+        "reading": "いかす",
+        "meaning": "살리다, 활용하다"
       }
     ]
   },
@@ -1394,6 +1464,20 @@ const URARA_KANJI = [
         "word": "読む",
         "reading": "よむ",
         "meaning": "읽다"
+      },
+      {
+        "type": "o",
+        "key": "とく",
+        "word": "読本",
+        "reading": "とくほん",
+        "meaning": "독본, 읽기 교재"
+      },
+      {
+        "type": "o",
+        "key": "とう",
+        "word": "読点",
+        "reading": "とうてん",
+        "meaning": "일본어 쉼표"
       }
     ]
   },
@@ -1548,6 +1632,13 @@ const URARA_KANJI = [
         "word": "食う",
         "reading": "くう",
         "meaning": "먹다"
+      },
+      {
+        "type": "o",
+        "key": "じき",
+        "word": "断食",
+        "reading": "だんじき",
+        "meaning": "단식"
       }
     ]
   },
@@ -1636,6 +1727,13 @@ const URARA_KANJI = [
         "word": "行脚",
         "reading": "あんぎゃ",
         "meaning": "여행하며 돌아다님"
+      },
+      {
+        "type": "o",
+        "key": "こう",
+        "word": "銀行",
+        "reading": "ぎんこう",
+        "meaning": "은행"
       }
     ]
   },
@@ -1666,6 +1764,13 @@ const URARA_KANJI = [
         "word": "来る",
         "reading": "くる",
         "meaning": "오다"
+      },
+      {
+        "type": "k",
+        "key": "きた",
+        "word": "来る",
+        "reading": "きたる",
+        "meaning": "오다, 도래하다(문어적)"
       }
     ]
   },
@@ -1923,7 +2028,7 @@ const URARA_KANJI = [
         "key": "ぶ",
         "word": "一分",
         "reading": "いちぶ",
-        "meaning": "일부, 1퍼센트"
+        "meaning": "일부분, 1퍼센트(할·푼 단위)"
       },
       {
         "type": "k",
@@ -2171,6 +2276,27 @@ const URARA_KANJI = [
         "word": "上る",
         "reading": "のぼる",
         "meaning": "오르다"
+      },
+      {
+        "type": "o",
+        "key": "しょう",
+        "word": "上人",
+        "reading": "しょうにん",
+        "meaning": "고승에 대한 존칭"
+      },
+      {
+        "type": "k",
+        "key": "かみ",
+        "word": "川上",
+        "reading": "かわかみ",
+        "meaning": "강 상류"
+      },
+      {
+        "type": "k",
+        "key": "あ",
+        "word": "上がる",
+        "reading": "あがる",
+        "meaning": "올라가다"
       }
     ]
   },
@@ -2237,6 +2363,34 @@ const URARA_KANJI = [
         "word": "下りる",
         "reading": "おりる",
         "meaning": "내리다"
+      },
+      {
+        "type": "k",
+        "key": "しも",
+        "word": "川下",
+        "reading": "かわしも",
+        "meaning": "강 하류"
+      },
+      {
+        "type": "k",
+        "key": "もと",
+        "word": "足下",
+        "reading": "あしもと",
+        "meaning": "발밑"
+      },
+      {
+        "type": "k",
+        "key": "さ",
+        "word": "下がる",
+        "reading": "さがる",
+        "meaning": "내려가다"
+      },
+      {
+        "type": "k",
+        "key": "くだ",
+        "word": "下さる",
+        "reading": "くださる",
+        "meaning": "주시다"
       }
     ]
   },
@@ -2246,7 +2400,8 @@ const URARA_KANJI = [
     "korean": "가운데 중",
     "meaning": "안, 가운데",
     "on": [
-      "ちゅう"
+      "ちゅう",
+      "じゅう"
     ],
     "kun": [
       "なか"
@@ -2265,6 +2420,13 @@ const URARA_KANJI = [
         "word": "中",
         "reading": "なか",
         "meaning": "안"
+      },
+      {
+        "type": "o",
+        "key": "じゅう",
+        "word": "一年中",
+        "reading": "いちねんじゅう",
+        "meaning": "일 년 내내"
       }
     ]
   },
@@ -2318,6 +2480,13 @@ const URARA_KANJI = [
         "word": "外れる",
         "reading": "はずれる",
         "meaning": "빠지다"
+      },
+      {
+        "type": "k",
+        "key": "ほか",
+        "word": "外",
+        "reading": "ほか",
+        "meaning": "그 밖, 그 외"
       }
     ]
   },
@@ -2571,6 +2740,20 @@ const URARA_KANJI = [
         "word": "小さい",
         "reading": "ちいさい",
         "meaning": "작다"
+      },
+      {
+        "type": "k",
+        "key": "こ",
+        "word": "小鳥",
+        "reading": "ことり",
+        "meaning": "작은 새"
+      },
+      {
+        "type": "k",
+        "key": "お",
+        "word": "小川",
+        "reading": "おがわ",
+        "meaning": "작은 개울"
       }
     ]
   },
@@ -2715,6 +2898,13 @@ const URARA_KANJI = [
         "word": "天の川",
         "reading": "あまのがわ",
         "meaning": "은하수"
+      },
+      {
+        "type": "k",
+        "key": "あめ",
+        "word": "天",
+        "reading": "あめ",
+        "meaning": "하늘(문어적)"
       }
     ]
   },
@@ -2920,7 +3110,7 @@ const URARA_KANJI = [
     "char": "早",
     "level": "N4",
     "korean": "일찍 조",
-    "meaning": "이르다, 빠르다",
+    "meaning": "시간상 이르다, 일찍",
     "on": [
       "そう",
       "さっ"
@@ -2964,7 +3154,7 @@ const URARA_KANJI = [
         "key": "はや",
         "word": "早い",
         "reading": "はやい",
-        "meaning": "이르다"
+        "meaning": "이르다, 일찍이다"
       },
       {
         "type": "k",
@@ -3315,7 +3505,21 @@ const URARA_KANJI = [
         "key": "あら",
         "word": "新た",
         "reading": "あらた",
-        "meaning": "새로움"
+        "meaning": "새로운, 새로이"
+      },
+      {
+        "type": "k",
+        "key": "にい",
+        "word": "新妻",
+        "reading": "にいづま",
+        "meaning": "새신부"
+      },
+      {
+        "type": "o",
+        "key": "しん",
+        "word": "新年",
+        "reading": "しんねん",
+        "meaning": "새해"
       }
     ]
   },
@@ -3479,7 +3683,7 @@ const URARA_KANJI = [
         "key": "やしろ",
         "word": "社",
         "reading": "やしろ",
-        "meaning": "신사"
+        "meaning": "신사(신을 모신 사당)"
       }
     ]
   },
@@ -4426,6 +4630,13 @@ const URARA_KANJI = [
         "word": "目の当たり",
         "reading": "まのあたり",
         "meaning": "눈앞에서"
+      },
+      {
+        "type": "o",
+        "key": "ぼく",
+        "word": "面目",
+        "reading": "めんぼく",
+        "meaning": "체면, 명예"
       }
     ]
   },
@@ -4659,6 +4870,13 @@ const URARA_KANJI = [
         "word": "足す",
         "reading": "たす",
         "meaning": "더하다"
+      },
+      {
+        "type": "k",
+        "key": "た",
+        "word": "足る",
+        "reading": "たる",
+        "meaning": "충분하다"
       }
     ]
   },
@@ -4764,7 +4982,7 @@ const URARA_KANJI = [
         "key": "ぎょ",
         "word": "魚介",
         "reading": "ぎょかい",
-        "meaning": "어패류"
+        "meaning": "어패류, 물고기와 조개류"
       },
       {
         "type": "k",
@@ -4956,7 +5174,7 @@ const URARA_KANJI = [
     "char": "発",
     "level": "N4",
     "korean": "필 발",
-    "meaning": "출발하다, 일으키다",
+    "meaning": "일으키다, 나오다, 출발하다",
     "on": [
       "はつ",
       "ほつ"
@@ -35554,7 +35772,7 @@ const URARA_KANJI = [
   {
     "char": "缶",
     "level": "N2",
-    "korean": "두레박 부(罐의 일본 약자)",
+    "korean": "장군 부(일본에서는 罐의 약자)",
     "meaning": "깡통, 금속 용기",
     "on": [
       "かん"
@@ -36834,7 +37052,7 @@ const URARA_KANJI = [
   {
     "char": "肯",
     "level": "N2",
-    "korean": "즐길 긍",
+    "korean": "옳이 여길 긍(즐길 긍)",
     "meaning": "긍정하다, 인정하다",
     "on": [
       "こう"
@@ -37074,7 +37292,7 @@ const URARA_KANJI = [
         "key": "てき",
         "word": "点滴",
         "reading": "てんてき",
-        "meaning": "점적, 수액 주입"
+        "meaning": "수액 주입, 방울져 떨어짐"
       },
       {
         "type": "k",
@@ -37116,7 +37334,7 @@ const URARA_KANJI = [
         "key": "うかが",
         "word": "伺う",
         "reading": "うかがう",
-        "meaning": "여쭙다, 찾아뵙다"
+        "meaning": "여쭙다, 삼가 듣다, 찾아뵙다"
       },
       {
         "type": "k",
