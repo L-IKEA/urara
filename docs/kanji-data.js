@@ -34875,5 +34875,1828 @@ const URARA_KANJI = [
         "meaning": "바르다, 칠하다"
       }
     ]
+  },
+  {
+    "char": "軒",
+    "level": "N2",
+    "korean": "집 헌",
+    "meaning": "처마, 집을 세는 단위",
+    "on": [
+      "けん"
+    ],
+    "kun": [
+      "のき"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "けん",
+        "word": "一軒",
+        "reading": "いっけん",
+        "meaning": "한 채"
+      },
+      {
+        "type": "k",
+        "key": "のき",
+        "word": "軒",
+        "reading": "のき",
+        "meaning": "처마"
+      },
+      {
+        "type": "k",
+        "key": "のき",
+        "word": "軒並み",
+        "reading": "のきなみ",
+        "meaning": "집집마다, 일제히"
+      }
+    ]
+  },
+  {
+    "char": "毒",
+    "level": "N2",
+    "korean": "독 독",
+    "meaning": "독, 해로운 물질",
+    "on": [
+      "どく"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "どく",
+        "word": "毒",
+        "reading": "どく",
+        "meaning": "독"
+      },
+      {
+        "type": "o",
+        "key": "どく",
+        "word": "消毒",
+        "reading": "しょうどく",
+        "meaning": "소독"
+      },
+      {
+        "type": "o",
+        "key": "どく",
+        "word": "中毒",
+        "reading": "ちゅうどく",
+        "meaning": "중독"
+      },
+      {
+        "type": "o",
+        "key": "どく",
+        "word": "気の毒",
+        "reading": "きのどく",
+        "meaning": "딱함, 안타까움"
+      }
+    ]
+  },
+  {
+    "char": "叫",
+    "level": "N2",
+    "korean": "부르짖을 규",
+    "meaning": "외치다, 소리치다",
+    "on": [
+      "きょう"
+    ],
+    "kun": [
+      "さけ.ぶ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "きょう",
+        "word": "絶叫",
+        "reading": "ぜっきょう",
+        "meaning": "절규"
+      },
+      {
+        "type": "k",
+        "key": "さけ",
+        "word": "叫ぶ",
+        "reading": "さけぶ",
+        "meaning": "외치다"
+      },
+      {
+        "type": "k",
+        "key": "さけ",
+        "word": "叫び",
+        "reading": "さけび",
+        "meaning": "외침"
+      }
+    ]
+  },
+  {
+    "char": "拝",
+    "level": "N2",
+    "korean": "절 배",
+    "meaning": "절하다, 삼가 보다",
+    "on": [
+      "はい"
+    ],
+    "kun": [
+      "おが.む"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "はい",
+        "word": "拝見",
+        "reading": "はいけん",
+        "meaning": "삼가 봄"
+      },
+      {
+        "type": "o",
+        "key": "はい",
+        "word": "拝啓",
+        "reading": "はいけい",
+        "meaning": "삼가 아룀, 편지의 첫 인사"
+      },
+      {
+        "type": "k",
+        "key": "おが",
+        "word": "拝む",
+        "reading": "おがむ",
+        "meaning": "절하다, 빌다"
+      }
+    ]
+  },
+  {
+    "char": "氷",
+    "level": "N2",
+    "korean": "얼음 빙",
+    "meaning": "얼음",
+    "on": [
+      "ひょう"
+    ],
+    "kun": [
+      "こおり",
+      "ひ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ひょう",
+        "word": "氷点",
+        "reading": "ひょうてん",
+        "meaning": "빙점"
+      },
+      {
+        "type": "o",
+        "key": "ひょう",
+        "word": "氷山",
+        "reading": "ひょうざん",
+        "meaning": "빙산"
+      },
+      {
+        "type": "k",
+        "key": "こおり",
+        "word": "氷",
+        "reading": "こおり",
+        "meaning": "얼음"
+      },
+      {
+        "type": "k",
+        "key": "ひ",
+        "word": "氷雨",
+        "reading": "ひさめ",
+        "meaning": "차가운 비"
+      }
+    ]
+  },
+  {
+    "char": "乾",
+    "level": "N2",
+    "korean": "하늘 건",
+    "meaning": "마르다, 말리다",
+    "on": [
+      "かん",
+      "けん"
+    ],
+    "kun": [
+      "かわ.く",
+      "かわ.かす"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "かん",
+        "word": "乾燥",
+        "reading": "かんそう",
+        "meaning": "건조"
+      },
+      {
+        "type": "o",
+        "key": "かん",
+        "word": "乾杯",
+        "reading": "かんぱい",
+        "meaning": "건배"
+      },
+      {
+        "type": "k",
+        "key": "かわ",
+        "word": "乾く",
+        "reading": "かわく",
+        "meaning": "마르다"
+      },
+      {
+        "type": "k",
+        "key": "かわ",
+        "word": "乾かす",
+        "reading": "かわかす",
+        "meaning": "말리다"
+      }
+    ]
+  },
+  {
+    "char": "棒",
+    "level": "N2",
+    "korean": "막대 봉",
+    "meaning": "막대기",
+    "on": [
+      "ぼう"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ぼう",
+        "word": "棒",
+        "reading": "ぼう",
+        "meaning": "막대기"
+      },
+      {
+        "type": "o",
+        "key": "ぼう",
+        "word": "鉄棒",
+        "reading": "てつぼう",
+        "meaning": "철봉"
+      },
+      {
+        "type": "o",
+        "key": "ぼう",
+        "word": "泥棒",
+        "reading": "どろぼう",
+        "meaning": "도둑"
+      }
+    ]
+  },
+  {
+    "char": "祈",
+    "level": "N2",
+    "korean": "빌 기",
+    "meaning": "기도하다, 빌다",
+    "on": [
+      "き"
+    ],
+    "kun": [
+      "いの.る"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "き",
+        "word": "祈願",
+        "reading": "きがん",
+        "meaning": "기원"
+      },
+      {
+        "type": "o",
+        "key": "き",
+        "word": "祈念",
+        "reading": "きねん",
+        "meaning": "기원함"
+      },
+      {
+        "type": "k",
+        "key": "いの",
+        "word": "祈る",
+        "reading": "いのる",
+        "meaning": "기도하다"
+      },
+      {
+        "type": "k",
+        "key": "いの",
+        "word": "祈り",
+        "reading": "いのり",
+        "meaning": "기도"
+      }
+    ]
+  },
+  {
+    "char": "拾",
+    "level": "N2",
+    "korean": "주울 습",
+    "meaning": "줍다, 수를 나타내는 십",
+    "on": [
+      "しゅう",
+      "じゅう"
+    ],
+    "kun": [
+      "ひろ.う"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しゅう",
+        "word": "拾得",
+        "reading": "しゅうとく",
+        "meaning": "주워 얻음"
+      },
+      {
+        "type": "o",
+        "key": "じゅう",
+        "word": "拾",
+        "reading": "じゅう",
+        "meaning": "십의 갖은자"
+      },
+      {
+        "type": "k",
+        "key": "ひろ",
+        "word": "拾う",
+        "reading": "ひろう",
+        "meaning": "줍다"
+      }
+    ]
+  },
+  {
+    "char": "粉",
+    "level": "N2",
+    "korean": "가루 분",
+    "meaning": "가루, 분말",
+    "on": [
+      "ふん"
+    ],
+    "kun": [
+      "こ",
+      "こな"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ふん",
+        "word": "花粉",
+        "reading": "かふん",
+        "meaning": "꽃가루"
+      },
+      {
+        "type": "o",
+        "key": "ふん",
+        "word": "粉末",
+        "reading": "ふんまつ",
+        "meaning": "분말"
+      },
+      {
+        "type": "k",
+        "key": "こな",
+        "word": "粉",
+        "reading": "こな",
+        "meaning": "가루"
+      },
+      {
+        "type": "k",
+        "key": "こ",
+        "word": "小麦粉",
+        "reading": "こむぎこ",
+        "meaning": "밀가루"
+      }
+    ]
+  },
+  {
+    "char": "糸",
+    "level": "N2",
+    "korean": "실 사",
+    "meaning": "실, 실로 된 것",
+    "on": [
+      "し"
+    ],
+    "kun": [
+      "いと"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "し",
+        "word": "製糸",
+        "reading": "せいし",
+        "meaning": "제사, 실을 만드는 일"
+      },
+      {
+        "type": "k",
+        "key": "いと",
+        "word": "糸",
+        "reading": "いと",
+        "meaning": "실"
+      },
+      {
+        "type": "k",
+        "key": "いと",
+        "word": "毛糸",
+        "reading": "けいと",
+        "meaning": "털실"
+      }
+    ]
+  },
+  {
+    "char": "綿",
+    "level": "N2",
+    "korean": "솜 면",
+    "meaning": "솜, 면",
+    "on": [
+      "めん"
+    ],
+    "kun": [
+      "わた"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "めん",
+        "word": "綿密",
+        "reading": "めんみつ",
+        "meaning": "면밀함"
+      },
+      {
+        "type": "o",
+        "key": "めん",
+        "word": "綿",
+        "reading": "めん",
+        "meaning": "면"
+      },
+      {
+        "type": "k",
+        "key": "わた",
+        "word": "綿",
+        "reading": "わた",
+        "meaning": "솜"
+      },
+      {
+        "type": "o",
+        "key": "めん",
+        "word": "綿布",
+        "reading": "めんぷ",
+        "meaning": "면직물"
+      }
+    ]
+  },
+  {
+    "char": "汗",
+    "level": "N2",
+    "korean": "땀 한",
+    "meaning": "땀",
+    "on": [
+      "かん"
+    ],
+    "kun": [
+      "あせ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "かん",
+        "word": "発汗",
+        "reading": "はっかん",
+        "meaning": "발한"
+      },
+      {
+        "type": "k",
+        "key": "あせ",
+        "word": "汗",
+        "reading": "あせ",
+        "meaning": "땀"
+      },
+      {
+        "type": "k",
+        "key": "あせ",
+        "word": "冷や汗",
+        "reading": "ひやあせ",
+        "meaning": "식은땀"
+      }
+    ]
+  },
+  {
+    "char": "銅",
+    "level": "N2",
+    "korean": "구리 동",
+    "meaning": "구리",
+    "on": [
+      "どう"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "どう",
+        "word": "銅",
+        "reading": "どう",
+        "meaning": "구리"
+      },
+      {
+        "type": "o",
+        "key": "どう",
+        "word": "銅像",
+        "reading": "どうぞう",
+        "meaning": "동상"
+      },
+      {
+        "type": "o",
+        "key": "どう",
+        "word": "銅貨",
+        "reading": "どうか",
+        "meaning": "동전"
+      }
+    ]
+  },
+  {
+    "char": "湿",
+    "level": "N2",
+    "korean": "젖을 습",
+    "meaning": "습하다, 축축하다",
+    "on": [
+      "しつ"
+    ],
+    "kun": [
+      "しめ.る",
+      "しめ.す"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しつ",
+        "word": "湿度",
+        "reading": "しつど",
+        "meaning": "습도"
+      },
+      {
+        "type": "o",
+        "key": "しつ",
+        "word": "湿気",
+        "reading": "しっけ",
+        "meaning": "습기"
+      },
+      {
+        "type": "k",
+        "key": "しめ",
+        "word": "湿る",
+        "reading": "しめる",
+        "meaning": "축축해지다"
+      },
+      {
+        "type": "k",
+        "key": "しめ",
+        "word": "湿す",
+        "reading": "しめす",
+        "meaning": "적시다"
+      }
+    ]
+  },
+  {
+    "char": "瓶",
+    "level": "N2",
+    "korean": "병 병",
+    "meaning": "병, 용기",
+    "on": [
+      "びん"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "びん",
+        "word": "瓶",
+        "reading": "びん",
+        "meaning": "병"
+      },
+      {
+        "type": "o",
+        "key": "びん",
+        "word": "花瓶",
+        "reading": "かびん",
+        "meaning": "꽃병"
+      },
+      {
+        "type": "o",
+        "key": "びん",
+        "word": "瓶詰",
+        "reading": "びんづめ",
+        "meaning": "병조림"
+      }
+    ]
+  },
+  {
+    "char": "咲",
+    "level": "N2",
+    "korean": "웃을 소(일본에서는 꽃이 피다)",
+    "meaning": "꽃이 피다",
+    "on": [],
+    "kun": [
+      "さ.く"
+    ],
+    "examples": [
+      {
+        "type": "k",
+        "key": "さ",
+        "word": "咲く",
+        "reading": "さく",
+        "meaning": "꽃이 피다"
+      },
+      {
+        "type": "k",
+        "key": "さ",
+        "word": "咲き始める",
+        "reading": "さきはじめる",
+        "meaning": "피기 시작하다"
+      }
+    ]
+  },
+  {
+    "char": "召",
+    "level": "N2",
+    "korean": "부를 소",
+    "meaning": "부르다, 드시다",
+    "on": [
+      "しょう"
+    ],
+    "kun": [
+      "め.す"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しょう",
+        "word": "召集",
+        "reading": "しょうしゅう",
+        "meaning": "소집"
+      },
+      {
+        "type": "o",
+        "key": "しょう",
+        "word": "召喚",
+        "reading": "しょうかん",
+        "meaning": "소환"
+      },
+      {
+        "type": "k",
+        "key": "め",
+        "word": "召す",
+        "reading": "めす",
+        "meaning": "부르다, 드시다"
+      },
+      {
+        "type": "k",
+        "key": "め",
+        "word": "召し上がる",
+        "reading": "めしあがる",
+        "meaning": "드시다"
+      }
+    ]
+  },
+  {
+    "char": "缶",
+    "level": "N2",
+    "korean": "두레박 부(罐의 일본 약자)",
+    "meaning": "깡통, 금속 용기",
+    "on": [
+      "かん"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "かん",
+        "word": "缶",
+        "reading": "かん",
+        "meaning": "깡통"
+      },
+      {
+        "type": "o",
+        "key": "かん",
+        "word": "缶詰",
+        "reading": "かんづめ",
+        "meaning": "통조림"
+      },
+      {
+        "type": "o",
+        "key": "かん",
+        "word": "空き缶",
+        "reading": "あきかん",
+        "meaning": "빈 깡통"
+      }
+    ]
+  },
+  {
+    "char": "隻",
+    "level": "N2",
+    "korean": "외짝 척",
+    "meaning": "배 등을 세는 단위",
+    "on": [
+      "せき"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "せき",
+        "word": "一隻",
+        "reading": "いっせき",
+        "meaning": "배 한 척"
+      },
+      {
+        "type": "o",
+        "key": "せき",
+        "word": "二隻",
+        "reading": "にせき",
+        "meaning": "배 두 척"
+      }
+    ]
+  },
+  {
+    "char": "脂",
+    "level": "N2",
+    "korean": "기름 지",
+    "meaning": "지방, 기름",
+    "on": [
+      "し"
+    ],
+    "kun": [
+      "あぶら"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "し",
+        "word": "脂肪",
+        "reading": "しぼう",
+        "meaning": "지방"
+      },
+      {
+        "type": "o",
+        "key": "し",
+        "word": "樹脂",
+        "reading": "じゅし",
+        "meaning": "수지"
+      },
+      {
+        "type": "k",
+        "key": "あぶら",
+        "word": "脂",
+        "reading": "あぶら",
+        "meaning": "기름, 지방"
+      }
+    ]
+  },
+  {
+    "char": "蒸",
+    "level": "N2",
+    "korean": "찔 증",
+    "meaning": "찌다, 증발하다",
+    "on": [
+      "じょう"
+    ],
+    "kun": [
+      "む.す",
+      "む.れる",
+      "む.らす"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "じょう",
+        "word": "蒸気",
+        "reading": "じょうき",
+        "meaning": "증기"
+      },
+      {
+        "type": "o",
+        "key": "じょう",
+        "word": "蒸発",
+        "reading": "じょうはつ",
+        "meaning": "증발"
+      },
+      {
+        "type": "k",
+        "key": "む",
+        "word": "蒸す",
+        "reading": "むす",
+        "meaning": "찌다"
+      },
+      {
+        "type": "k",
+        "key": "む",
+        "word": "蒸し暑い",
+        "reading": "むしあつい",
+        "meaning": "무덥다"
+      }
+    ]
+  },
+  {
+    "char": "肌",
+    "level": "N2",
+    "korean": "살갗 기",
+    "meaning": "피부, 살갗",
+    "on": [],
+    "kun": [
+      "はだ"
+    ],
+    "examples": [
+      {
+        "type": "k",
+        "key": "はだ",
+        "word": "肌",
+        "reading": "はだ",
+        "meaning": "피부"
+      },
+      {
+        "type": "k",
+        "key": "はだ",
+        "word": "肌着",
+        "reading": "はだぎ",
+        "meaning": "속옷"
+      },
+      {
+        "type": "k",
+        "key": "はだ",
+        "word": "肌色",
+        "reading": "はだいろ",
+        "meaning": "살색"
+      }
+    ]
+  },
+  {
+    "char": "耕",
+    "level": "N2",
+    "korean": "밭 갈 경",
+    "meaning": "밭을 갈다, 경작하다",
+    "on": [
+      "こう"
+    ],
+    "kun": [
+      "たがや.す"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "こう",
+        "word": "耕地",
+        "reading": "こうち",
+        "meaning": "경작지"
+      },
+      {
+        "type": "o",
+        "key": "こう",
+        "word": "農耕",
+        "reading": "のうこう",
+        "meaning": "농경"
+      },
+      {
+        "type": "k",
+        "key": "たがや",
+        "word": "耕す",
+        "reading": "たがやす",
+        "meaning": "밭을 갈다"
+      }
+    ]
+  },
+  {
+    "char": "鈍",
+    "level": "N2",
+    "korean": "둔할 둔",
+    "meaning": "둔하다, 무디다",
+    "on": [
+      "どん"
+    ],
+    "kun": [
+      "にぶ.い",
+      "にぶ.る"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "どん",
+        "word": "鈍感",
+        "reading": "どんかん",
+        "meaning": "둔감함"
+      },
+      {
+        "type": "o",
+        "key": "どん",
+        "word": "鈍器",
+        "reading": "どんき",
+        "meaning": "둔기"
+      },
+      {
+        "type": "k",
+        "key": "にぶ",
+        "word": "鈍い",
+        "reading": "にぶい",
+        "meaning": "둔하다"
+      },
+      {
+        "type": "k",
+        "key": "にぶ",
+        "word": "鈍る",
+        "reading": "にぶる",
+        "meaning": "무뎌지다"
+      }
+    ]
+  },
+  {
+    "char": "泥",
+    "level": "N2",
+    "korean": "진흙 니(이)",
+    "meaning": "진흙",
+    "on": [
+      "でい"
+    ],
+    "kun": [
+      "どろ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "でい",
+        "word": "泥酔",
+        "reading": "でいすい",
+        "meaning": "만취"
+      },
+      {
+        "type": "k",
+        "key": "どろ",
+        "word": "泥",
+        "reading": "どろ",
+        "meaning": "진흙"
+      },
+      {
+        "type": "k",
+        "key": "どろ",
+        "word": "泥棒",
+        "reading": "どろぼう",
+        "meaning": "도둑"
+      }
+    ]
+  },
+  {
+    "char": "隅",
+    "level": "N2",
+    "korean": "모퉁이 우",
+    "meaning": "구석, 모퉁이",
+    "on": [
+      "ぐう"
+    ],
+    "kun": [
+      "すみ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ぐう",
+        "word": "一隅",
+        "reading": "いちぐう",
+        "meaning": "한 구석"
+      },
+      {
+        "type": "k",
+        "key": "すみ",
+        "word": "隅",
+        "reading": "すみ",
+        "meaning": "구석"
+      },
+      {
+        "type": "k",
+        "key": "すみ",
+        "word": "片隅",
+        "reading": "かたすみ",
+        "meaning": "한쪽 구석"
+      }
+    ]
+  },
+  {
+    "char": "灯",
+    "level": "N2",
+    "korean": "등불 등",
+    "meaning": "등불, 조명",
+    "on": [
+      "とう"
+    ],
+    "kun": [
+      "ひ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "とう",
+        "word": "電灯",
+        "reading": "でんとう",
+        "meaning": "전등"
+      },
+      {
+        "type": "o",
+        "key": "とう",
+        "word": "灯台",
+        "reading": "とうだい",
+        "meaning": "등대"
+      },
+      {
+        "type": "o",
+        "key": "とう",
+        "word": "灯油",
+        "reading": "とうゆ",
+        "meaning": "등유"
+      },
+      {
+        "type": "k",
+        "key": "ひ",
+        "word": "灯",
+        "reading": "ひ",
+        "meaning": "등불"
+      }
+    ]
+  },
+  {
+    "char": "辛",
+    "level": "N2",
+    "korean": "매울 신",
+    "meaning": "맵다, 괴롭다",
+    "on": [
+      "しん"
+    ],
+    "kun": [
+      "から.い",
+      "つら.い"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しん",
+        "word": "香辛料",
+        "reading": "こうしんりょう",
+        "meaning": "향신료"
+      },
+      {
+        "type": "o",
+        "key": "しん",
+        "word": "辛抱",
+        "reading": "しんぼう",
+        "meaning": "인내"
+      },
+      {
+        "type": "k",
+        "key": "から",
+        "word": "辛い",
+        "reading": "からい",
+        "meaning": "맵다"
+      },
+      {
+        "type": "k",
+        "key": "つら",
+        "word": "辛い",
+        "reading": "つらい",
+        "meaning": "괴롭다"
+      },
+      {
+        "type": "k",
+        "key": "から",
+        "word": "塩辛い",
+        "reading": "しおからい",
+        "meaning": "짜다"
+      }
+    ]
+  },
+  {
+    "char": "磨",
+    "level": "N2",
+    "korean": "갈 마",
+    "meaning": "갈다, 닦다, 연마하다",
+    "on": [
+      "ま"
+    ],
+    "kun": [
+      "みが.く"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ま",
+        "word": "研磨",
+        "reading": "けんま",
+        "meaning": "연마"
+      },
+      {
+        "type": "k",
+        "key": "みが",
+        "word": "磨く",
+        "reading": "みがく",
+        "meaning": "닦다, 연마하다"
+      },
+      {
+        "type": "k",
+        "key": "みが",
+        "word": "歯磨き",
+        "reading": "はみがき",
+        "meaning": "양치질"
+      },
+      {
+        "type": "o",
+        "key": "ま",
+        "word": "磨耗",
+        "reading": "まもう",
+        "meaning": "마모"
+      }
+    ]
+  },
+  {
+    "char": "麦",
+    "level": "N2",
+    "korean": "보리 맥",
+    "meaning": "보리, 밀 등 곡물",
+    "on": [
+      "ばく"
+    ],
+    "kun": [
+      "むぎ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ばく",
+        "word": "麦芽",
+        "reading": "ばくが",
+        "meaning": "맥아"
+      },
+      {
+        "type": "k",
+        "key": "むぎ",
+        "word": "麦",
+        "reading": "むぎ",
+        "meaning": "보리, 밀 등"
+      },
+      {
+        "type": "k",
+        "key": "むぎ",
+        "word": "小麦",
+        "reading": "こむぎ",
+        "meaning": "밀"
+      }
+    ]
+  },
+  {
+    "char": "姓",
+    "level": "N2",
+    "korean": "성 성",
+    "meaning": "성씨",
+    "on": [
+      "せい",
+      "しょう"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "せい",
+        "word": "姓",
+        "reading": "せい",
+        "meaning": "성씨"
+      },
+      {
+        "type": "o",
+        "key": "せい",
+        "word": "姓名",
+        "reading": "せいめい",
+        "meaning": "성명"
+      },
+      {
+        "type": "o",
+        "key": "しょう",
+        "word": "百姓",
+        "reading": "ひゃくしょう",
+        "meaning": "농민"
+      }
+    ]
+  },
+  {
+    "char": "筒",
+    "level": "N2",
+    "korean": "통 통",
+    "meaning": "통, 원통",
+    "on": [
+      "とう"
+    ],
+    "kun": [
+      "つつ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "とう",
+        "word": "封筒",
+        "reading": "ふうとう",
+        "meaning": "봉투"
+      },
+      {
+        "type": "o",
+        "key": "とう",
+        "word": "水筒",
+        "reading": "すいとう",
+        "meaning": "물통"
+      },
+      {
+        "type": "k",
+        "key": "つつ",
+        "word": "筒",
+        "reading": "つつ",
+        "meaning": "통"
+      }
+    ]
+  },
+  {
+    "char": "鼻",
+    "level": "N2",
+    "korean": "코 비",
+    "meaning": "코",
+    "on": [
+      "び"
+    ],
+    "kun": [
+      "はな"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "び",
+        "word": "耳鼻科",
+        "reading": "じびか",
+        "meaning": "이비인후과"
+      },
+      {
+        "type": "o",
+        "key": "び",
+        "word": "鼻炎",
+        "reading": "びえん",
+        "meaning": "비염"
+      },
+      {
+        "type": "k",
+        "key": "はな",
+        "word": "鼻",
+        "reading": "はな",
+        "meaning": "코"
+      },
+      {
+        "type": "k",
+        "key": "はな",
+        "word": "鼻水",
+        "reading": "はなみず",
+        "meaning": "콧물"
+      }
+    ]
+  },
+  {
+    "char": "粒",
+    "level": "N2",
+    "korean": "낱알 립(입)",
+    "meaning": "낱알, 알갱이",
+    "on": [
+      "りゅう"
+    ],
+    "kun": [
+      "つぶ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "りゅう",
+        "word": "粒子",
+        "reading": "りゅうし",
+        "meaning": "입자"
+      },
+      {
+        "type": "o",
+        "key": "りゅう",
+        "word": "微粒子",
+        "reading": "びりゅうし",
+        "meaning": "미립자"
+      },
+      {
+        "type": "k",
+        "key": "つぶ",
+        "word": "粒",
+        "reading": "つぶ",
+        "meaning": "알갱이"
+      }
+    ]
+  },
+  {
+    "char": "詞",
+    "level": "N2",
+    "korean": "말씀 사",
+    "meaning": "말, 품사, 가사",
+    "on": [
+      "し"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "し",
+        "word": "動詞",
+        "reading": "どうし",
+        "meaning": "동사"
+      },
+      {
+        "type": "o",
+        "key": "し",
+        "word": "名詞",
+        "reading": "めいし",
+        "meaning": "명사"
+      },
+      {
+        "type": "o",
+        "key": "し",
+        "word": "形容詞",
+        "reading": "けいようし",
+        "meaning": "형용사"
+      },
+      {
+        "type": "o",
+        "key": "し",
+        "word": "歌詞",
+        "reading": "かし",
+        "meaning": "가사"
+      }
+    ]
+  },
+  {
+    "char": "胃",
+    "level": "N2",
+    "korean": "밥통 위",
+    "meaning": "위, 위장",
+    "on": [
+      "い"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "い",
+        "word": "胃",
+        "reading": "い",
+        "meaning": "위"
+      },
+      {
+        "type": "o",
+        "key": "い",
+        "word": "胃腸",
+        "reading": "いちょう",
+        "meaning": "위장과 장"
+      },
+      {
+        "type": "o",
+        "key": "い",
+        "word": "胃痛",
+        "reading": "いつう",
+        "meaning": "위통"
+      }
+    ]
+  },
+  {
+    "char": "畳",
+    "level": "N2",
+    "korean": "쌓을 첩",
+    "meaning": "다다미, 접다",
+    "on": [
+      "じょう"
+    ],
+    "kun": [
+      "たた.む",
+      "たたみ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "じょう",
+        "word": "六畳",
+        "reading": "ろくじょう",
+        "meaning": "다다미 여섯 장 넓이"
+      },
+      {
+        "type": "k",
+        "key": "たたみ",
+        "word": "畳",
+        "reading": "たたみ",
+        "meaning": "다다미"
+      },
+      {
+        "type": "k",
+        "key": "たた",
+        "word": "畳む",
+        "reading": "たたむ",
+        "meaning": "접다"
+      }
+    ]
+  },
+  {
+    "char": "机",
+    "level": "N2",
+    "korean": "책상 궤",
+    "meaning": "책상",
+    "on": [
+      "き"
+    ],
+    "kun": [
+      "つくえ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "き",
+        "word": "机上",
+        "reading": "きじょう",
+        "meaning": "책상 위, 탁상"
+      },
+      {
+        "type": "k",
+        "key": "つくえ",
+        "word": "机",
+        "reading": "つくえ",
+        "meaning": "책상"
+      }
+    ]
+  },
+  {
+    "char": "膚",
+    "level": "N2",
+    "korean": "살갗 부",
+    "meaning": "피부, 살갗",
+    "on": [
+      "ふ"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ふ",
+        "word": "皮膚",
+        "reading": "ひふ",
+        "meaning": "피부"
+      },
+      {
+        "type": "o",
+        "key": "ふ",
+        "word": "皮膚科",
+        "reading": "ひふか",
+        "meaning": "피부과"
+      }
+    ]
+  },
+  {
+    "char": "濯",
+    "level": "N2",
+    "korean": "씻을 탁",
+    "meaning": "씻다, 빨다",
+    "on": [
+      "たく"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "たく",
+        "word": "洗濯",
+        "reading": "せんたく",
+        "meaning": "세탁"
+      },
+      {
+        "type": "o",
+        "key": "たく",
+        "word": "洗濯機",
+        "reading": "せんたくき",
+        "meaning": "세탁기"
+      }
+    ]
+  },
+  {
+    "char": "塔",
+    "level": "N2",
+    "korean": "탑 탑",
+    "meaning": "탑",
+    "on": [
+      "とう"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "とう",
+        "word": "塔",
+        "reading": "とう",
+        "meaning": "탑"
+      },
+      {
+        "type": "o",
+        "key": "とう",
+        "word": "鉄塔",
+        "reading": "てっとう",
+        "meaning": "철탑"
+      },
+      {
+        "type": "o",
+        "key": "とう",
+        "word": "仏塔",
+        "reading": "ぶっとう",
+        "meaning": "불탑"
+      }
+    ]
+  },
+  {
+    "char": "沸",
+    "level": "N2",
+    "korean": "끓을 비",
+    "meaning": "끓다, 끓이다",
+    "on": [
+      "ふつ"
+    ],
+    "kun": [
+      "わ.く",
+      "わ.かす"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ふつ",
+        "word": "沸騰",
+        "reading": "ふっとう",
+        "meaning": "비등, 끓어오름"
+      },
+      {
+        "type": "k",
+        "key": "わ",
+        "word": "沸く",
+        "reading": "わく",
+        "meaning": "끓다"
+      },
+      {
+        "type": "k",
+        "key": "わ",
+        "word": "沸かす",
+        "reading": "わかす",
+        "meaning": "끓이다"
+      }
+    ]
+  },
+  {
+    "char": "灰",
+    "level": "N2",
+    "korean": "재 회",
+    "meaning": "재, 회색",
+    "on": [
+      "かい"
+    ],
+    "kun": [
+      "はい"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "かい",
+        "word": "石灰",
+        "reading": "せっかい",
+        "meaning": "석회"
+      },
+      {
+        "type": "k",
+        "key": "はい",
+        "word": "灰",
+        "reading": "はい",
+        "meaning": "재"
+      },
+      {
+        "type": "k",
+        "key": "はい",
+        "word": "灰色",
+        "reading": "はいいろ",
+        "meaning": "회색"
+      },
+      {
+        "type": "k",
+        "key": "はい",
+        "word": "灰皿",
+        "reading": "はいざら",
+        "meaning": "재떨이"
+      }
+    ]
+  },
+  {
+    "char": "菓",
+    "level": "N2",
+    "korean": "과자 과",
+    "meaning": "과자",
+    "on": [
+      "か"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "か",
+        "word": "菓子",
+        "reading": "かし",
+        "meaning": "과자"
+      },
+      {
+        "type": "o",
+        "key": "か",
+        "word": "お菓子",
+        "reading": "おかし",
+        "meaning": "과자"
+      },
+      {
+        "type": "o",
+        "key": "か",
+        "word": "和菓子",
+        "reading": "わがし",
+        "meaning": "일본 전통 과자"
+      }
+    ]
+  },
+  {
+    "char": "帽",
+    "level": "N2",
+    "korean": "모자 모",
+    "meaning": "모자",
+    "on": [
+      "ぼう"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ぼう",
+        "word": "帽子",
+        "reading": "ぼうし",
+        "meaning": "모자"
+      },
+      {
+        "type": "o",
+        "key": "ぼう",
+        "word": "制帽",
+        "reading": "せいぼう",
+        "meaning": "제복 모자"
+      },
+      {
+        "type": "o",
+        "key": "ぼう",
+        "word": "脱帽",
+        "reading": "だつぼう",
+        "meaning": "모자를 벗음, 경의를 표함"
+      }
+    ]
+  },
+  {
+    "char": "枯",
+    "level": "N2",
+    "korean": "마를 고",
+    "meaning": "시들다, 마르다",
+    "on": [
+      "こ"
+    ],
+    "kun": [
+      "か.れる",
+      "か.らす"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "こ",
+        "word": "枯渇",
+        "reading": "こかつ",
+        "meaning": "고갈"
+      },
+      {
+        "type": "k",
+        "key": "か",
+        "word": "枯れる",
+        "reading": "かれる",
+        "meaning": "시들다, 말라 죽다"
+      },
+      {
+        "type": "k",
+        "key": "か",
+        "word": "枯らす",
+        "reading": "からす",
+        "meaning": "시들게 하다"
+      }
+    ]
+  },
+  {
+    "char": "涼",
+    "level": "N2",
+    "korean": "서늘할 량(양)",
+    "meaning": "서늘하다, 시원하다",
+    "on": [
+      "りょう"
+    ],
+    "kun": [
+      "すず.しい",
+      "すず.む"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "りょう",
+        "word": "清涼",
+        "reading": "せいりょう",
+        "meaning": "시원함"
+      },
+      {
+        "type": "o",
+        "key": "りょう",
+        "word": "涼風",
+        "reading": "りょうふう",
+        "meaning": "시원한 바람"
+      },
+      {
+        "type": "k",
+        "key": "すず",
+        "word": "涼しい",
+        "reading": "すずしい",
+        "meaning": "시원하다"
+      },
+      {
+        "type": "k",
+        "key": "すず",
+        "word": "涼む",
+        "reading": "すずむ",
+        "meaning": "더위를 식히다"
+      }
+    ]
+  },
+  {
+    "char": "舟",
+    "level": "N2",
+    "korean": "배 주",
+    "meaning": "작은 배",
+    "on": [
+      "しゅう"
+    ],
+    "kun": [
+      "ふね",
+      "ふな"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "しゅう",
+        "word": "舟艇",
+        "reading": "しゅうてい",
+        "meaning": "소형 선박"
+      },
+      {
+        "type": "k",
+        "key": "ふね",
+        "word": "舟",
+        "reading": "ふね",
+        "meaning": "작은 배"
+      },
+      {
+        "type": "k",
+        "key": "ふな",
+        "word": "舟歌",
+        "reading": "ふなうた",
+        "meaning": "뱃노래"
+      }
+    ]
+  },
+  {
+    "char": "貝",
+    "level": "N2",
+    "korean": "조개 패",
+    "meaning": "조개, 조개껍데기",
+    "on": [],
+    "kun": [
+      "かい"
+    ],
+    "examples": [
+      {
+        "type": "k",
+        "key": "かい",
+        "word": "貝",
+        "reading": "かい",
+        "meaning": "조개"
+      },
+      {
+        "type": "k",
+        "key": "かい",
+        "word": "貝殻",
+        "reading": "かいがら",
+        "meaning": "조개껍데기"
+      },
+      {
+        "type": "k",
+        "key": "かい",
+        "word": "貝類",
+        "reading": "かいるい",
+        "meaning": "조개류"
+      }
+    ]
   }
 ];
