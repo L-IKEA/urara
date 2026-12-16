@@ -118,3 +118,9 @@ test('Korean example overlays are reused at runtime and preserve original senten
   run('state.exampleMeaning=false');
   assert.ok(!run('examplesPanel({id:'+JSON.stringify(id)+'}).includes("이미 스미스 씨를 만나 보셨군요.")'));
 });
+
+test('Urara icon assets match declared dimensions and all active icon references',()=>{
+  const manifest=JSON.parse(read('manifest.webmanifest'));assert.deepEqual(manifest.icons.map(x=>x.sizes),['192x192','512x512']);
+  for(const icon of manifest.icons){const b=fs.readFileSync(path.join(docs,icon.src));assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,16),'WEBPVP8 ');assert.equal(b.readUInt32LE(4)+8,b.length);assert.equal(b.toString('hex',23,26),'9d012a');const w=b.readUInt16LE(26)&0x3fff,h=b.readUInt16LE(28)&0x3fff;assert.equal(w+'x'+h,icon.sizes);assert.equal(icon.type,'image/webp');assert.equal(icon.purpose,'any');}
+  assert.match(read('index.html'),/rel="icon" type="image\/webp" href="urara-icon-192\.webp"/);assert.match(read('index.html'),/rel="apple-touch-icon" href="urara-icon-192\.webp"/);assert.match(read('app.js'),/src="urara-icon-192\.webp"/);assert.equal(manifest.id,'./');assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');
+});
