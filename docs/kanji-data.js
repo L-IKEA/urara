@@ -36698,5 +36698,433 @@ const URARA_KANJI = [
         "meaning": "조개류"
       }
     ]
+  },
+  {
+    "char": "符",
+    "level": "N2",
+    "korean": "부호 부",
+    "meaning": "부호, 표, 증표",
+    "on": [
+      "ふ"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ふ",
+        "word": "切符",
+        "reading": "きっぷ",
+        "meaning": "표, 승차권"
+      },
+      {
+        "type": "o",
+        "key": "ふ",
+        "word": "符号",
+        "reading": "ふごう",
+        "meaning": "부호"
+      },
+      {
+        "type": "o",
+        "key": "ふ",
+        "word": "音符",
+        "reading": "おんぷ",
+        "meaning": "음표"
+      }
+    ]
+  },
+  {
+    "char": "憎",
+    "level": "N2",
+    "korean": "미워할 증",
+    "meaning": "미워하다, 밉다",
+    "on": [
+      "ぞう"
+    ],
+    "kun": [
+      "にく.む",
+      "にく.い",
+      "にく.らしい",
+      "にく.しみ"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ぞう",
+        "word": "愛憎",
+        "reading": "あいぞう",
+        "meaning": "애증"
+      },
+      {
+        "type": "o",
+        "key": "ぞう",
+        "word": "憎悪",
+        "reading": "ぞうお",
+        "meaning": "증오"
+      },
+      {
+        "type": "k",
+        "key": "にく",
+        "word": "憎む",
+        "reading": "にくむ",
+        "meaning": "미워하다"
+      },
+      {
+        "type": "k",
+        "key": "にく",
+        "word": "憎い",
+        "reading": "にくい",
+        "meaning": "밉다"
+      },
+      {
+        "type": "k",
+        "key": "にく",
+        "word": "憎らしい",
+        "reading": "にくらしい",
+        "meaning": "얄밉다"
+      },
+      {
+        "type": "k",
+        "key": "にく",
+        "word": "憎しみ",
+        "reading": "にくしみ",
+        "meaning": "미움"
+      }
+    ]
+  },
+  {
+    "char": "皿",
+    "level": "N2",
+    "korean": "그릇 명",
+    "meaning": "접시",
+    "on": [],
+    "kun": [
+      "さら"
+    ],
+    "examples": [
+      {
+        "type": "k",
+        "key": "さら",
+        "word": "皿",
+        "reading": "さら",
+        "meaning": "접시"
+      },
+      {
+        "type": "k",
+        "key": "さら",
+        "word": "お皿",
+        "reading": "おさら",
+        "meaning": "접시"
+      },
+      {
+        "type": "k",
+        "key": "さら",
+        "word": "灰皿",
+        "reading": "はいざら",
+        "meaning": "재떨이"
+      },
+      {
+        "type": "k",
+        "key": "さら",
+        "word": "小皿",
+        "reading": "こざら",
+        "meaning": "작은 접시"
+      }
+    ]
+  },
+  {
+    "char": "肯",
+    "level": "N2",
+    "korean": "즐길 긍",
+    "meaning": "긍정하다, 인정하다",
+    "on": [
+      "こう"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "こう",
+        "word": "肯定",
+        "reading": "こうてい",
+        "meaning": "긍정"
+      },
+      {
+        "type": "o",
+        "key": "こう",
+        "word": "肯定的",
+        "reading": "こうていてき",
+        "meaning": "긍정적"
+      },
+      {
+        "type": "o",
+        "key": "こう",
+        "word": "首肯",
+        "reading": "しゅこう",
+        "meaning": "수긍"
+      }
+    ]
+  },
+  {
+    "char": "燥",
+    "level": "N2",
+    "korean": "마를 조",
+    "meaning": "마르다, 건조하다",
+    "on": [
+      "そう"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "そう",
+        "word": "乾燥",
+        "reading": "かんそう",
+        "meaning": "건조"
+      },
+      {
+        "type": "o",
+        "key": "そう",
+        "word": "乾燥機",
+        "reading": "かんそうき",
+        "meaning": "건조기"
+      },
+      {
+        "type": "o",
+        "key": "そう",
+        "word": "焦燥",
+        "reading": "しょうそう",
+        "meaning": "초조함"
+      }
+    ]
+  },
+  {
+    "char": "畜",
+    "level": "N2",
+    "korean": "짐승 축",
+    "meaning": "가축, 기르다",
+    "on": [
+      "ちく"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ちく",
+        "word": "牧畜",
+        "reading": "ぼくちく",
+        "meaning": "목축"
+      },
+      {
+        "type": "o",
+        "key": "ちく",
+        "word": "家畜",
+        "reading": "かちく",
+        "meaning": "가축"
+      },
+      {
+        "type": "o",
+        "key": "ちく",
+        "word": "畜産",
+        "reading": "ちくさん",
+        "meaning": "축산"
+      }
+    ]
+  },
+  {
+    "char": "坊",
+    "level": "N2",
+    "korean": "동네 방",
+    "meaning": "승려, 남자아이를 부르는 말",
+    "on": [
+      "ぼう",
+      "ぼっ"
+    ],
+    "kun": [],
+    "examples": [
+      {
+        "type": "o",
+        "key": "ぼう",
+        "word": "坊さん",
+        "reading": "ぼうさん",
+        "meaning": "스님"
+      },
+      {
+        "type": "o",
+        "key": "ぼう",
+        "word": "赤ん坊",
+        "reading": "あかんぼう",
+        "meaning": "아기"
+      },
+      {
+        "type": "o",
+        "key": "ぼう",
+        "word": "寝坊",
+        "reading": "ねぼう",
+        "meaning": "늦잠"
+      },
+      {
+        "type": "o",
+        "key": "ぼう",
+        "word": "坊や",
+        "reading": "ぼうや",
+        "meaning": "남자아이를 친근하게 부르는 말"
+      },
+      {
+        "type": "o",
+        "key": "ぼっ",
+        "word": "坊っちゃん",
+        "reading": "ぼっちゃん",
+        "meaning": "도련님"
+      }
+    ]
+  },
+  {
+    "char": "挟",
+    "level": "N2",
+    "korean": "낄 협",
+    "meaning": "끼우다, 끼이다",
+    "on": [
+      "きょう"
+    ],
+    "kun": [
+      "はさ.む",
+      "はさ.まる"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "きょう",
+        "word": "挟撃",
+        "reading": "きょうげき",
+        "meaning": "협격, 양쪽에서 공격함"
+      },
+      {
+        "type": "k",
+        "key": "はさ",
+        "word": "挟む",
+        "reading": "はさむ",
+        "meaning": "끼우다, 사이에 넣다"
+      },
+      {
+        "type": "k",
+        "key": "はさ",
+        "word": "挟まる",
+        "reading": "はさまる",
+        "meaning": "끼이다"
+      }
+    ]
+  },
+  {
+    "char": "曇",
+    "level": "N2",
+    "korean": "흐릴 담",
+    "meaning": "흐리다, 흐려지다",
+    "on": [
+      "どん"
+    ],
+    "kun": [
+      "くも.る"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "どん",
+        "word": "曇天",
+        "reading": "どんてん",
+        "meaning": "흐린 하늘"
+      },
+      {
+        "type": "k",
+        "key": "くも",
+        "word": "曇る",
+        "reading": "くもる",
+        "meaning": "흐려지다"
+      },
+      {
+        "type": "k",
+        "key": "くも",
+        "word": "曇り",
+        "reading": "くもり",
+        "meaning": "흐림"
+      }
+    ]
+  },
+  {
+    "char": "滴",
+    "level": "N2",
+    "korean": "물방울 적",
+    "meaning": "물방울, 방울져 떨어지다",
+    "on": [
+      "てき"
+    ],
+    "kun": [
+      "しずく",
+      "したた.る"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "てき",
+        "word": "水滴",
+        "reading": "すいてき",
+        "meaning": "물방울"
+      },
+      {
+        "type": "o",
+        "key": "てき",
+        "word": "点滴",
+        "reading": "てんてき",
+        "meaning": "점적, 수액 주입"
+      },
+      {
+        "type": "k",
+        "key": "しずく",
+        "word": "滴",
+        "reading": "しずく",
+        "meaning": "물방울"
+      },
+      {
+        "type": "k",
+        "key": "したた",
+        "word": "滴る",
+        "reading": "したたる",
+        "meaning": "방울져 떨어지다"
+      }
+    ]
+  },
+  {
+    "char": "伺",
+    "level": "N2",
+    "korean": "엿볼 사",
+    "meaning": "삼가 묻다, 듣다, 방문하다",
+    "on": [
+      "し"
+    ],
+    "kun": [
+      "うかが.う"
+    ],
+    "examples": [
+      {
+        "type": "o",
+        "key": "し",
+        "word": "伺候",
+        "reading": "しこう",
+        "meaning": "윗사람을 모심"
+      },
+      {
+        "type": "k",
+        "key": "うかが",
+        "word": "伺う",
+        "reading": "うかがう",
+        "meaning": "여쭙다, 찾아뵙다"
+      },
+      {
+        "type": "k",
+        "key": "うかが",
+        "word": "お伺い",
+        "reading": "おうかがい",
+        "meaning": "문의 또는 방문의 겸양 표현"
+      }
+    ]
   }
 ];
