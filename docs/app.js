@@ -15,14 +15,135 @@ function examplesFor(w){return (URARA_EXAMPLES[w.sourceId||w.id]||[]).map(e=>Obj
 const POS_KO={n:'명사','n-suf':'접미 명사','n-pref':'접두 명사','n-t':'시간 명사','n-adv':'부사적 명사','adj-i':'い형용사','adj-na':'な형용사','adj-no':'の형용사','adj-pn':'연체사',adv:'부사','adv-to':'と형 부사',prt:'조사',conj:'접속사',int:'감탄사',exp:'표현',pref:'접두사',suf:'접미사',pron:'대명사',ctr:'조수사',v1:'1단 동사',vs:'する동사','vs-i':'する동사',vk:'くる동사',vi:'자동사',vt:'타동사'};
 function posText(pos){return String(pos||'').split(';').map(s=>s.trim()).filter(Boolean).map(s=>POS_KO[s]||(/^v5/.test(s)?'5단 동사':s)).filter((s,i,a)=>a.indexOf(s)===i).join(' · ')}
 function rubySentence(e){if(!state.exampleFur||!e.f)return esc(e.ja);let out='',last=0;const re=/\{([^{}|]+)\|([^{}|]+)\}/g;let m;while((m=re.exec(e.f))){out+=esc(e.f.slice(last,m.index))+'<ruby>'+esc(m[1])+'<rt>'+esc(m[2])+'</rt></ruby>';last=re.lastIndex}return out+esc(e.f.slice(last))}
-function examplesPanel(w){const list=examplesFor(w);return '<section class="panel example-panel"><div class="row"><h3>예문</h3><small>'+list.length+'개 · Tatoeba</small></div><div class="example-options">'+btn(state.exampleFur?'후리가나 ON':'후리가나 OFF','exampleFur','alt')+btn(state.exampleMeaning?'해석 ON':'해석 OFF','exampleMeaning','alt')+'</div>'+ (list.length?list.map((e,i)=>'<article class="example-item"><p class="example-ja" lang="ja">'+rubySentence(e)+'</p>'+(state.exampleMeaning?'<p class="example-meaning">'+esc(e.ko||e.en||'해석 없음')+'</p><small>'+(e.ko?'한국어 번역 초안':'영어 해석 · 한국어 미번역')+'</small>':'')+'<div class="example-actions"><button class="alt" data-example-word="'+esc(w.id)+'" data-example-index="'+i+'">▶ 문장 듣기 (TTS)</button><a href="https://tatoeba.org/sentences/show/'+e.id+'" target="_blank" rel="noopener noreferrer">출처 · 녹음 확인 ↗</a></div></article>').join(''):'<p class="notice">연결된 원본 예문이 아직 없습니다.</p>')+'</section>'}
+
+// Example lookup: local dictionary candidates, not a contextual morphological analysis.
+const EXAMPLE_PARTICLES={
+  'は':['わ','화제 · 대비 (~은/는)'],'が':['が','주어 (~이/가) · 접속 (~지만)'],'を':['お','목적어 (~을/를)'],'に':['に','시간 · 장소 · 대상 (~에/에게)'],'へ':['え','방향 (~로)'],'で':['で','장소 · 수단 · 원인 (~에서/로)'],'と':['と','동반 · 인용 · 연결 (~와/과, ~라고)'],'の':['の','수식 · 소유 (~의) · 명사화'],'も':['も','추가 (~도)'],'から':['から','출발점 (~부터) · 이유 (~ 때문에)'],'まで':['まで','범위의 끝 (~까지)'],'より':['より','비교 (~보다) · 출발점'],'か':['か','의문 · 선택 (~까, 또는)'],'ね':['ね','확인 · 공감 (~네/죠)'],'よ':['よ','알림 · 강조'],'や':['や','예시 나열 (~이나)']
+};
+const exampleKana=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+function exampleForms(w){
+  const p=String(w.pos||'').split(';').map(s=>s.trim()), out=[];
+  const add=(tail,suffix,label)=>{
+    if(w.word.endsWith(tail)&&w.reading.endsWith(tail))out.push({surface:w.word.slice(0,-tail.length)+suffix,reading:w.reading.slice(0,-tail.length)+suffix,form:label});
+  };
+  if(p.includes('v1')){
+    for(const [s,l] of [['た','과거형'],['て','て형'],['ない','부정형'],['なかった','과거 부정형'],['ます','정중형'],['ました','정중 과거형'],['ません','정중 부정형'],['ませんでした','정중 과거 부정형']])add('る',s,l);
+  }
+  const godan={'う':['わ','い','って','った'],'く':['か','き','いて','いた'],'ぐ':['が','ぎ','いで','いだ'],'す':['さ','し','して','した'],'つ':['た','ち','って','った'],'ぬ':['な','に','んで','んだ'],'ぶ':['ば','び','んで','んだ'],'む':['ま','み','んで','んだ'],'る':['ら','り','って','った']};
+  if(p.some(x=>/^v5/.test(x))){
+    const tail=w.word.slice(-1),r=godan[tail];
+    if(r){
+      const [a,i,te,ta]=r,iku=p.includes('v5k-s');
+      for(const [s,l] of [[a+'ない','부정형'],[a+'なかった','과거 부정형'],[i+'ます','정중형'],[i+'ました','정중 과거형'],[i+'ません','정중 부정형'],[i+'ませんでした','정중 과거 부정형'],[iku?'って':te,'て형'],[iku?'った':ta,'과거형']])add(tail,s,l);
+    }
+  }
+  if(p.includes('adj-i')&&!/^(いい|良い|かっこいい)$/.test(w.word)){
+    for(const [s,l] of [['かった','과거형'],['くない','부정형'],['くなかった','과거 부정형'],['くて','연결형']])add('い',s,l);
+  }
+  return out;
+}
+let exampleIndex=null,exampleCustomRef=null,exampleSegmenter;
+function exampleDictionary(){
+  if(exampleIndex&&exampleCustomRef===state.custom)return exampleIndex;
+  const index=new Map(),put=(surface,reading,w,form)=>{
+    if(!surface||!reading)return;
+    const a=index.get(surface)||[];
+    if(!a.some(x=>x.w.word===w.word&&x.reading===reading&&x.w.meaning===w.meaning&&x.form===form))a.push({w,reading,form});
+    index.set(surface,a);
+  };
+  for(const w of [...LOCAL_WORDS,...TRANSLATED_WORDS,...UNTRANSLATED_WORDS,...state.custom]){
+    put(w.word,w.reading,w,'');
+    for(const f of exampleForms(w))put(f.surface,f.reading,w,f.form);
+  }
+  exampleCustomRef=state.custom;return exampleIndex=index;
+}
+function exampleCandidates(surface,reading,index){
+  const a=index.get(surface)||[];
+  return reading?a.filter(x=>exampleKana(x.reading)===exampleKana(reading)):a;
+}
+function exampleUnits(e){
+  const units=[], re=/\{([^{}|]+)\|([^{}|]+)\}/g;
+  let last=0,offset=0,m;
+  const push=(s,r='')=>{if(s){units.push({s,r,start:offset,end:offset+s.length});offset+=s.length}};
+  const plain=s=>{for(const c of s)push(c)};
+  if(e.f){
+    while((m=re.exec(e.f))){plain(e.f.slice(last,m.index));push(m[1],m[2]);last=re.lastIndex}
+    plain(e.f.slice(last));
+    if(units.map(u=>u.s).join('')===e.ja)return units;
+    units.length=0;offset=0;
+  }
+  plain(e.ja);return units;
+}
+function exampleTokenReading(units){
+  if(!units.every(u=>u.r||/^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(u.s)))return '';
+  return units.map(u=>u.r||u.s).join('');
+}
+function exampleTokens(e,index,segmenter){
+  const units=exampleUnits(e),segments=[...segmenter.segment(e.ja)],chunks=[];
+  let cursor=0;
+  for(const s of segments){
+    const end=s.index+s.segment.length, prev=chunks.at(-1);
+    if(prev&&units.some(u=>u.start<s.index&&u.end>s.index)){prev.end=end;prev.word=prev.word||s.isWordLike}
+    else chunks.push({start:s.index,end,word:s.isWordLike});
+  }
+  const make=(start,end,word)=>{
+    while(cursor<units.length&&units[cursor].end<=start)cursor++;
+    const us=[];for(let i=cursor;i<units.length&&units[i].start<end;i++)us.push(units[i]);
+    return {surface:e.ja.slice(start,end),reading:exampleTokenReading(us),units:us,word};
+  };
+  const result=[];
+  for(let i=0;i<chunks.length;i++){
+    const c=chunks[i];let t=make(c.start,c.end,c.word),best=i;
+    if(c.word){
+      for(let j=i+1;j<Math.min(i+5,chunks.length)&&chunks[j].word;j++){
+        const suffix=e.ja.slice(c.end,chunks[j].end);
+        if(!/^[ぁ-ゖ]+$/.test(suffix))break;
+        const next=make(c.start,chunks[j].end,true);
+        if(exampleCandidates(next.surface,next.reading,index).some(x=>x.form)){t=next;best=j}
+      }
+    }
+    result.push(t);i=best;
+  }
+  return result;
+}
+function interactiveSentence(e){
+  if(typeof Intl.Segmenter!=='function')return rubySentence(e);
+  try{
+    exampleSegmenter??=new Intl.Segmenter('ja',{granularity:'word'});
+    const tokens=exampleTokens(e,exampleDictionary(),exampleSegmenter);
+    return tokens.map(t=>{
+      const html=t.units.map(u=>state.exampleFur&&u.r?'<ruby>'+esc(u.s)+'<rt>'+esc(u.r)+'</rt></ruby>':esc(u.s)).join('');
+      return t.word?'<button type="button" class="example-token" data-example-token="'+esc(t.surface)+'" data-example-reading="'+esc(t.reading)+'" aria-pressed="false" aria-label="'+esc(t.surface)+' 뜻 확인">'+html+'</button>':html;
+    }).join('');
+  }catch{return rubySentence(e)}
+}
+function exampleLookupAction(el){
+  if(!el.hasAttribute('data-example-token')&&!el.hasAttribute('data-example-close'))return false;
+  const article=el.closest('.example-item'),panel=article?.querySelector('.example-lookup');
+  if(!panel)return true;
+  const previous=article.querySelector('.example-token[aria-pressed="true"]');
+  article.querySelectorAll('.example-token').forEach(b=>b.setAttribute('aria-pressed','false'));
+  if(el.hasAttribute('data-example-close')||previous===el){panel.hidden=true;previous?.focus();return true}
+  el.setAttribute('aria-pressed','true');
+  const surface=el.dataset.exampleToken,reading=el.dataset.exampleReading;
+  const matches=exampleCandidates(surface,reading,exampleDictionary());
+  const particle=Object.hasOwn(EXAMPLE_PARTICLES,surface)?EXAMPLE_PARTICLES[surface]:null;
+  panel.innerHTML='<div class="row"><div><b lang="ja">'+esc(surface)+'</b>'+(reading?'<small lang="ja"> · '+esc(reading)+'</small>':'')+'</div><button type="button" class="alt" data-example-close>닫기</button></div>'+
+    (particle?'<p><b>조사 용법 후보</b> · '+esc(particle[0])+'<br>'+esc(particle[1])+'</p>':'')+
+    matches.slice(0,8).map(x=>'<div class="example-lookup-entry"><b lang="ja">'+esc(x.w.word)+'</b> <small lang="ja">'+esc(x.w.reading)+'</small><p>'+esc(x.w.meaning)+'</p><small>'+esc([x.w.level,posText(x.w.pos),x.form,x.w.lang==='en'?'영어 뜻':x.w.translationDraft?'한국어 초안':''].filter(Boolean).join(' · '))+'</small></div>').join('')+
+    (matches.length>8?'<small>후보 '+matches.length+'개 중 8개 표시</small>':'')+
+    (!matches.length&&!particle?'<p class="notice">등록된 뜻을 찾지 못했습니다. 분리 또는 활용형 분석이 정확하지 않을 수 있습니다.</p>':'<small>사전적 의미 후보입니다. 문맥상 의미 및 품사는 확정하지 않습니다.</small>');
+  panel.hidden=false;return true;
+}
+
+function examplesPanel(w){const list=examplesFor(w);return '<section class="panel example-panel"><div class="row"><h3>예문</h3><small>'+list.length+'개 · Tatoeba</small></div><p class="notice">단어를 누르면 등록된 사전 뜻 후보를 확인할 수 있습니다.</p><div class="example-options">'+btn(state.exampleFur?'후리가나 ON':'후리가나 OFF','exampleFur','alt')+btn(state.exampleMeaning?'해석 ON':'해석 OFF','exampleMeaning','alt')+'</div>'+ (list.length?list.map((e,i)=>'<article class="example-item"><p class="example-ja" lang="ja">'+interactiveSentence(e)+'</p><div class="example-lookup" aria-live="polite" hidden></div>'+(state.exampleMeaning?'<p class="example-meaning">'+esc(e.ko||e.en||'해석 없음')+'</p><small>'+(e.ko?'한국어 번역 초안':'영어 해석 · 한국어 미번역')+'</small>':'')+'<div class="example-actions"><button class="alt" data-example-word="'+esc(w.id)+'" data-example-index="'+i+'">▶ 문장 듣기 (TTS)</button><a href="https://tatoeba.org/sentences/show/'+e.id+'" target="_blank" rel="noopener noreferrer">출처 · 녹음 확인 ↗</a></div></article>').join(''):'<p class="notice">연결된 원본 예문이 아직 없습니다.</p>')+'</section>'}
 function wordDetail(){const w=all().find(x=>x.id===detailId);if(!w)return '<p>단어를 찾을 수 없습니다.</p>'+btn('단어장','words','alt');return '<div class="row">'+btn('← 단어장','words','alt')+'<small>'+esc(w.level)+' · '+esc(posText(w.pos)||'품사 미확인')+'</small></div><section class="panel flash"><div class="reading" lang="ja">'+esc(w.reading)+'</div><div class="jp" lang="ja">'+esc(w.word)+'</div><div class="meaning">'+esc(w.meaning)+'</div><small>'+(w.lang==='en'?'영어 뜻 · 한국어 미번역':w.translationDraft?'한국어 번역 초안':'한국어 뜻')+'</small>'+(w.reviewNote?'<p class="notice">검수 메모: '+esc(w.reviewNote)+'</p>':'')+(w.meaningEn?'<details><summary>영어 원문 뜻'+(w.reviewNote?' (검수 전 자료)':'')+'</summary><p>'+esc(w.meaningEn)+'</p>'+(w.reviewNote?'<small>원문 품사: '+esc(w.sourcePos||'미확인')+'</small>':'')+'</details>':'')+'<button class="alt" data-speak="'+esc(w.id)+'">▶ 단어 듣기 (TTS)</button></section>'+examplesPanel(w)}
 
 function goto(t){tab=t;render()}
 function render(){document.querySelectorAll('nav button').forEach(b=>{const active=b.dataset.tab===tab||(b.dataset.tab==='words'&&['kanji','kanjiDetail','detail'].includes(tab));b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});const view=({home,words,study:studyView,stats,settings,detail:wordDetail,kanji:kanjiCatalog,kanjiDetail:kanjiDetailView}[tab])();$('#main').innerHTML=tab==='home'?view.replace('<div class="grid growth">',kanjiHome()+'<div class="grid growth">'):tab==='words'?kanjiSwitch('words')+view:view;}
 function streak(){let d=new Date();if(!state.daily[dayKey(d)])d.setDate(d.getDate()-1);let n=0;while(state.daily[dayKey(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
 function xp(){return Object.values(state.daily).reduce((a,b)=>a+b,0)*10}
-function home(){let total=all(), learned=total.filter(w=>known(w)).length;return `<section class="panel welcome"><div><small>SPRING TRAINING CLUB</small><h2>오늘도 달려볼까요? 🌸</h2><p>일본어 실력은 매일의 작은 걸음에서.</p></div><img src="urara-icon-192.webp" alt="우라라 앱 아이콘" width="66" height="66"></section><div class="grid growth"><section class="panel"><small>연속 학습</small><div class="big">${streak()}<small>일</small></div></section><section class="panel"><small>트레이너 Lv. ${Math.floor(xp()/200)+1}</small><div class="big">${xp()}<small> XP</small></div>${bar(xp()%200/2)}</section></div><section class="panel hero"><div class="row"><small>오늘의 학습 · 목표 N2</small><small>${dayKey()}</small></div><div class="big">${today()} <small>/ ${state.goal}회</small></div>${bar(today()/state.goal*100)}<p>何度でも、一歩ずつ。 몇 번이고, 한 걸음씩.</p>${btn('오늘의 트레이닝','startToday','full')}</section><div class="grid"><section class="panel"><small>복습 대기 (유형별)</small><div class="big">${countDue()}</div>${btn('복습 트레이닝','review','alt full')}</section><section class="panel"><small>한자 뜻 숙련 단어</small><div class="big">${learned}<small> / ${total.length}</small></div>${btn('단어장 열기','words','alt full')}</section></div><section class="panel" style="margin-top:13px"><h3>급수별 진도</h3>${levels.map(l=>{const a=total.filter(w=>w.level===l),n=a.filter(w=>known(w)).length;return `<div class="row"><b>${l}</b><small>${n} / ${a.length}</small></div>${bar(n/a.length*100||0)}`}).join('')}</section><p class="notice">V0.3.8-alpha.123 · 한국어 기본 4972개 · 영어 보충 어휘는 설정에서 선택. 급수 분류는 추정입니다.</p>`}
+function home(){let total=all(), learned=total.filter(w=>known(w)).length;return `<section class="panel welcome"><div><small>SPRING TRAINING CLUB</small><h2>오늘도 달려볼까요? 🌸</h2><p>일본어 실력은 매일의 작은 걸음에서.</p></div><img src="urara-icon-192.webp" alt="우라라 앱 아이콘" width="66" height="66"></section><div class="grid growth"><section class="panel"><small>연속 학습</small><div class="big">${streak()}<small>일</small></div></section><section class="panel"><small>트레이너 Lv. ${Math.floor(xp()/200)+1}</small><div class="big">${xp()}<small> XP</small></div>${bar(xp()%200/2)}</section></div><section class="panel hero"><div class="row"><small>오늘의 학습 · 목표 N2</small><small>${dayKey()}</small></div><div class="big">${today()} <small>/ ${state.goal}회</small></div>${bar(today()/state.goal*100)}<p>何度でも、一歩ずつ。 몇 번이고, 한 걸음씩.</p>${btn('오늘의 트레이닝','startToday','full')}</section><div class="grid"><section class="panel"><small>복습 대기 (유형별)</small><div class="big">${countDue()}</div>${btn('복습 트레이닝','review','alt full')}</section><section class="panel"><small>한자 뜻 숙련 단어</small><div class="big">${learned}<small> / ${total.length}</small></div>${btn('단어장 열기','words','alt full')}</section></div><section class="panel" style="margin-top:13px"><h3>급수별 진도</h3>${levels.map(l=>{const a=total.filter(w=>w.level===l),n=a.filter(w=>known(w)).length;return `<div class="row"><b>${l}</b><small>${n} / ${a.length}</small></div>${bar(n/a.length*100||0)}`}).join('')}</section><p class="notice">V0.3.8-alpha.124 · 한국어 기본 4972개 · 영어 보충 어휘는 설정에서 선택. 급수 분류는 추정입니다.</p>`}
 function words(){const q=query.trim().toLowerCase();const list=all().filter(w=>(filter==='ALL'||(filter==='WEAK'?Object.keys(modes).some(m=>rec(w,m)&&rec(w,m).interval<1):w.level===filter))&&[w.word,w.reading,w.meaning].some(x=>x.toLowerCase().includes(q)));return `<h2>단어장</h2><input id="search" type="search" placeholder="한자, 히라가나, 뜻 검색" value="${esc(query)}"><div class="chips">${['ALL',...levels,'WEAK'].map(l=>`<button class="${filter===l?'active':''}" data-filter="${l}">${l==='ALL'?'전체':l==='WEAK'?'취약':l}</button>`).join('')}</div><div id="wordlist">${wordList(list)}</div>`}
 function wordList(list){const size=50,pages=Math.max(1,Math.ceil(list.length/size));wordPage=Math.min(wordPage,pages-1);const page=list.slice(wordPage*size,(wordPage+1)*size);return `<section class="panel"><small>${list.length}개 단어</small>${list.length?page.map(w=>`<div class="entry row"><div><span class="badge">${w.level}</span> <b lang="ja">${esc(w.word)}</b><p lang="ja">${esc(w.reading)}</p><p>${w.lang==='en'?'[영어] ':''}${esc(w.meaning)}</p>${w.pos?`<small>품사: ${esc(posText(w.pos))}</small><br>`:''}<small>${known(w)?'한자 뜻 숙련':rec(w,'kanji')?'학습 중':'미학습'}</small></div><div class="word-actions"><button class="alt" data-speak="${esc(w.id)}" aria-label="${esc(w.word)} 발음 듣기">▶ 듣기</button><button class="out" data-detail="${esc(w.id)}">상세 · ${examplesFor(w).length} 예문</button></div></div>`).join(''):'<p>검색 결과가 없습니다.</p>'}${pages>1?`<div class="row" style="margin-top:12px"><button class="alt" data-action="wordPrev" ${wordPage===0?'disabled':''}>이전</button><small>${wordPage+1} / ${pages} 페이지</small><button class="alt" data-action="wordNext" ${wordPage>=pages-1?'disabled':''}>다음</button></div>`:''}</section>`}
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
@@ -32,10 +153,10 @@ const s=study;if(s.i>=s.deck.length){const n=s.results.length;return `<section c
 const {w,m}=s.deck[s.i];let prompt=m==='kana'?w.reading:m==='audio'?'耳で覚える':w.word;let answer=m==='reading'?w.reading:w.meaning;if(m==='quiz'&&!s.choices){s.choices=shuffle([w.meaning,...shuffle([...new Set(all().filter(x=>x.id!==w.id&&x.meaning!==w.meaning&&(x.lang||'ko')===(w.lang||'ko')).map(x=>x.meaning))]).slice(0,3)])}return `<div class="row"><small>${w.level} · ${modes[m]}${w.lang==='en'?' · 영어 뜻':''}</small>${btn('나가기','exitStudy','out')}</div>${bar(s.i/s.deck.length*100)}<div class="row"><small>${s.i+1} / ${s.deck.length}</small>${btn(state.fur?'후리가나 ON':'후리가나 OFF','toggleFur','alt')}</div><section class="panel flash" ${m!=='quiz'&&!s.reveal&&m!=='audio'?'data-action="reveal" role="button" tabindex="0"':''}>${(state.fur&&['kanji','quiz'].includes(m)||s.reveal)&&m!=='kana'?`<div class="reading" lang="ja">${esc(w.reading)}</div>`:''}<div class="jp" lang="ja">${esc(prompt)}</div>${m==='audio'||s.reveal?btn('▶ 발음 듣기','speakCurrent','alt'):''}${s.reveal?`<div class="meaning">${esc(answer)}</div>${m==='reading'?`<small>${esc(w.meaning)}</small>`:m==='audio'||m==='kana'?`<small lang="ja">${esc(w.word)}</small>`:''}`:`<small>${m==='quiz'?'정답을 선택하세요':m==='audio'?'발음을 듣고 의미를 떠올리세요':'정답을 떠올려 보세요'}</small>`}</section>${s.reveal?examplesPanel(w):''}${m==='quiz'?`<div>${s.choices.map((c,i)=>`<button class="choice ${s.selected!==null?(c===w.meaning?'correct':s.selected===i?'wrong':''):''}" data-choice="${i}" ${s.selected!==null?'disabled':''}>${esc(c)}</button>`).join('')}</div>${s.selected!==null?btn('다음 문항','quizNext','full'):''}`:s.reveal?`<div class="rating">${[['again','모르겠음','10분 후'],['hard','애매함','짧게 복습'],['good','알고 있음','간격 늘리기']].map(([v,t,d])=>`<button class="${v}" data-rate="${v}">${t}<small>${d}</small></button>`).join('')}</div>`:btn('정답 확인','reveal','full')}`}
 function rate(v){const s=study;if(!s||s.i>=s.deck.length)return;const {w,m}=s.deck[s.i],k=w.id+'|'+m,old=rec(w,m)||{interval:0,count:0,good:0};let interval=v==='again'?10/1440:v==='hard'?Math.max(.5,old.interval*1.2):Math.max(1,old.interval*2.5);interval=Math.min(365,interval);const t=now();state.records[k]={interval,due:t+interval*DAY,last:t,count:old.count+1,good:old.good+(v==='good'?1:0)};const date=dayKey();state.daily[date]=(state.daily[date]||0)+1;save();s.results.push(v);s.i++;s.reveal=false;s.choices=null;s.selected=null;render()}
 function stats(){let entries=Object.values(state.records), attempted=entries.reduce((a,r)=>a+r.count,0), correct=entries.reduce((a,r)=>a+r.good,0);const recent=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return {k:dayKey(d),label:`${d.getMonth()+1}/${d.getDate()}`}});return `<h2>학습 통계</h2><div class="grid"><section class="panel"><small>전체 학습 횟수</small><div class="big">${attempted}</div></section><section class="panel"><small>알고 있음 비율</small><div class="big">${attempted?Math.round(correct/attempted*100):0}%</div></section></div><section class="panel" style="margin-top:13px"><h3>최근 7일</h3><div class="daygrid">${recent.map(d=>`<div><small>${d.label}</small><b>${state.daily[d.k]||0}</b></div>`).join('')}</div></section><section class="panel"><h3>학습 유형별 숙련도</h3>${Object.entries(modes).map(([m,label])=>{const total=all().length,n=all().filter(w=>known(w,m)).length;return `<div class="row"><span>${label}</span><small>${n}/${total}</small></div>${bar(n/total*100)}`}).join('')}<small>숙련 기준: 현재 복습 간격 3일 이상. 실제 시험 점수 예측이 아닙니다.</small></section>`}
-function settings(){return `<h2>설정</h2><section class="panel stack"><label>일일 목표 (학습 횟수)${select('goal',{10:'10회',20:'20회',30:'30회',50:'50회',100:'100회'},state.goal)}</label><label>기본 급수${select('defaultLevel',Object.fromEntries(levels.map(l=>[l,l])),state.level)}</label><label><input style="width:auto" type="checkbox" id="furSetting" ${state.fur?'checked':''}> 후리가나 기본 표시 (한자 뜻 학습)</label><label><input style="width:auto" type="checkbox" id="englishSetting" ${state.english?'checked':''}> 영어 보충 어휘 포함 (2953개)</label><p class="notice">기본은 한국어만 학습합니다. 영어 보충 어휘는 OpenJLPT 자료이며 공식 급수 목록이 아닙니다. <a href="data-sources.html">데이터 출처 및 라이선스</a></p><label>일본어 음성 속도${select('ttsRate',{0.65:'0.65배 · 느리게',0.85:'0.85배 · 기본',1:'1배 · 보통',1.15:'1.15배 · 빠르게'},state.ttsRate)}</label><p class="notice">단어와 문장 모두 기기 TTS로 읽습니다. 원어민 녹음 파일은 아직 포함하지 않습니다.</p>${btn('일본어 음성 테스트','ttsTest','alt')}</section><section class="panel stack"><h3>학습 데이터 관리</h3>${btn('백업 내보내기 (JSON)','export','out')}${btn('백업 불러오기','import','out')}<input type="file" id="backupFile" accept=".json,application/json" hidden>${btn('단어 추가 (TSV 파일)','importWords','out')}<input type="file" id="wordsFile" accept=".tsv,.txt,text/plain" hidden><p class="notice">TSV 형식: 급수 탭 한자 탭 읽기 탭 한국어 뜻 (한 줄에 한 단어). 예: N3　希望　きぼう　희망. 실제 탭으로 구분하세요. 학습 기록은 이 기기/브라우저에 저장됩니다. APK로 옮길 때 백업을 이용하세요.</p>${btn('학습 기록 초기화','clear','out danger')}</section><p class="notice">Urara v0.3.8-alpha.123 · 한국어 기본 4972개 · 영어 보충 어휘 2953개 · 비공식 급수 분류 · 단순 간격 반복(아직 FSRS 아님) · 오프라인 음성은 기기 음성팩에 따라 달라집니다.</p>`}
+function settings(){return `<h2>설정</h2><section class="panel stack"><label>일일 목표 (학습 횟수)${select('goal',{10:'10회',20:'20회',30:'30회',50:'50회',100:'100회'},state.goal)}</label><label>기본 급수${select('defaultLevel',Object.fromEntries(levels.map(l=>[l,l])),state.level)}</label><label><input style="width:auto" type="checkbox" id="furSetting" ${state.fur?'checked':''}> 후리가나 기본 표시 (한자 뜻 학습)</label><label><input style="width:auto" type="checkbox" id="englishSetting" ${state.english?'checked':''}> 영어 보충 어휘 포함 (2953개)</label><p class="notice">기본은 한국어만 학습합니다. 영어 보충 어휘는 OpenJLPT 자료이며 공식 급수 목록이 아닙니다. <a href="data-sources.html">데이터 출처 및 라이선스</a></p><label>일본어 음성 속도${select('ttsRate',{0.65:'0.65배 · 느리게',0.85:'0.85배 · 기본',1:'1배 · 보통',1.15:'1.15배 · 빠르게'},state.ttsRate)}</label><p class="notice">단어와 문장 모두 기기 TTS로 읽습니다. 원어민 녹음 파일은 아직 포함하지 않습니다.</p>${btn('일본어 음성 테스트','ttsTest','alt')}</section><section class="panel stack"><h3>학습 데이터 관리</h3>${btn('백업 내보내기 (JSON)','export','out')}${btn('백업 불러오기','import','out')}<input type="file" id="backupFile" accept=".json,application/json" hidden>${btn('단어 추가 (TSV 파일)','importWords','out')}<input type="file" id="wordsFile" accept=".tsv,.txt,text/plain" hidden><p class="notice">TSV 형식: 급수 탭 한자 탭 읽기 탭 한국어 뜻 (한 줄에 한 단어). 예: N3　希望　きぼう　희망. 실제 탭으로 구분하세요. 학습 기록은 이 기기/브라우저에 저장됩니다. APK로 옮길 때 백업을 이용하세요.</p>${btn('학습 기록 초기화','clear','out danger')}</section><p class="notice">Urara v0.3.8-alpha.124 · 한국어 기본 4972개 · 영어 보충 어휘 2953개 · 비공식 급수 분류 · 단순 간격 반복(아직 FSRS 아님) · 오프라인 음성은 기기 음성팩에 따라 달라집니다.</p>`}
 function download(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`urara-${dayKey()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 let installEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('#install').hidden=false});$('#install').onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$('#install').hidden=true}};
-document.addEventListener('click',e=>{const el=e.target.closest('button,[data-action]');if(!el)return;if(kanjiAction(el))return;if(el.dataset.tab){goto(el.dataset.tab);return}if(el.dataset.filter){filter=el.dataset.filter;wordPage=0;render();return}if(el.dataset.detail){detailId=el.dataset.detail;goto('detail');return}if(el.dataset.exampleWord){const w=all().find(w=>w.id===el.dataset.exampleWord),ex=w&&examplesFor(w)[Number(el.dataset.exampleIndex)];if(ex)speak({reading:ex.ja});return}if(el.dataset.speak){const w=all().find(w=>w.id===el.dataset.speak);if(w)speak(w);return}if(el.dataset.rate){rate(el.dataset.rate);return}if(el.dataset.choice!==undefined&&study.selected===null){study.selected=Number(el.dataset.choice);study.reveal=true;render();return}const a=el.dataset.action;switch(a){case'exampleFur':state.exampleFur=!state.exampleFur;save();render();break;case'exampleMeaning':state.exampleMeaning=!state.exampleMeaning;save();render();break;case'wordPrev':wordPage=Math.max(0,wordPage-1);render();break;case'wordNext':wordPage++;render();break;case'home':goto('home');break;case'words':goto('words');break;case'startToday':begin(state.level,'kanji','mixed',state.goal);break;case'review':begin('ALL','ALL','review',state.goal);break;case'begin':begin(setupLevel,setupMode,setupSource,setupCount);break;case'resetStudy':study=null;render();break;case'exitStudy':if(confirm('학습을 종료하시겠습니까? 완료한 문항은 저장됩니다.')){study=null;render()}break;case'toggleFur':state.fur=!state.fur;save();render();break;case'reveal':study.reveal=true;render();break;case'speakCurrent':speak(study.deck[study.i].w);break;case'quizNext':rate(study.choices[study.selected]===study.deck[study.i].w.meaning?'good':'again');break;case'ttsTest':speak({reading:'こんにちは。日本語を勉強しましょう。'});break;case'export':download();break;case'import':$('#backupFile').click();break;case'importWords':$('#wordsFile').click();break;case'clear':if(confirm('모든 학습 기록을 지울까요? 추가 단어와 설정은 유지됩니다.')){state.records={};state.daily={};study=null;save();render()}break;}});
+document.addEventListener('click',e=>{const el=e.target.closest('button,[data-action]');if(!el)return;if(exampleLookupAction(el))return;if(kanjiAction(el))return;if(el.dataset.tab){goto(el.dataset.tab);return}if(el.dataset.filter){filter=el.dataset.filter;wordPage=0;render();return}if(el.dataset.detail){detailId=el.dataset.detail;goto('detail');return}if(el.dataset.exampleWord){const w=all().find(w=>w.id===el.dataset.exampleWord),ex=w&&examplesFor(w)[Number(el.dataset.exampleIndex)];if(ex)speak({reading:ex.ja});return}if(el.dataset.speak){const w=all().find(w=>w.id===el.dataset.speak);if(w)speak(w);return}if(el.dataset.rate){rate(el.dataset.rate);return}if(el.dataset.choice!==undefined&&study.selected===null){study.selected=Number(el.dataset.choice);study.reveal=true;render();return}const a=el.dataset.action;switch(a){case'exampleFur':state.exampleFur=!state.exampleFur;save();render();break;case'exampleMeaning':state.exampleMeaning=!state.exampleMeaning;save();render();break;case'wordPrev':wordPage=Math.max(0,wordPage-1);render();break;case'wordNext':wordPage++;render();break;case'home':goto('home');break;case'words':goto('words');break;case'startToday':begin(state.level,'kanji','mixed',state.goal);break;case'review':begin('ALL','ALL','review',state.goal);break;case'begin':begin(setupLevel,setupMode,setupSource,setupCount);break;case'resetStudy':study=null;render();break;case'exitStudy':if(confirm('학습을 종료하시겠습니까? 완료한 문항은 저장됩니다.')){study=null;render()}break;case'toggleFur':state.fur=!state.fur;save();render();break;case'reveal':study.reveal=true;render();break;case'speakCurrent':speak(study.deck[study.i].w);break;case'quizNext':rate(study.choices[study.selected]===study.deck[study.i].w.meaning?'good':'again');break;case'ttsTest':speak({reading:'こんにちは。日本語を勉強しましょう。'});break;case'export':download();break;case'import':$('#backupFile').click();break;case'importWords':$('#wordsFile').click();break;case'clear':if(confirm('모든 학습 기록을 지울까요? 추가 단어와 설정은 유지됩니다.')){state.records={};state.daily={};study=null;save();render()}break;}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.flash[data-action]')){e.preventDefault();study.reveal=true;render()}});
 document.addEventListener('input',e=>{if(e.target.id==='kanjiSearch'){kanjiQuery=e.target.value;kanjiCatalogPage=0;kanjiRefreshGrid();return}if(e.target.id==='search'){query=e.target.value;wordPage=0;const q=query.trim().toLowerCase();$('#wordlist').innerHTML=wordList(all().filter(w=>(filter==='ALL'||(filter==='WEAK'?Object.keys(modes).some(m=>rec(w,m)&&rec(w,m).interval<1):w.level===filter))&&[w.word,w.reading,w.meaning].some(x=>x.toLowerCase().includes(q))))}});
 document.addEventListener('change',async e=>{let t=e.target;switch(t.id){case'studyLevel':setupLevel=t.value;break;case'mode':setupMode=t.value;break;case'source':setupSource=t.value;break;case'count':setupCount=Number(t.value);break;case'ttsRate':state.ttsRate=Number(t.value);save();break;case'goal':state.goal=Number(t.value);save();break;case'defaultLevel':state.level=t.value;setupLevel=t.value;save();break;case'furSetting':state.fur=t.checked;save();break;case'englishSetting':state.english=t.checked;study=null;save();render();break;case'backupFile':if(t.files[0])try{let next=validate(JSON.parse(await t.files[0].text()));if(confirm('현재 기록을 백업 파일의 기록으로 교체할까요?')){state=next;study=null;setupLevel=state.level;save();render();toast('백업 복원 완료')}}catch{toast('백업 파일을 읽을 수 없습니다.')}finally{t.value=''}break;case'wordsFile':if(t.files[0])try{const lines=(await t.files[0].text()).replace(/^\uFEFF/,'').split(/\r?\n/);let n=0;const ids=importKeys();for(const l of lines){const [level,word,reading,meaning]=l.split('\t').map(x=>x.trim());if(!levels.includes(level)||!word||!reading||!meaning)continue;const k=level+'|'+word+'|'+reading;if(ids.has(k)||state.custom.length>=20000)continue;ids.add(k);state.custom.push({id:'custom-'+k,level,word,reading,meaning});n++;}save();render();toast(`${n}개 단어 추가`)}catch{toast('단어 파일을 읽을 수 없습니다.')}finally{t.value=''}break;}});
