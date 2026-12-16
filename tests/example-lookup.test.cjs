@@ -1,0 +1,78 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const source=fs.readFileSync(path.join(__dirname,'../docs/app.js'),'utf8');
+const block=source.slice(source.indexOf('const EXAMPLE_PARTICLES='),source.indexOf('function examplesPanel(w)'));
+const words=[
+ {word:'食べる',reading:'たべる',meaning:'먹다',pos:'v1',level:'N5'},
+ {word:'学校',reading:'がっこう',meaning:'학교',pos:'n',level:'N5'},
+ {word:'生',reading:'せい',meaning:'생',pos:'n'},
+ {word:'生',reading:'なま',meaning:'날것',pos:'n'},
+ {word:'行く',reading:'いく',meaning:'가다',pos:'v5k-s'},
+ {word:'青い',reading:'あおい',meaning:'파랗다',pos:'adj-i'},
+ {word:'諦める',reading:'あきらめる',meaning:'포기하다',pos:'v1'},
+ {word:'勉強する',reading:'べんきょうする',meaning:'공부하다',pos:'vs'},
+ {word:'来る',reading:'くる',meaning:'오다',pos:'vk'},
+ {word:'いい',reading:'いい',meaning:'좋다',pos:'adj-i'}
+];
+function api(){
+ const context={LOCAL_WORDS:words,TRANSLATED_WORDS:[],UNTRANSLATED_WORDS:[],state:{custom:[]}};
+ vm.createContext(context);
+ vm.runInContext(block+'\nObject.assign(globalThis,{exampleDictionary,exampleTokens,exampleCandidates,exampleUnits});',context);
+ return context;
+}
+const seg=new Intl.Segmenter('ja',{granularity:'word'});
+test('lookup preserves source text and joins recognized inflections with ruby',()=>{
+ const a=api(),index=a.exampleDictionary();
+ for(const [ja,f,surface,base] of [
+ ['学校で食べなかった。','{学校|がっこう}で{食|た}べなかった。','食べなかった','食べる'],
+ ['学校に行った。','{学校|がっこう}に{行|い}った。','行った','行く'],
+ ['青くなかった。','{青|あお}くなかった。','青くなかった','青い'],
+ ['諦めなかった。','{諦|あきら}めなかった。','諦めなかった','諦める'],
+ ['勉強しました。','{勉強|べんきょう}しました。','勉強しました','勉強する'],
+ ['来なかった。','{来|こ}なかった。','来なかった','来る'],
+ ['よかった。','よかった。','よかった','いい']
+ ]){
+ const tokens=a.exampleTokens({ja,f},index,seg);
+ assert.equal(tokens.map(t=>t.units.map(u=>u.s).join('')).join(''),ja);
+ const t=tokens.find(t=>t.surface===surface);assert.ok(t);
+ assert.ok(a.exampleCandidates(t.surface,t.reading,index).some(x=>x.w.word===base&&x.form));
+ }
+});
+test('reading filters homographs, missing matches are not invented',()=>{
+ const a=api(),idx=a.exampleDictionary();
+ assert.equal(a.exampleCandidates('生','なま',idx).length,1);
+ assert.equal(a.exampleCandidates('生','なま',idx)[0].w.meaning,'날것');
+ assert.equal(a.exampleCandidates('生','いき',idx).length,0);
+ assert.equal(a.exampleCandidates('未登録','',idx).length,0);
+});
+test('mismatching ruby falls back to original sentence and custom imports refresh index',()=>{
+ const a=api();
+ assert.equal(a.exampleUnits({ja:'学校。',f:'{別|べつ}。'}).map(x=>x.s).join(''),'学校。');
+ assert.equal(a.exampleDictionary().has('テスト'),false);
+ a.state.custom.push({word:'テスト',reading:'てすと',meaning:'시험'});
+ assert.equal(a.exampleDictionary().has('テスト'),true);
+});
+
+test('real corpus preserves every sentence; report local candidate coverage',()=>{
+ const docs=path.join(__dirname,'../docs'),read=f=>fs.readFileSync(path.join(docs,f),'utf8');
+ const nodes=new Map(), node=k=>{if(!nodes.has(k))nodes.set(k,{innerHTML:'',hidden:true,style:{}});return nodes.get(k)};
+ const ctx=vm.createContext({document:{querySelector:node,querySelectorAll:()=>[],addEventListener:()=>{}},window:{addEventListener:()=>{}},navigator:{},location:{protocol:'file:'},localStorage:{getItem:()=>null,setItem:()=>{}},setTimeout:()=>0,clearTimeout:()=>{}});
+ for(const m of read('index.html').matchAll(/<script src="([^"]+)"/g))vm.runInContext(read(m[1]),ctx,{filename:m[1]});
+ const stats=vm.runInContext(`(()=>{const index=exampleDictionary(),segmenter=new Intl.Segmenter('ja',{granularity:'word'}),unique=new Map(),stats={sentences:0,wordTokens:0,matched:0,korean:0,unmatched:0,corrupted:0};
+ for(const list of Object.values(URARA_EXAMPLES))for(const e of list)if(!unique.has(e.id))unique.set(e.id,e);
+ for(const e of unique.values()){
+  const tokens=exampleTokens(e,index,segmenter);stats.sentences++;
+  if(tokens.map(t=>t.units.map(u=>u.s).join('')).join('')!==e.ja)stats.corrupted++;
+  for(const t of tokens){if(!t.word)continue;stats.wordTokens++;
+   const matches=exampleCandidates(t.surface,t.reading,index),particle=Object.hasOwn(EXAMPLE_PARTICLES,t.surface);
+   if(matches.length||particle)stats.matched++;else stats.unmatched++;
+   if(particle||matches.some(x=>x.w.lang!=='en'))stats.korean++;
+  }
+ }
+ return stats})()`,ctx);
+ assert.equal(stats.sentences,12613);assert.equal(stats.corrupted,0);assert.equal(stats.wordTokens,stats.matched+stats.unmatched);
+ console.log('EXAMPLE_LOOKUP_COVERAGE '+JSON.stringify(stats));
+});
