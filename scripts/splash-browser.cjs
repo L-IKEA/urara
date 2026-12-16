@@ -1,0 +1,55 @@
+// Chromium smoke test, no dependencies besides a Chrome/Chromium executable and Node 22.
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http');
+const {spawn,spawnSync}=require('node:child_process');
+const docs=path.join(__dirname,'../docs');
+const chrome=process.env.CHROME_BIN||['google-chrome','chromium','chromium-browser'].find(x=>spawnSync('which',[x],{encoding:'utf8'}).status===0);
+if(!chrome)throw Error('Chrome/Chromium required for real browser smoke test');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function until(fn,description,timeout=15000){const deadline=Date.now()+timeout;let last;while(Date.now()<deadline){try{last=await fn();if(last)return last}catch(e){last=e}await sleep(75)}throw Error(description+' timed out: '+String(last))}
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'urara-chrome-'));
+const gates=new Map();
+const mime={'.js':'application/javascript','.html':'text/html; charset=utf-8','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
+const server=http.createServer((req,res)=>{
+ const u=new URL(req.url,'http://localhost'),parts=u.pathname.split('/').filter(Boolean),id=parts.shift(),file=parts.join('/')||'index.html';
+ if(!id||!/^case\d+$/.test(id)||file.includes('..')){res.writeHead(404);res.end();return}
+ const send=()=>{const p=path.join(docs,file);if(!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);res.end();return}res.writeHead(200,{'Content-Type':mime[path.extname(p)]||'application/octet-stream','Cache-Control':'no-store'});res.end(fs.readFileSync(p))};
+ if(file==='app.js'&&gates.has(id)){const g=gates.get(id);g.requested=true;g.release=()=>{if(g.fail){res.writeHead(404);res.end()}else send()};return}
+ send();
+});
+async function main(){
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const child=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--remote-debugging-port=0','--user-data-dir='+tmp,'about:blank'],{stdio:'ignore'});
+ let ws;
+ try{
+  const port=await until(()=>fs.existsSync(path.join(tmp,'DevToolsActivePort'))&&fs.readFileSync(path.join(tmp,'DevToolsActivePort'),'utf8').split('\n')[0],'DevTools startup');
+  const target=await until(async()=>{const list=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();return list.find(x=>x.type==='page')},'page target');
+  ws=new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})});
+  let seq=0;const pending=new Map();
+  ws.addEventListener('message',event=>{const data=JSON.parse(event.data);if(data.id&&pending.has(data.id)){const p=pending.get(data.id);pending.delete(data.id);data.error?p.reject(Error(data.error.message)):p.resolve(data.result)}});
+  const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}))});
+  const ev=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value};
+  await call('Page.enable');await call('Network.enable');await call('Network.setCacheDisabled',{cacheDisabled:true});
+  const sizes=[[320,568],[360,800],[412,915],[864,1536],[800,360]];
+  for(let i=0;i<sizes.length;i++){
+   const [width,height]=sizes[i],id='case'+i,g={};gates.set(id,g);
+   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
+   await call('Page.navigate',{url:origin+'/'+id+'/'});
+   await until(()=>g.requested&&g.release,'app data gate '+id);
+   const layout=await until(async()=>ev(`(()=>{const s=document.querySelector('#urara-splash'),b=document.querySelector('.urara-splash-brand'),d=document.querySelector('#urara-splash-dots'),shell=document.querySelector('#app-shell');if(!s||!b||!d||!shell||!window.URARA_SPLASH||!b.querySelector('img').naturalWidth)return null;const r=b.getBoundingClientRect(),q=d.getBoundingClientRect();return {visible:!s.hidden,inert:shell.inert,brand:[r.x,r.y,r.width,r.height],dots:[q.x,q.y,q.width,q.height],animations:[...d.children].map(x=>getComputedStyle(x).animationDelay),vw:innerWidth,vh:innerHeight}})()`),'splash render');
+   assert.equal(layout.visible,true);assert.equal(layout.inert,true);
+   const [x,y,w,h]=layout.brand,[dx,dy,dw,dh]=layout.dots;
+   assert.ok(x>=0&&y>=0&&x+w<=layout.vw+1&&y+h<dy&&dy+dh<=layout.vh+1&&dx>=0&&dx+dw<=layout.vw+1,JSON.stringify(layout));
+   assert.ok(Math.abs(w/h-365/525)<.01);assert.deepEqual(layout.animations,['0s','0.15s','0.3s']);
+   g.release();await until(()=>ev("document.querySelector('#urara-splash')?.hidden && !document.querySelector('#app-shell')?.inert && document.querySelector('#main')?.textContent.includes('한자 도감')"),'real app ready');
+   assert.equal(await ev("document.querySelector('#app-shell').getAttribute('aria-busy')"),'false');
+   console.log('SPLASH_BROWSER PASS '+width+'x'+height);
+  }
+  // Missing app.js must not spin forever; real DOM displays retry.
+  const id='case9',g={fail:true};gates.set(id,g);await call('Page.navigate',{url:origin+'/'+id+'/'});await until(()=>g.requested&&g.release,'failure gate');g.release();
+  await until(()=>ev("!document.querySelector('#urara-splash-error')?.hidden && document.querySelector('#urara-splash-dots')?.hidden"),'startup error UI');
+  console.log('SPLASH_BROWSER PASS initialization error');
+ }finally{if(ws)ws.close();for(const g of gates.values())try{g.release?.()}catch{};child.kill();await sleep(200);server.close();try{fs.rmSync(tmp,{recursive:true,force:true})}catch{}}
+}
+main().catch(e=>{console.error(e);process.exitCode=1;server.close()});

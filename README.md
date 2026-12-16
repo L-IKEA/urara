@@ -1,4 +1,4 @@
-# Urara v0.3.8-alpha.121
+# Urara v0.3.8-alpha.122
 
 개인용 한국어 일본어 학습 앱. 프레임워크나 외부 서버 없이 실행 가능한 PWA 소스입니다.
 
@@ -219,3 +219,8 @@ Settings → Pages → Deploy from a branch → main /docs → Save. 예상 주�
 
 ## v0.3.8-alpha.121 — Urara app icon
 - 사용자 제공 로고를 자르거나 재디자인하지 않고 192×192 / 512×512 WebP로 축소하여 PWA manifest, favicon, apple-touch-icon, 홈 화면 이미지에 연결. 새 파일명 및 캐시 버전 적용. 기존 앱 ID/URL/학습 기록·번역 데이터 유지. Android/iOS 런처 및 시작 화면에서 실제 변경 시점은 기기별로 검증 필요.
+
+## v0.3.8-alpha.122 — 임시 구동 화면
+- 임시 앱 심볼 192/512 WebP 유지(사용자 제공 원본의 기존 리사이즈 파일과 일치). 두 번째 디자인의 로고와 워드마크는 색상 및 윤곽을 추출한 SVG로 구성하고, 상하 사선/벚꽃잎/꼬리 곡선 배경 SVG를 분리. 원본 raster의 미세한 질감/그라데이션은 벡터 근사.
+- 모바일 비율 및 가로 화면 대응, 로고 fade-in, 3개 점 순차 애니메이션, 초기 홈 render 완료 즉시 fade-out. 최소 노출 시간 없음. reduced-motion 대응, 초기화 실패 시 재시도 안내. 모든 초기화 데이터 스크립트는 기존 순서 유지한 defer 로딩, 모든 splash 리소스 오프라인 precache.
+- PWA 설치 시 OS가 제공하는 네이티브 시작 화면 자체는 브라우저/OS 제어이며 웹 앱 내부 시작 화면과 구분. 실기기 검증 필요. 학습 저장 키, 데이터 및 manifest ID 유지.
