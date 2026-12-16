@@ -41,7 +41,8 @@ test('lookup preserves source text and joins recognized inflections with ruby',(
  ['行きましょう。','{行|い}きましょう。','行きましょう','行く'],
  ['食べてくれない。','{食|た}べてくれない。','食べてくれない','食べる'],
  ['食べて下さい。','{食|た}べて{下|くだ}さい。','食べて下さい','食べる'],
- ['つかえます。','つかえます。','つかえます','つかう']
+ ['つかえます。','つかえます。','つかえます','つかう'],
+ ['ありますか。','ありますか。','ありますか','ある']
  ]){
  const tokens=a.exampleTokens({ja,f},index,seg);
  assert.equal(tokens.map(t=>t.units.map(u=>u.s).join('')).join(''),ja);
