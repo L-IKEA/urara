@@ -42,9 +42,9 @@ function exampleForms(w){
   }
   return out;
 }
-let exampleIndex=null,exampleCustomRef=null,exampleSegmenter;
+let exampleIndex=null,exampleCustomRef=null,exampleCustomLength=-1,exampleSegmenter;
 function exampleDictionary(){
-  if(exampleIndex&&exampleCustomRef===state.custom)return exampleIndex;
+  if(exampleIndex&&exampleCustomRef===state.custom&&exampleCustomLength===state.custom.length)return exampleIndex;
   const index=new Map(),put=(surface,reading,w,form)=>{
     if(!surface||!reading)return;
     const a=index.get(surface)||[];
@@ -55,7 +55,7 @@ function exampleDictionary(){
     put(w.word,w.reading,w,'');
     for(const f of exampleForms(w))put(f.surface,f.reading,w,f.form);
   }
-  exampleCustomRef=state.custom;return exampleIndex=index;
+  exampleCustomRef=state.custom;exampleCustomLength=state.custom.length;return exampleIndex=index;
 }
 function exampleCandidates(surface,reading,index){
   const a=index.get(surface)||[];
@@ -128,7 +128,7 @@ function exampleLookupAction(el){
   const surface=el.dataset.exampleToken,reading=el.dataset.exampleReading;
   const matches=exampleCandidates(surface,reading,exampleDictionary());
   const particle=Object.hasOwn(EXAMPLE_PARTICLES,surface)?EXAMPLE_PARTICLES[surface]:null;
-  panel.innerHTML='<div class="row"><div><b lang="ja">'+esc(surface)+'</b>'+(reading?'<small lang="ja"> · '+esc(reading)+'</small>':'')+'</div><button type="button" class="alt" data-example-close>닫기</button></div>'+
+  panel.innerHTML='<div class="row"><div><b lang="ja">'+esc(surface)+'</b>'+(reading&&!particle?'<small lang="ja"> · '+esc(reading)+'</small>':'')+'</div><button type="button" class="alt" data-example-close>닫기</button></div>'+
     (particle?'<p><b>조사 용법 후보</b> · '+esc(particle[0])+'<br>'+esc(particle[1])+'</p>':'')+
     matches.slice(0,8).map(x=>'<div class="example-lookup-entry"><b lang="ja">'+esc(x.w.word)+'</b> <small lang="ja">'+esc(x.w.reading)+'</small><p>'+esc(x.w.meaning)+'</p><small>'+esc([x.w.level,posText(x.w.pos),x.form,x.w.lang==='en'?'영어 뜻':x.w.translationDraft?'한국어 초안':''].filter(Boolean).join(' · '))+'</small></div>').join('')+
     (matches.length>8?'<small>후보 '+matches.length+'개 중 8개 표시</small>':'')+
