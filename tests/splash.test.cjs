@@ -27,6 +27,6 @@ test('splash resources are separate, responsive, and cached; app init retains sc
  const html=read('index.html'),css=read('splash.css'),app=read('app.js'),sw=read('sw.js'),m=JSON.parse(read('manifest.webmanifest'));
  const cache=vm.runInNewContext(sw+'\nASSETS',{self:{addEventListener:()=>{}}});
  for(const f of ['splash.js','splash.css','urara-splash-top.svg','urara-splash-bottom.svg','urara-splash-lockup.svg']){assert.ok(cache.includes('./'+f),f);assert.ok(html.includes(f),f);assert.ok(fs.statSync(path.join(docs,f)).size>0)}
- const scripts=[...html.matchAll(/<script src="([^"]+)"( defer)?><\/script>/g)];assert.equal(scripts[0][1],'splash.js');assert.ok(scripts.slice(1).every(x=>x[2]));assert.equal(scripts.at(-1)[1],'app.js');assert.equal(scripts.at(-2)[1],'examples-ko-next.js');
+ const scripts=[...html.matchAll(/<script src="([^"]+)"( defer)?><\/script>/g)];assert.equal(scripts[0][1],'splash.js');assert.ok(html.indexOf('id="app-shell"')<html.indexOf('src="splash.js"'));assert.ok(scripts.slice(1).every(x=>x[2]));assert.equal(scripts.at(-1)[1],'app.js');assert.equal(scripts.at(-2)[1],'examples-ko-next.js');
  assert.match(app,/render\(\);window\.URARA_SPLASH\?\.ready\(\)/);assert.match(css,/prefers-reduced-motion/);assert.match(css,/orientation:landscape/);assert.match(css,/nth-child\(3\)/);assert.match(html,/alt="うらら URARA"/);assert.match(html,/id="app-shell" inert/);assert.equal(m.id,'./');assert.equal(m.start_url,'./');
 });
