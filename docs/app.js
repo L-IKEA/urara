@@ -259,11 +259,49 @@ function exampleTokens(e,index,segmenter){
   }
   return result;
 }
+
+function exampleApplyMorphology(e,tokens,index,hints){
+ if(!Array.isArray(hints)||!hints.length)return tokens;
+ const units=exampleUnits(e),boundaries=new Set([0,...units.map(u=>u.end)]);
+ const spans=[];let off=0;
+ for(const t of tokens){const start=off;off+=t.surface.length;spans.push({start,end:off,t,known:!t.word||!!(exampleCandidates(t.surface,t.reading,index).length||exampleGrammar(t.surface,t.reading))});}
+ if(off!==e.ja.length)return tokens;
+ const accepted=[];let previous=0;
+ for(const h of hints){
+  if(!Array.isArray(h)||h.length!==3)continue;
+  const [start,end,surface]=h;
+  if(!Number.isInteger(start)||!Number.isInteger(end)||start<previous||end<=start||end>e.ja.length||!boundaries.has(start)||!boundaries.has(end)||e.ja.slice(start,end)!==surface)continue;
+  if(spans.some(s=>s.start<end&&s.end>start&&s.known))continue;
+  const us=units.filter(u=>u.start>=start&&u.end<=end),reading=exampleTokenReading(us);
+  const matches=exampleCandidates(surface,reading,index).filter(x=>x.w.lang!=='en'&&x.form!=='연용형');
+  if(!matches.length||(!reading&&new Set(matches.map(x=>exampleKana(x.reading))).size!==1))continue;
+  accepted.push({start,end,t:{surface,reading,units:us,word:true}});previous=end;
+ }
+ if(!accepted.length)return tokens;
+ const result=[];
+ const append=(start,end)=>{if(start===end)return;for(const s of spans){
+  const a=Math.max(start,s.start),b=Math.min(end,s.end);if(a>=b)continue;
+  if(a===s.start&&b===s.end){result.push(s.t);continue;}
+  const us=units.filter(u=>u.start>=a&&u.end<=b);
+  result.push({surface:e.ja.slice(a,b),reading:exampleTokenReading(us),units:us,word:s.t.word});
+ }};
+ let cursor=0;
+ for(const a of accepted){append(cursor,a.start);result.push(a.t);cursor=a.end;}
+ append(cursor,e.ja.length);
+ if(result.map(t=>t.units.map(u=>u.s).join('')).join('')!==e.ja)return tokens;
+ return result;
+}
+function exampleDisplayTokens(e,index,segmenter){
+ const tokens=exampleTokens(e,index,segmenter);
+ if(typeof URARA_MORPH_BOUNDARIES==='undefined')return tokens;
+ return exampleApplyMorphology(e,tokens,index,URARA_MORPH_BOUNDARIES[e.id]);
+}
+
 function interactiveSentence(e){
   if(typeof Intl.Segmenter!=='function')return rubySentence(e);
   try{
     exampleSegmenter??=new Intl.Segmenter('ja',{granularity:'word'});
-    const tokens=exampleTokens(e,exampleDictionary(),exampleSegmenter);
+    const tokens=exampleDisplayTokens(e,exampleDictionary(),exampleSegmenter);
     return tokens.map(t=>{
       const html=t.units.map(u=>state.exampleFur&&u.r?'<ruby>'+esc(u.s)+'<rt>'+esc(u.r)+'</rt></ruby>':esc(u.s)).join('');
       return t.word?'<button type="button" class="example-token" data-example-token="'+esc(t.surface)+'" data-example-reading="'+esc(t.reading)+'" aria-pressed="false" aria-label="'+esc(t.surface)+' 뜻 확인">'+html+'</button>':html;
