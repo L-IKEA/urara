@@ -61,25 +61,64 @@ function analyze(e,tokenizer){
    extra.push({start,end,surface,reading,base:base&&base!=='*'?base:surface,pos:t.pos,method,ko:s.ko});
   }
  }
+
+ // Second pass: form learner-sized groups using analyzer boundaries, but accept only
+ // Korean candidates already present in Urara. Export offsets + source text, not IPADIC readings/lemmas.
+ const offsets=[];let mpos=0;
+ for(const t of morph){offsets.push({t,start:mpos,end:mpos+t.surface_form.length});mpos+=t.surface_form.length;}
+ const grouped=[],groupMask=mask.slice(),groupKo=koMask.slice();
+ for(let i=0;i<offsets.length;i++){
+  const first=offsets[i];if(!boundaries.has(first.start)||!lexical(first.t.surface_form))continue;
+  let best=null;
+  for(let j=i;j<Math.min(i+8,offsets.length);j++){
+   const last=offsets[j],start=first.start,end=last.end,surface=e.ja.slice(start,end);
+   if(!lexical(last.t.surface_form)||end-start>24||!Array.from(eligible.slice(start,end)).every(Boolean)||Array.from(mask.slice(start,end)).some(Boolean))break;
+   if(!boundaries.has(end))continue;
+   const us=units.filter(u=>u.start>=start&&u.end<=end),reading=api.exampleTokenReading(us);
+   const parts=offsets.slice(i,j+1);
+   // Validate each available source reading against the engine; never cross ruby.
+   if(parts.some(({t,start:a,end:b})=>{
+    if(!boundaries.has(a)||!boundaries.has(b))return false;
+    const r=api.exampleTokenReading(units.filter(u=>u.start>=a&&u.end<=b));
+    return r&&t.reading&&t.reading!=='*'&&norm(r)!==norm(t.reading)&&!['は','を','へ'].includes(t.surface_form);
+   }))continue;
+   // Single analyzer stems/auxiliaries are not publishable learner units.
+   const pos=first.t.pos,standalone=j===i;
+   if(standalone&&(['助動詞','助詞','接頭詞','記号'].includes(pos)||first.t.pos_detail_1==='非自立'||first.t.pos_detail_1==='接尾'||first.t.conjugated_form?.includes('連用')))continue;
+   if(standalone&&surface.length===1&&!/[\p{Script=Han}]/u.test(surface))continue;
+   const matches=api.exampleCandidates(surface,reading,index).filter(x=>x.w.lang!=='en'&&x.form!=='연용형');
+   if(!matches.length)continue;
+   // Without source ruby, require an unambiguous local surface reading and agreement
+   // with the concatenated analyzer reading whenever all readings exist.
+   const engine=parts.every(p=>p.t.reading&&p.t.reading!=='*')?parts.map(p=>norm(p.t.reading)).join(''):'';
+   if(!reading&&(new Set(matches.map(x=>norm(x.reading))).size!==1||!engine||!matches.some(x=>norm(x.reading)===engine)))continue;
+   if(reading&&engine&&norm(reading)!==engine)continue;
+   best={start,end,surface,j};
+  }
+  if(best){grouped.push([best.start,best.end,best.surface]);groupMask.fill(1,best.start,best.end);groupKo.fill(1,best.start,best.end);i=best.j;}
+ }
+
  const morphMask=new Uint8Array(e.ja.length),morphKo=new Uint8Array(e.ja.length);
  for(const r of rows){morphMask.fill(1,r.start,r.end);if(r.ko)morphKo.fill(1,r.start,r.end);}
  const count=a=>a.reduce((n,v,i)=>n+(eligible[i]&&v?1:0),0);
- return {eligible:count(eligible),baseline:count(mask),baselineKo:count(koMask),morph:count(morphMask),morphKo:count(morphKo),hybrid:count(hybrid),hybridKo:count(hybridKo),conflicts,crossed,lemmaFallback,extra};
+ return {eligible:count(eligible),baseline:count(mask),baselineKo:count(koMask),morph:count(morphMask),morphKo:count(morphKo),hybrid:count(hybrid),hybridKo:count(hybridKo),conflicts,crossed,lemmaFallback,extra,grouped,groupedChars:count(groupMask),groupedKo:count(groupKo)};
 }
 async function main(){
  const dic=path.resolve(packageDir,'dict'),dictBytes=fs.readdirSync(dic).reduce((n,f)=>n+fs.statSync(path.join(dic,f)).size,0);
  let now=performance.now();const tokenizer=await new Promise((resolve,reject)=>kuromoji.builder({dicPath:dic}).build((err,t)=>err?reject(err):resolve(t)));
  const initMs=Math.round(performance.now()-now);now=performance.now();
- const stats={sentences:0,eligible:0,baseline:0,baselineKo:0,morph:0,morphKo:0,hybrid:0,hybridKo:0,conflicts:0,crossed:0,lemmaFallback:0,extraSpans:0,improvedSentences:0,sourceFailures:0};
- const data={},samples=[];
+ const stats={sentences:0,eligible:0,baseline:0,baselineKo:0,morph:0,morphKo:0,hybrid:0,hybridKo:0,conflicts:0,crossed:0,lemmaFallback:0,extraSpans:0,improvedSentences:0,sourceFailures:0,groupedChars:0,groupedKo:0,groupedSpans:0,groupedSentences:0};
+ const data={},samples=[],groups={},groupSamples=[];
  for(const e of unique.values()){
   let a;try{a=analyze(e,tokenizer)}catch(err){stats.sourceFailures++;if(stats.sourceFailures<=3)console.log('MORPH_SOURCE_FAILURE '+JSON.stringify({id:e.id,error:String(err)}));continue;}
-  stats.sentences++;for(const k of ['eligible','baseline','baselineKo','morph','morphKo','hybrid','hybridKo','conflicts','crossed','lemmaFallback'])stats[k]+=a[k];
+  stats.sentences++;for(const k of ['eligible','baseline','baselineKo','morph','morphKo','hybrid','hybridKo','conflicts','crossed','lemmaFallback','groupedChars','groupedKo'])stats[k]+=a[k];
+  if(a.grouped.length){groups[e.id]=a.grouped;stats.groupedSpans+=a.grouped.length;stats.groupedSentences++;if(groupSamples.length<20)groupSamples.push({ja:e.ja,groups:a.grouped});}
   if(a.extra.length){stats.extraSpans+=a.extra.length;stats.improvedSentences++;data[e.id]=a.extra;if(samples.length<12)samples.push({ja:e.ja,extra:a.extra});}
  }
  const json=JSON.stringify({schema:1,analyzer:'kuromoji@'+version,entries:data});
  fs.mkdirSync(path.dirname(path.resolve(output)),{recursive:true});fs.writeFileSync(output,json);
- const report={...stats,initMs,analysisMs:Math.round(performance.now()-now),dictionaryBytes:dictBytes,overlayBytes:Buffer.byteLength(json),overlayGzipBytes:zlib.gzipSync(json).length,samples};
+ const groupJson=JSON.stringify(groups);fs.writeFileSync(output+'.grouped.json',groupJson);for(const [i,part] of Object.entries(Object.entries(groups).reduce((a,x,i)=>{if(i%40===0)a.push([]);a.at(-1).push(x);return a},[])))console.log('MORPH_GROUP_DATA '+i+' '+JSON.stringify(part));
+ const report={...stats,groupBytes:Buffer.byteLength(groupJson),groupGzipBytes:zlib.gzipSync(groupJson).length,groupSamples,initMs,analysisMs:Math.round(performance.now()-now),dictionaryBytes:dictBytes,overlayBytes:Buffer.byteLength(json),overlayGzipBytes:zlib.gzipSync(json).length,samples};
  console.log('MORPH_PILOT '+JSON.stringify(report));fs.writeFileSync(output+'.report.json',JSON.stringify(report,null,2));
  assert.equal(stats.sourceFailures,0);assert.equal(stats.sentences,12613);assert.equal(stats.eligible,200908);assert.equal(stats.baseline,174579);assert.equal(stats.baselineKo,160652);assert.ok(stats.hybrid>=stats.baseline&&stats.hybridKo>=stats.baselineKo);
 }
