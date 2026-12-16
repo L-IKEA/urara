@@ -20,7 +20,7 @@ const words=[
 function api(){
  const context={LOCAL_WORDS:words,TRANSLATED_WORDS:[],UNTRANSLATED_WORDS:[],state:{custom:[]}};
  vm.createContext(context);
- vm.runInContext(block+'\nObject.assign(globalThis,{exampleDictionary,exampleTokens,exampleCandidates,exampleUnits,exampleGrammar,exampleRepairUnmatched});',context);
+ vm.runInContext(block+'\nObject.assign(globalThis,{exampleDictionary,exampleTokens,exampleCandidates,exampleUnits,exampleGrammar,exampleRepairUnmatched,exampleApplyMorphology});',context);
  return context;
 }
 const seg=new Intl.Segmenter('ja',{granularity:'word'});
@@ -79,7 +79,7 @@ test('real corpus preserves every sentence; report local candidate coverage',()=
  const stats=vm.runInContext(`(()=>{const index=exampleDictionary(),segmenter=new Intl.Segmenter('ja',{granularity:'word'}),unique=new Map(),stats={sentences:0,wordTokens:0,matched:0,korean:0,unmatched:0,corrupted:0,wordChars:0,matchedChars:0,koreanChars:0},miss=new Map(),samples=new Map();
  for(const list of Object.values(URARA_EXAMPLES))for(const e of list)if(!unique.has(e.id))unique.set(e.id,e);
  for(const e of unique.values()){
-  const tokens=exampleTokens(e,index,segmenter);stats.sentences++;
+  const tokens=exampleDisplayTokens(e,index,segmenter);stats.sentences++;
   if(tokens.map(t=>t.units.map(u=>u.s).join('')).join('')!==e.ja)stats.corrupted++;
   for(const t of tokens){if(!t.word)continue;stats.wordTokens++;stats.wordChars+=t.surface.length;
    const matches=exampleCandidates(t.surface,t.reading,index),particle=exampleGrammar(t.surface,t.reading);
@@ -87,8 +87,8 @@ test('real corpus preserves every sentence; report local candidate coverage',()=
    if(particle||matches.some(x=>x.w.lang!=='en')){stats.korean++;stats.koreanChars+=t.surface.length;}
   }
  }
- stats.topMissing=[...miss].sort((a,b)=>b[1]-a[1]).slice(0,60).map(([s,n])=>[s,n,samples.get(s)]);return stats})()`,ctx);
- assert.equal(stats.sentences,12613);assert.equal(stats.corrupted,0);assert.equal(stats.wordTokens,stats.matched+stats.unmatched);
+ stats.overlaySentences=Object.keys(URARA_MORPH_BOUNDARIES).length;stats.overlaySpans=Object.values(URARA_MORPH_BOUNDARIES).reduce((n,a)=>n+a.length,0);stats.topMissing=[...miss].sort((a,b)=>b[1]-a[1]).slice(0,60).map(([s,n])=>[s,n,samples.get(s)]);return stats})()`,ctx);
+ assert.equal(stats.sentences,12613);assert.equal(stats.corrupted,0);assert.equal(stats.wordTokens,stats.matched+stats.unmatched);assert.equal(stats.wordChars,200908);assert.equal(stats.overlaySentences,307);assert.equal(stats.overlaySpans,336);assert.ok(stats.matchedChars>=175318);assert.ok(stats.koreanChars>=161391);
  console.log('EXAMPLE_LOOKUP_COVERAGE '+JSON.stringify(stats));
 });
 
@@ -97,3 +97,5 @@ test('grammar candidates distinguish meaningful expressions from incomplete frag
 test('lookup-only supplements preserve reading distinctions and reject incomplete fragments',()=>{const a=api(),idx=a.exampleDictionary();assert.ok(a.exampleCandidates('月','がつ',idx).some(x=>x.w.meaning.includes('달력')));assert.ok(!a.exampleCandidates('月','つき',idx).some(x=>x.w.meaning.includes('달력')));assert.ok(a.exampleCandidates('もの','もの',idx).some(x=>x.w.exampleSupplement));assert.ok(a.exampleCandidates('よさそう','よさそう',idx).some(x=>x.w.word==='いい'));assert.ok(!a.exampleCandidates('よそう','よそう',idx).some(x=>x.w.word==='いい'));assert.ok(a.exampleGrammar('１２','')?.[1].includes('12'));assert.equal(a.exampleGrammar('っ','っ'),null);assert.equal(a.state.custom.length,0);});
 
 test('repair only unmatched ruby-backed spans without changing source or known words',()=>{const a=api(),idx=a.exampleDictionary();const e={ja:'学校へ',f:'{学校|がっこう}へ'},u=a.exampleUnits(e);const result=a.exampleRepairUnmatched({surface:e.ja,reading:'がっこうへ',units:u,word:true},idx);assert.equal(result.map(t=>t.surface).join(''),e.ja);assert.equal(result[0].surface,'学校');assert.equal(result[0].reading,'がっこう');assert.equal(result[1].surface,'へ');const wrong=a.exampleUnits({ja:'学校へ',f:'{学校|こうこう}へ'});assert.equal(a.exampleRepairUnmatched({surface:e.ja,reading:'こうこうへ',units:wrong,word:true},idx).length,1);const fragment=a.exampleUnits({ja:'てい'});assert.equal(a.exampleRepairUnmatched({surface:'てい',reading:'てい',units:fragment,word:true},idx).length,1);});
+
+test('morphology overlay preserves source, rejects stale spans and never overrides known words',()=>{const a=api(),idx=a.exampleDictionary(),e={ja:'学校へ',f:'{学校|がっこう}へ'},u=a.exampleUnits(e),unknown=[{surface:e.ja,reading:'がっこうへ',units:u,word:true}];const good=a.exampleApplyMorphology(e,unknown,idx,[[0,2,'学校']]);assert.equal(good.map(t=>t.surface).join(''),e.ja);assert.equal(good[0].surface,'学校');assert.equal(good[0].units[0].r,'がっこう');for(const h of [[[0,1,'学']],[[0,2,'高校']],[[0,2,'学校x']],[[0,99,'学校']],[[2,3,'へ']]])assert.equal(a.exampleApplyMorphology(e,unknown,idx,h),unknown);const known=a.exampleTokens(e,idx,seg);assert.equal(a.exampleApplyMorphology(e,known,idx,[[0,2,'学校']]),known);const wrong={ja:e.ja,f:'{学校|こうこう}へ'},w=[{surface:e.ja,reading:'こうこうへ',units:a.exampleUnits(wrong),word:true}];assert.equal(a.exampleApplyMorphology(wrong,w,idx,[[0,2,'学校']]),w);});
