@@ -86,6 +86,8 @@ function analyze(e,tokenizer){
    const pos=first.t.pos,standalone=j===i;
    if(standalone&&(['助動詞','助詞','接頭詞','記号'].includes(pos)||first.t.pos_detail_1==='非自立'||first.t.pos_detail_1==='接尾'||first.t.conjugated_form?.includes('連用')))continue;
    if(standalone&&surface.length===1&&!/[\p{Script=Han}]/u.test(surface))continue;
+   if(/^[一二三四五六七八九十百千万億兆零〇]+$/.test(surface))continue;
+   if(e.ja.slice(end,end+surface.length)===surface||e.ja.slice(Math.max(0,start-surface.length),start)===surface)continue;
    const matches=api.exampleCandidates(surface,reading,index).filter(x=>x.w.lang!=='en'&&x.form!=='연용형');
    if(!matches.length)continue;
    // Without source ruby, require an unambiguous local surface reading and agreement
