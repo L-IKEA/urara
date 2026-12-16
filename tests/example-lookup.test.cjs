@@ -20,7 +20,7 @@ const words=[
 function api(){
  const context={LOCAL_WORDS:words,TRANSLATED_WORDS:[],UNTRANSLATED_WORDS:[],state:{custom:[]}};
  vm.createContext(context);
- vm.runInContext(block+'\nObject.assign(globalThis,{exampleDictionary,exampleTokens,exampleCandidates,exampleUnits});',context);
+ vm.runInContext(block+'\nObject.assign(globalThis,{exampleDictionary,exampleTokens,exampleCandidates,exampleUnits,exampleGrammar});',context);
  return context;
 }
 const seg=new Intl.Segmenter('ja',{granularity:'word'});
@@ -33,7 +33,10 @@ test('lookup preserves source text and joins recognized inflections with ruby',(
  ['諦めなかった。','{諦|あきら}めなかった。','諦めなかった','諦める'],
  ['勉強しました。','{勉強|べんきょう}しました。','勉強しました','勉強する'],
  ['来なかった。','{来|こ}なかった。','来なかった','来る'],
- ['よかった。','よかった。','よかった','いい']
+ ['よかった。','よかった。','よかった','いい'],
+ ['食べている。','{食|た}べている。','食べている','食べる'],
+ ['学校に行ってください。','{学校|がっこう}に{行|い}ってください。','行ってください','行く'],
+ ['勉強しなさい。','{勉強|べんきょう}しなさい。','勉強しなさい','勉強する']
  ]){
  const tokens=a.exampleTokens({ja,f},index,seg);
  assert.equal(tokens.map(t=>t.units.map(u=>u.s).join('')).join(''),ja);
@@ -61,18 +64,20 @@ test('real corpus preserves every sentence; report local candidate coverage',()=
  const nodes=new Map(), node=k=>{if(!nodes.has(k))nodes.set(k,{innerHTML:'',hidden:true,style:{}});return nodes.get(k)};
  const ctx=vm.createContext({document:{querySelector:node,querySelectorAll:()=>[],addEventListener:()=>{}},window:{addEventListener:()=>{}},navigator:{},location:{protocol:'file:'},localStorage:{getItem:()=>null,setItem:()=>{}},setTimeout:()=>0,clearTimeout:()=>{}});
  for(const m of read('index.html').matchAll(/<script src="([^"]+)"/g))vm.runInContext(read(m[1]),ctx,{filename:m[1]});
- const stats=vm.runInContext(`(()=>{const index=exampleDictionary(),segmenter=new Intl.Segmenter('ja',{granularity:'word'}),unique=new Map(),stats={sentences:0,wordTokens:0,matched:0,korean:0,unmatched:0,corrupted:0},miss=new Map();
+ const stats=vm.runInContext(`(()=>{const index=exampleDictionary(),segmenter=new Intl.Segmenter('ja',{granularity:'word'}),unique=new Map(),stats={sentences:0,wordTokens:0,matched:0,korean:0,unmatched:0,corrupted:0,wordChars:0,matchedChars:0,koreanChars:0},miss=new Map(),samples=new Map();
  for(const list of Object.values(URARA_EXAMPLES))for(const e of list)if(!unique.has(e.id))unique.set(e.id,e);
  for(const e of unique.values()){
   const tokens=exampleTokens(e,index,segmenter);stats.sentences++;
   if(tokens.map(t=>t.units.map(u=>u.s).join('')).join('')!==e.ja)stats.corrupted++;
-  for(const t of tokens){if(!t.word)continue;stats.wordTokens++;
-   const matches=exampleCandidates(t.surface,t.reading,index),particle=Object.hasOwn(EXAMPLE_PARTICLES,t.surface);
-   if(matches.length||particle)stats.matched++;else {stats.unmatched++;miss.set(t.surface,(miss.get(t.surface)||0)+1);}
-   if(particle||matches.some(x=>x.w.lang!=='en'))stats.korean++;
+  for(const t of tokens){if(!t.word)continue;stats.wordTokens++;stats.wordChars+=t.surface.length;
+   const matches=exampleCandidates(t.surface,t.reading,index),particle=exampleGrammar(t.surface,t.reading);
+   if(matches.length||particle){stats.matched++;stats.matchedChars+=t.surface.length;}else {stats.unmatched++;miss.set(t.surface,(miss.get(t.surface)||0)+1);if(!samples.has(t.surface))samples.set(t.surface,e.ja);}
+   if(particle||matches.some(x=>x.w.lang!=='en')){stats.korean++;stats.koreanChars+=t.surface.length;}
   }
  }
- stats.topMissing=[...miss].sort((a,b)=>b[1]-a[1]).slice(0,100);return stats})()`,ctx);
+ stats.topMissing=[...miss].sort((a,b)=>b[1]-a[1]).slice(0,60).map(([s,n])=>[s,n,samples.get(s)]);return stats})()`,ctx);
  assert.equal(stats.sentences,12613);assert.equal(stats.corrupted,0);assert.equal(stats.wordTokens,stats.matched+stats.unmatched);
  console.log('EXAMPLE_LOOKUP_COVERAGE '+JSON.stringify(stats));
 });
+
+test('grammar candidates distinguish meaningful expressions from incomplete fragments',()=>{const a=api();for(const s of ['だ','です','た','て','ます','なさい','ている','について'])assert.ok(a.exampleGrammar(s,s),s);for(const s of ['れ','っ','さい','てい','ま'])assert.equal(a.exampleGrammar(s,s),null,s);assert.equal(a.exampleGrammar('達','たつ'),null);});
