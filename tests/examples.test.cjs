@@ -66,7 +66,7 @@ test('example translation overlay targets unique untranslated N5 IDs and matches
     assert.ok(allIds.has(id) && !old.has(id) && !Object.hasOwn(ko,key), 'A new draft must target an untranslated ID');
     assert.ok(typeof value==='string' && /[가-힣]/.test(value));
   }
-  assert.match(read('index.html'),/examples-ko-next\.js"><\/script><script src="app\.js"/);
+  assert.match(read('index.html'),/examples-ko-next\.js" defer><\/script><script src="app\.js" defer/);
   assert.match(read('sw.js'),/examples-ko-next\.js/);
   const translated=e=>Object.hasOwn(ko,e.id)||Object.hasOwn(next,e.id)||!!e.ko;
   const cov=JSON.parse(fs.readFileSync(path.join(docs,'../data/examples-coverage.json'),'utf8'));

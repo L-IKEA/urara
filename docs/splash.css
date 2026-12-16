@@ -1,0 +1,18 @@
+/* Temporary Urara startup design. Separate artwork from viewport layout. */
+#urara-splash{position:fixed;inset:0;z-index:1000;overflow:hidden;isolation:isolate;background:#fef6fb;color:#875075;opacity:1;transition:opacity 180ms ease;touch-action:none}
+#urara-splash[hidden]{display:none!important}
+.urara-splash-art{position:absolute;pointer-events:none;width:min(100%,70vh);width:min(100%,70svh);height:auto;user-select:none}
+.urara-splash-top{top:0;left:0}.urara-splash-bottom{bottom:0;right:0}
+.urara-splash-brand{position:absolute;left:50%;top:46.8%;width:min(42.3vw,23.8vh,365px);width:min(42.3vw,23.8svh,365px);transform:translate(-50%,-50%);animation:urara-brand-in 360ms ease-out both}
+.urara-splash-brand img{display:block;width:100%;height:auto;aspect-ratio:365/525}
+.urara-splash-dots{position:absolute;left:50%;top:73.7%;display:flex;align-items:center;gap:clamp(8px,2.3vw,20px);transform:translate(-50%,-50%)}
+.urara-splash-dots span{display:block;width:clamp(7px,2.3vw,20px);width:clamp(7px,min(2.3vw,1.3svh),20px);aspect-ratio:1;border-radius:50%;background:#f8759c;opacity:.24;animation:urara-dot 1050ms ease-in-out infinite}
+.urara-splash-dots span:nth-child(2){animation-delay:150ms}.urara-splash-dots span:nth-child(3){animation-delay:300ms}
+#urara-splash.is-ready{opacity:0;pointer-events:none}
+#urara-splash.is-ready .urara-splash-dots span{animation-play-state:paused}
+.urara-splash-error{position:absolute;top:72%;left:50%;width:min(86vw,320px);transform:translateX(-50%);text-align:center;font-size:14px}
+.urara-splash-error button{background:#875075;color:#fff;margin-top:8px}
+@keyframes urara-brand-in{from{opacity:0;transform:translate(-50%,-48%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes urara-dot{0%,100%{opacity:.24}35%{opacity:1}70%{opacity:.24}}
+@media (orientation:landscape){.urara-splash-brand{width:min(24vw,29vh,365px);width:min(24vw,29svh,365px)}.urara-splash-dots{top:79%}}
+@media (prefers-reduced-motion:reduce){#urara-splash{transition:none}.urara-splash-brand,.urara-splash-dots span{animation:none}.urara-splash-dots span:first-child{opacity:1}}
