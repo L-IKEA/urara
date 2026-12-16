@@ -3110,7 +3110,7 @@ const URARA_KANJI = [
     "char": "早",
     "level": "N4",
     "korean": "일찍 조",
-    "meaning": "시간상 이르다, 일찍",
+    "meaning": "시간이 이르다, 동작이나 진행이 빠르다",
     "on": [
       "そう",
       "さっ"
@@ -3154,7 +3154,7 @@ const URARA_KANJI = [
         "key": "はや",
         "word": "早い",
         "reading": "はやい",
-        "meaning": "이르다, 일찍이다"
+        "meaning": "(시간이) 이르다, 빠르다"
       },
       {
         "type": "k",
