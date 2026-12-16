@@ -25733,6 +25733,13 @@ const URARA_KANJI = [
         "word": "結う",
         "reading": "ゆう",
         "meaning": "머리를 묶다"
+      },
+      {
+        "type": "k",
+        "key": "ゆ",
+        "word": "結わえる",
+        "reading": "ゆわえる",
+        "meaning": "끈 등으로 묶다, 매다"
       }
     ]
   },
@@ -27076,6 +27083,13 @@ const URARA_KANJI = [
         "word": "被る",
         "reading": "かぶる",
         "meaning": "뒤집어쓰다, 모자를 쓰다"
+      },
+      {
+        "type": "k",
+        "key": "かぶ",
+        "word": "被せる",
+        "reading": "かぶせる",
+        "meaning": "덮어씌우다, 책임 등을 떠넘기다"
       }
     ]
   },
@@ -27331,6 +27345,20 @@ const URARA_KANJI = [
         "word": "極楽",
         "reading": "ごくらく",
         "meaning": "극락"
+      },
+      {
+        "type": "k",
+        "key": "きわ",
+        "word": "極まる",
+        "reading": "きわまる",
+        "meaning": "극에 달하다, 극도로 심해지다"
+      },
+      {
+        "type": "k",
+        "key": "きわ",
+        "word": "極み",
+        "reading": "きわみ",
+        "meaning": "극치, 정점"
       }
     ]
   },
@@ -27832,6 +27860,20 @@ const URARA_KANJI = [
         "word": "細かい",
         "reading": "こまかい",
         "meaning": "잘다, 세밀하다"
+      },
+      {
+        "type": "k",
+        "key": "ほそ",
+        "word": "細る",
+        "reading": "ほそる",
+        "meaning": "가늘어지다, 여위다"
+      },
+      {
+        "type": "k",
+        "key": "こま",
+        "word": "細か",
+        "reading": "こまか",
+        "meaning": "자세함, 세밀함(細かな 등의 형태)"
       }
     ]
   },
@@ -28434,6 +28476,13 @@ const URARA_KANJI = [
         "word": "超える",
         "reading": "こえる",
         "meaning": "넘다"
+      },
+      {
+        "type": "k",
+        "key": "こ",
+        "word": "超す",
+        "reading": "こす",
+        "meaning": "기준이나 한도를 넘다"
       }
     ]
   },
@@ -28479,6 +28528,13 @@ const URARA_KANJI = [
         "word": "並べる",
         "reading": "ならべる",
         "meaning": "늘어놓다"
+      },
+      {
+        "type": "k",
+        "key": "なら",
+        "word": "並びに",
+        "reading": "ならびに",
+        "meaning": "및, 그리고(격식 있는 접속 표현)"
       }
     ]
   },
@@ -29296,7 +29352,7 @@ const URARA_KANJI = [
         "key": "か",
         "word": "換える",
         "reading": "かえる",
-        "meaning": "바꾸다"
+        "meaning": "다른 물건이나 형태로 교환하다, 바꾸다"
       },
       {
         "type": "k",
@@ -29304,6 +29360,13 @@ const URARA_KANJI = [
         "word": "乗り換える",
         "reading": "のりかえる",
         "meaning": "갈아타다"
+      },
+      {
+        "type": "k",
+        "key": "か",
+        "word": "換わる",
+        "reading": "かわる",
+        "meaning": "다른 물건이나 형태로 교환되다"
       }
     ]
   },
@@ -29340,6 +29403,13 @@ const URARA_KANJI = [
         "word": "久しぶり",
         "reading": "ひさしぶり",
         "meaning": "오랜만"
+      },
+      {
+        "type": "k",
+        "key": "ひさ",
+        "word": "久しい",
+        "reading": "ひさしい",
+        "meaning": "오랜 시간이 지나다, 오래다"
       }
     ]
   },
@@ -29540,6 +29610,13 @@ const URARA_KANJI = [
         "word": "植木",
         "reading": "うえき",
         "meaning": "정원수, 화초"
+      },
+      {
+        "type": "k",
+        "key": "う",
+        "word": "植わる",
+        "reading": "うわる",
+        "meaning": "식물이 심어져 있다"
       }
     ]
   },
@@ -29585,6 +29662,20 @@ const URARA_KANJI = [
         "word": "清い",
         "reading": "きよい",
         "meaning": "맑다"
+      },
+      {
+        "type": "k",
+        "key": "きよ",
+        "word": "清まる",
+        "reading": "きよまる",
+        "meaning": "깨끗해지다, 정화되다"
+      },
+      {
+        "type": "k",
+        "key": "きよ",
+        "word": "清める",
+        "reading": "きよめる",
+        "meaning": "깨끗하게 하다, 정화하다"
       }
     ]
   },
@@ -29805,14 +29896,21 @@ const URARA_KANJI = [
         "key": "の",
         "word": "伸びる",
         "reading": "のびる",
-        "meaning": "늘어나다"
+        "meaning": "길이·키가 늘어나다, 능력이나 성과가 향상되다"
       },
       {
         "type": "k",
         "key": "の",
         "word": "伸ばす",
         "reading": "のばす",
-        "meaning": "늘리다"
+        "meaning": "길이를 늘이다, 능력이나 성과를 향상시키다"
+      },
+      {
+        "type": "k",
+        "key": "の",
+        "word": "伸べる",
+        "reading": "のべる",
+        "meaning": "팔이나 손 등을 뻗다"
       }
     ]
   },
@@ -30061,14 +30159,21 @@ const URARA_KANJI = [
         "key": "の",
         "word": "延びる",
         "reading": "のびる",
-        "meaning": "연장되다"
+        "meaning": "기간이나 거리가 늘어나다, 일정이 늦춰지다"
       },
       {
         "type": "k",
         "key": "の",
         "word": "延ばす",
         "reading": "のばす",
-        "meaning": "연장하다"
+        "meaning": "기간이나 거리를 늘이다, 일정을 미루다"
+      },
+      {
+        "type": "k",
+        "key": "の",
+        "word": "延べる",
+        "reading": "のべる",
+        "meaning": "시간이나 길이를 늘이다; 합계 수를 나타내다"
       }
     ]
   },
@@ -30149,6 +30254,13 @@ const URARA_KANJI = [
         "word": "固まる",
         "reading": "かたまる",
         "meaning": "굳다"
+      },
+      {
+        "type": "k",
+        "key": "かた",
+        "word": "固める",
+        "reading": "かためる",
+        "meaning": "굳히다, 단단히 하다, 결심을 확고히 하다"
       }
     ]
   },
@@ -30965,6 +31077,13 @@ const URARA_KANJI = [
         "word": "絡まる",
         "reading": "からまる",
         "meaning": "엉키다"
+      },
+      {
+        "type": "k",
+        "key": "から",
+        "word": "絡める",
+        "reading": "からめる",
+        "meaning": "얽어매다, 관련짓다, 소스 등을 버무리다"
       }
     ]
   },
@@ -31001,6 +31120,13 @@ const URARA_KANJI = [
         "word": "損なう",
         "reading": "そこなう",
         "meaning": "손상시키다, 해치다"
+      },
+      {
+        "type": "k",
+        "key": "そこ",
+        "word": "損ねる",
+        "reading": "そこねる",
+        "meaning": "해치다; 동사 뒤에서 ~할 기회를 놓치다"
       }
     ]
   },
@@ -31274,6 +31400,13 @@ const URARA_KANJI = [
         "word": "混む",
         "reading": "こむ",
         "meaning": "붐비다"
+      },
+      {
+        "type": "k",
+        "key": "ま",
+        "word": "混じる",
+        "reading": "まじる",
+        "meaning": "다른 성질의 것이 섞여 들어가다"
       }
     ]
   },
@@ -31390,6 +31523,27 @@ const URARA_KANJI = [
         "word": "温い",
         "reading": "ぬるい",
         "meaning": "미지근하다"
+      },
+      {
+        "type": "k",
+        "key": "あたた",
+        "word": "温か",
+        "reading": "あたたか",
+        "meaning": "따뜻함, 따뜻한 상태(温かな 등의 형태)"
+      },
+      {
+        "type": "k",
+        "key": "あたた",
+        "word": "温かい",
+        "reading": "あたたかい",
+        "meaning": "물건이나 음식이 따뜻하다; 마음이 따뜻하다"
+      },
+      {
+        "type": "k",
+        "key": "あたた",
+        "word": "温まる",
+        "reading": "あたたまる",
+        "meaning": "몸이나 물건이 따뜻해지다"
       }
     ]
   },
@@ -31957,6 +32111,13 @@ const URARA_KANJI = [
         "word": "震える",
         "reading": "ふるえる",
         "meaning": "떨다"
+      },
+      {
+        "type": "k",
+        "key": "ふる",
+        "word": "震う",
+        "reading": "ふるう",
+        "meaning": "땅이나 몸이 떨리다(震える도 흔히 사용)"
       }
     ]
   },
@@ -32118,14 +32279,14 @@ const URARA_KANJI = [
         "key": "よご",
         "word": "汚す",
         "reading": "よごす",
-        "meaning": "더럽히다"
+        "meaning": "물리적으로 더럽히다, 오염시키다"
       },
       {
         "type": "k",
         "key": "よご",
         "word": "汚れる",
         "reading": "よごれる",
-        "meaning": "더러워지다"
+        "meaning": "물리적으로 더러워지다"
       },
       {
         "type": "k",
@@ -32139,7 +32300,21 @@ const URARA_KANJI = [
         "key": "けが",
         "word": "汚す",
         "reading": "けがす",
-        "meaning": "명예 등을 더럽히다"
+        "meaning": "명예나 신성함 등을 더럽히다"
+      },
+      {
+        "type": "k",
+        "key": "けが",
+        "word": "汚れる",
+        "reading": "けがれる",
+        "meaning": "명예나 신성함이 더럽혀지다"
+      },
+      {
+        "type": "k",
+        "key": "けが",
+        "word": "汚らわしい",
+        "reading": "けがらわしい",
+        "meaning": "더럽고 불쾌하다, 혐오스럽다"
       }
     ]
   },
@@ -32317,7 +32492,21 @@ const URARA_KANJI = [
         "key": "は",
         "word": "見栄え",
         "reading": "みばえ",
-        "meaning": "겉보기, 외관"
+        "meaning": "겉모습의 훌륭함, 보기 좋은 정도"
+      },
+      {
+        "type": "k",
+        "key": "は",
+        "word": "栄え",
+        "reading": "はえ",
+        "meaning": "영광, 명예(栄えある 등의 표현)"
+      },
+      {
+        "type": "k",
+        "key": "は",
+        "word": "栄える",
+        "reading": "はえる",
+        "meaning": "영광스럽게 되다, 겉모습이 돋보이다(드문 표기)"
       }
     ]
   },
@@ -32595,6 +32784,13 @@ const URARA_KANJI = [
         "word": "燃やす",
         "reading": "もやす",
         "meaning": "태우다"
+      },
+      {
+        "type": "k",
+        "key": "も",
+        "word": "燃す",
+        "reading": "もす",
+        "meaning": "불태우다, 태우다(燃やす가 더 흔함)"
       }
     ]
   },
@@ -32794,7 +32990,7 @@ const URARA_KANJI = [
         "key": "か",
         "word": "替える",
         "reading": "かえる",
-        "meaning": "바꾸다"
+        "meaning": "같은 역할의 다른 것으로 교체하다"
       },
       {
         "type": "k",
@@ -32809,6 +33005,13 @@ const URARA_KANJI = [
         "word": "着替え",
         "reading": "きがえ",
         "meaning": "옷 갈아입기"
+      },
+      {
+        "type": "k",
+        "key": "か",
+        "word": "替わる",
+        "reading": "かわる",
+        "meaning": "같은 역할의 다른 것으로 교체되다"
       }
     ]
   },
@@ -33115,6 +33318,13 @@ const URARA_KANJI = [
         "word": "照らす",
         "reading": "てらす",
         "meaning": "비추다"
+      },
+      {
+        "type": "k",
+        "key": "て",
+        "word": "照れる",
+        "reading": "てれる",
+        "meaning": "쑥스러워하다, 수줍어하다"
       }
     ]
   },
@@ -33160,7 +33370,28 @@ const URARA_KANJI = [
         "key": "うす",
         "word": "薄める",
         "reading": "うすめる",
-        "meaning": "묽게 하다"
+        "meaning": "농도나 색을 옅게 하다"
+      },
+      {
+        "type": "k",
+        "key": "うす",
+        "word": "薄まる",
+        "reading": "うすまる",
+        "meaning": "농도나 정도가 옅어지다"
+      },
+      {
+        "type": "k",
+        "key": "うす",
+        "word": "薄らぐ",
+        "reading": "うすらぐ",
+        "meaning": "통증이나 불안 등이 점차 약해지다"
+      },
+      {
+        "type": "k",
+        "key": "うす",
+        "word": "薄れる",
+        "reading": "うすれる",
+        "meaning": "기억이나 관심 등이 희미해지다"
       }
     ]
   },
@@ -33205,6 +33436,13 @@ const URARA_KANJI = [
         "word": "群がる",
         "reading": "むらがる",
         "meaning": "떼 지어 모이다"
+      },
+      {
+        "type": "k",
+        "key": "む",
+        "word": "群れる",
+        "reading": "むれる",
+        "meaning": "무리를 이루다, 떼 지어 모이다"
       }
     ]
   },
@@ -33302,14 +33540,14 @@ const URARA_KANJI = [
         "key": "つ",
         "word": "詰める",
         "reading": "つめる",
-        "meaning": "채우다"
+        "meaning": "채우다, 간격을 좁히다"
       },
       {
         "type": "k",
         "key": "つ",
         "word": "詰まる",
         "reading": "つまる",
-        "meaning": "막히다"
+        "meaning": "막히다, 빈틈없이 차다"
       },
       {
         "type": "k",
@@ -33317,6 +33555,13 @@ const URARA_KANJI = [
         "word": "缶詰",
         "reading": "かんづめ",
         "meaning": "통조림"
+      },
+      {
+        "type": "k",
+        "key": "つ",
+        "word": "詰む",
+        "reading": "つむ",
+        "meaning": "장기에서 더는 수가 없어 패하다; 막다른 상황에 이르다"
       }
     ]
   },
@@ -34459,6 +34704,13 @@ const URARA_KANJI = [
         "word": "兆し",
         "reading": "きざし",
         "meaning": "조짐"
+      },
+      {
+        "type": "k",
+        "key": "きざ",
+        "word": "兆す",
+        "reading": "きざす",
+        "meaning": "어떤 일이 일어날 조짐이 보이다"
       }
     ]
   },
@@ -34632,6 +34884,13 @@ const URARA_KANJI = [
         "word": "尊ぶ",
         "reading": "たっとぶ",
         "meaning": "존중하다"
+      },
+      {
+        "type": "k",
+        "key": "とうと",
+        "word": "尊ぶ",
+        "reading": "とうとぶ",
+        "meaning": "존중하다, 귀하게 여기다"
       }
     ]
   },
@@ -34725,7 +34984,14 @@ const URARA_KANJI = [
         "key": "やわ",
         "word": "柔らかい",
         "reading": "やわらかい",
-        "meaning": "부드럽다"
+        "meaning": "촉감이나 움직임이 부드럽다, 태도가 유연하다"
+      },
+      {
+        "type": "k",
+        "key": "やわ",
+        "word": "柔らか",
+        "reading": "やわらか",
+        "meaning": "부드러운 상태, 유연함"
       }
     ]
   },
@@ -35415,7 +35681,14 @@ const URARA_KANJI = [
         "key": "やわ",
         "word": "軟らかい",
         "reading": "やわらかい",
-        "meaning": "무르다"
+        "meaning": "물질이 딱딱하지 않고 무르다"
+      },
+      {
+        "type": "k",
+        "key": "やわ",
+        "word": "軟らか",
+        "reading": "やわらか",
+        "meaning": "물질이 무른 상태"
       }
     ]
   },
@@ -35595,7 +35868,7 @@ const URARA_KANJI = [
         "key": "こい",
         "word": "恋しい",
         "reading": "こいしい",
-        "meaning": "그립다"
+        "meaning": "사람이나 장소 등이 그립다"
       },
       {
         "type": "k",
@@ -35603,6 +35876,13 @@ const URARA_KANJI = [
         "word": "恋い慕う",
         "reading": "こいしたう",
         "meaning": "사랑하며 그리워하다"
+      },
+      {
+        "type": "k",
+        "key": "こ",
+        "word": "恋う",
+        "reading": "こう",
+        "meaning": "사랑하여 그리워하다(문어적)"
       }
     ]
   },
@@ -37310,6 +37590,20 @@ const URARA_KANJI = [
         "word": "蒸し暑い",
         "reading": "むしあつい",
         "meaning": "무덥다"
+      },
+      {
+        "type": "k",
+        "key": "む",
+        "word": "蒸れる",
+        "reading": "むれる",
+        "meaning": "열기와 습기가 차다, 후텁지근해지다"
+      },
+      {
+        "type": "k",
+        "key": "む",
+        "word": "蒸らす",
+        "reading": "むらす",
+        "meaning": "증기로 뜸을 들이다"
       }
     ]
   },

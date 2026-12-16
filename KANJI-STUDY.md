@@ -132,3 +132,8 @@
 - N3 등록 341자의 개별 훈독과 단독 표기 예시를 비교. 활용 관계 68개 추가, 기존 뜻 15개 보완, 변경 한자 53자. 전체 3515개(N3 1273개), 원본 표기·읽기 일치 2672개. 모든 등록 읽기 그룹에 대표 예시 존재 유지.
 - 得る(うる), 子守(こもり), 引っ越す(ひっこす), お互い(おたがい)는 기존 복합어 활용 유지. 初める(そめる)는 咲き初める, 交う는 行き交う, 更かす는 구문으로 보강. 드물거나 문어적인 용례는 뜻에 표시. 독립 전문 언어 전수 검수 아님.
 - 사전 대조 일부: https://www.kanjipedia.jp/kanji/0004344700 (速), https://www.kanjipedia.jp/sakuin/doukunigi/items/0005713800 (早/速), https://kotobank.jp/word/%E5%88%9D%E3%82%81%E3%82%8B-555334 (初める), https://kotobank.jp/word/%E8%B2%BB%E3%81%88%E3%82%8B-570185 (費える), https://kotobank.jp/word/%E6%8A%9C%E3%81%8B%E3%82%8B-594019 (抜かる), https://www.kanjipedia.jp/kanji/0006414400 (亡), https://www.kanjipedia.jp/kanji/0007242800/ (冷). 기존 원본 카드/번역/UI/학습 기록 미변경. main 미통합.
+
+## 종합 품질 검수 5차 — N2 개별 훈독 활용 및 의미 보강
+- N2 등록 365자의 개별 훈독과 단독 표기 예시를 비교. 활용 관계 42개 추가, 기존 뜻 16개 보완, 변경 한자 32자. 전체 3557개(N2 1249개), 원본 표기·읽기 일치 2680개. 모든 등록 읽기 그룹에 대표 예시 존재 유지. 祭(まつり)는 이미 등록된 표기를 유지하므로 중복 추가하지 않음. 이 검사는 단독 표기 기반의 누락 후보 검사로 모든 읽기와 의미의 전문 전수 검수는 아님.
+- 換/替, 伸/延, 柔/軟, 汚의 よごす/けがす 등 의미 차이를 보완. 드물거나 문어적인 표현은 한국어 뜻에서 안내. 자체 편집 용례이며 없는 원본 예문은 생성하지 않음.
+- 일부 사전 대조: https://www.kanjipedia.jp/kotoba/0001875700 (結わえる), https://www.kanjipedia.jp/kanji/0005639900 (薄), https://www.kanjipedia.jp/sakuin/doukunigi/items/0001011500 (換/替), https://www.kanjipedia.jp/sakuin/doukunigi/items/0005515400 (伸/延), https://www.kanjipedia.jp/kotoba/0001344800 (詰む), https://www.kanjipedia.jp/sakuin/doukunigi/items/0005602400 (栄/映). 기존 UI/번역/학습 기록/원본 카드 미변경. main 미통합.
