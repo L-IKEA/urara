@@ -11,3 +11,7 @@
 @media(min-width:600px){.kanji-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:350px){.kanji-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.kanji-glyph{width:90px;min-width:90px;font-size:3.8rem}.kanji-hero{gap:12px}.kanji-home{align-items:stretch;flex-direction:column}}
 @media(prefers-color-scheme:dark){.kanji-kun h3,.kanji-kun .kanji-reading-group>.row>b{color:#a9c7f2}}
+
+/* Bounded catalog rendering; pagination remains reachable at both ends. */
+.kanji-pager{margin:8px 0;gap:8px}.kanji-pager button{min-width:64px;min-height:44px}.kanji-pager small{white-space:nowrap;text-align:center}
+#kanjiGrid{scroll-margin-top:12px}

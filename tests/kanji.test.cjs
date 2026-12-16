@@ -57,3 +57,83 @@ test('audit 3: individual kun forms and common contrastive meanings',()=>{const 
 test('audit 4: N3 individual kun forms and contrastive meanings',()=>{const {value,run,nodes,spoken}=boot();const by=Object.fromEntries(value('URARA_KANJI').map(k=>[k.char,k]));for(const [c,form,w,rd] of [["速","はや.める","速める","はやめる"],["速","はや.まる","速まる","はやまる"],["遅","おく.らす","遅らす","おくらす"],["決","き.まる","決まる","きまる"],["定","さだ.まる","定まる","さだまる"],["定","さだ.か","定か","さだか"],["確","たし.か","確か","たしか"],["続","つづ.ける","続ける","つづける"],["変","か.える","変える","かえる"],["連","つら.ねる","連ねる","つらねる"],["表","あらわ.れる","表れる","あらわれる"],["現","あらわ.す","現す","あらわす"],["調","ととの.う","調う","ととのう"],["化","ば.かす","化かす","ばかす"],["治","おさ.まる","治まる","おさまる"],["務","つと.まる","務まる","つとまる"],["成","な.す","成す","なす"],["和","やわ.らげる","和らげる","やわらげる"],["和","なご.やか","和やか","なごやか"],["初","はじ.め","初め","はじめ"],["初","そ.める","咲き初める","さきそめる"],["解","と.かす","解かす","とかす"],["交","まじ.える","交える","まじえる"],["交","ま.ざる","交ざる","まざる"],["交","ま.ぜる","交ぜる","まぜる"],["交","か.う","行き交う","ゆきかう"],["向","む.ける","向ける","むける"],["任","まか.す","任す","まかす"],["果","は.て","果て","はて"],["過","あやま.つ","過つ","あやまつ"],["放","はな.れる","放れる","はなれる"],["費","つい.える","費える","ついえる"],["難","かた.い","難い","かたい"],["収","おさ.まる","収まる","おさまる"],["違","ちが.える","違える","ちがえる"],["伝","つた.う","伝う","つたう"],["退","しりぞ.ける","退ける","しりぞける"],["深","ふか.まる","深まる","ふかまる"],["降","お.ろす","降ろす","おろす"],["捕","と.らえる","捕らえる","とらえる"],["捕","と.らわれる","捕らわれる","とらわれる"],["捕","つか.まる","捕まる","つかまる"],["危","あや.ぶむ","危ぶむ","あやぶむ"],["苦","くる.しむ","苦しむ","くるしむ"],["苦","くる.しめる","苦しめる","くるしめる"],["苦","にが.る","苦る","にがる"],["亡","な.い","亡い","ない"],["冷","ひ.や","冷や","ひや"],["冷","ひ.やす","冷やす","ひやす"],["冷","ひ.やかす","冷やかす","ひやかす"],["余","あま.す","余す","あます"],["背","そむ.ける","背ける","そむける"],["宿","やど.す","宿す","やどす"],["頼","たの.もしい","頼もしい","たのもしい"],["抜","ぬ.かす","抜かす","ぬかす"],["抜","ぬ.かる","抜かる","ぬかる"],["散","ち.らす","散らす","ちらす"],["散","ち.らかす","散らかす","ちらかす"],["静","しず.める","静める","しずめる"],["浮","う.かれる","浮かれる","うかれる"],["絶","た.やす","絶やす","たやす"],["勤","つと.まる","勤まる","つとまる"],["更","ふ.かす","夜を更かす","よをふかす"],["痛","いた.める","痛める","いためる"],["逃","のが.す","逃す","のがす"],["閉","と.ざす","閉ざす","とざす"],["煙","けむ.る","煙る","けむる"],["恥","は.じらう","恥じらう","はじらう"]]){assert.equal(by[c].level,'N3');assert.ok(by[c].kun.includes(form),c+' '+form);assert.ok(by[c].examples.some(e=>e.type==='k'&&e.key===form.split('.')[0]&&e.word===w&&e.reading===rd),c+' '+w);}assert.match(by['速'].examples.find(e=>e.word==='速める').meaning,/속도/);assert.match(by['表'].examples.find(e=>e.word==='表れる').meaning,/드러나다/);assert.match(by['現'].examples.find(e=>e.word==='現す').meaning,/드러내다/);assert.ok(by['守'].examples.some(e=>e.word==='子守'&&e.key==='も'));run("kanjiAction({dataset:{kanjiAction:'detail',kanjiChar:'捕'}})");for(const rd of ['とる','とらえる','とらわれる','つかまえる','つかまる'])assert.ok(nodes.get('#main').innerHTML.includes(rd),rd);run("kanjiAction({dataset:{kanjiAction:'speak',kanjiText:'つかまる'}})");assert.equal(spoken.at(-1),'つかまる');});
 
 test('audit 5: N2 individual kun forms and contrastive meanings',()=>{const {value,run,nodes,spoken}=boot();const by=Object.fromEntries(value('URARA_KANJI').map(k=>[k.char,k]));for(const [c,form,w,rd] of [["結","ゆ.わえる","結わえる","ゆわえる"],["被","かぶ.せる","被せる","かぶせる"],["極","きわ.まる","極まる","きわまる"],["極","きわ.み","極み","きわみ"],["細","ほそ.る","細る","ほそる"],["細","こま.か","細か","こまか"],["超","こ.す","超す","こす"],["並","なら.びに","並びに","ならびに"],["換","か.わる","換わる","かわる"],["久","ひさ.しい","久しい","ひさしい"],["植","う.わる","植わる","うわる"],["清","きよ.まる","清まる","きよまる"],["清","きよ.める","清める","きよめる"],["伸","の.べる","伸べる","のべる"],["延","の.べる","延べる","のべる"],["固","かた.める","固める","かためる"],["絡","から.める","絡める","からめる"],["損","そこ.ねる","損ねる","そこねる"],["混","ま.じる","混じる","まじる"],["温","あたた.か","温か","あたたか"],["温","あたた.かい","温かい","あたたかい"],["温","あたた.まる","温まる","あたたまる"],["震","ふる.う","震う","ふるう"],["汚","けが.れる","汚れる","けがれる"],["汚","けが.らわしい","汚らわしい","けがらわしい"],["栄","は.え","栄え","はえ"],["栄","は.える","栄える","はえる"],["燃","も.す","燃す","もす"],["替","か.わる","替わる","かわる"],["照","て.れる","照れる","てれる"],["薄","うす.まる","薄まる","うすまる"],["薄","うす.らぐ","薄らぐ","うすらぐ"],["薄","うす.れる","薄れる","うすれる"],["群","む.れる","群れる","むれる"],["詰","つ.む","詰む","つむ"],["兆","きざ.す","兆す","きざす"],["尊","とうと.ぶ","尊ぶ","とうとぶ"],["柔","やわ.らか","柔らか","やわらか"],["軟","やわ.らか","軟らか","やわらか"],["恋","こ.う","恋う","こう"],["蒸","む.れる","蒸れる","むれる"],["蒸","む.らす","蒸らす","むらす"]]){assert.equal(by[c].level,'N2');assert.ok(by[c].kun.includes(form),c+' '+form);assert.ok(by[c].examples.some(e=>e.type==='k'&&e.key===form.split('.')[0]&&e.word===w&&e.reading===rd),c+' '+w);}assert.match(by['換'].examples.find(e=>e.word==='換える').meaning,/교환/);assert.match(by['替'].examples.find(e=>e.word==='替える').meaning,/교체/);assert.match(by['延'].examples.find(e=>e.word==='延びる').meaning,/기간/);assert.match(by['伸'].examples.find(e=>e.word==='伸びる').meaning,/키/);assert.ok(by['祭'].examples.some(e=>e.word==='祭'&&e.reading==='まつり'));run("kanjiAction({dataset:{kanjiAction:'detail',kanjiChar:'薄'}})");for(const rd of ['うすい','うすめる','うすまる','うすらぐ','うすれる'])assert.ok(nodes.get('#main').innerHTML.includes(rd),rd);run("kanjiAction({dataset:{kanjiAction:'speak',kanjiText:'うすれる'}})");assert.equal(spoken.at(-1),'うすれる');});
+
+test('performance: paginated catalog renders every character exactly once and resets filters',()=>{
+ const {run,value,nodes,handlers}=boot();run("kanjiAction({dataset:{kanjiAction:'catalog'}})");
+ const expected=value('kanjiFilter().map(k=>k.char)'),actual=[];
+ for(let p=0;p<Math.ceil(expected.length/48);p++){
+   run('kanjiCatalogPage='+p);const html=run('kanjiGrid()');
+   const chars=[...html.matchAll(/data-kanji-char="([^"]+)"/g)].map(m=>m[1]);
+   assert.ok(chars.length<=48);actual.push(...chars);
+ }
+ assert.deepEqual(actual,expected);
+ run('kanjiCatalogPage=999;kanjiGrid()');assert.equal(run('kanjiCatalogPage'),20);
+ run("kanjiAction({dataset:{kanjiAction:'catalog-prev'}})");assert.equal(run('kanjiCatalogPage'),19);
+ run("kanjiAction({dataset:{kanjiAction:'detail',kanjiChar:'早'}});kanjiAction({dataset:{kanjiAction:'catalog'}})");assert.equal(run('kanjiCatalogPage'),19);
+ handlers.input({target:{id:'kanjiSearch',value:'ソウ'}});assert.equal(run('kanjiCatalogPage'),0);assert.ok(nodes.get('#kanjiGrid').innerHTML.includes('早'));
+ handlers.input({target:{id:'kanjiSearch',value:'ZZZ_NO_MATCH'}});assert.match(nodes.get('#kanjiGrid').innerHTML,/검색 결과가 없습니다/);
+ run("kanjiAction({dataset:{kanjiAction:'level',kanjiLevel:'N5'}})");assert.equal(run('kanjiCatalogPage'),0);
+});
+test('performance: search index matches original field-by-field search across all levels',()=>{
+ const {run,value}=boot();
+ for(const l of ['ALL','N5','N4','N3','N2','N1'])for(const q of ['','早','ソウ','のぼせる','のぼ.せる','모서리','갈아타다','しゅっ',' ｶﾄﾞ ','ZZ_NO_MATCH']){
+  run('kanjiLevel='+JSON.stringify(l)+';kanjiQuery='+JSON.stringify(q));
+  assert.deepEqual(value('kanjiFilter().map(k=>k.char)'),value("URARA_KANJI.filter(k=>(kanjiLevel==='ALL'||k.level===kanjiLevel)&&(!kanjiNorm(kanjiQuery.trim())||[k.char,k.korean,k.meaning,...k.on,...k.kun,...k.kun.map(r=>r.replace('.','')),...k.examples.flatMap(e=>[e.word,e.reading,e.meaning])].some(v=>kanjiNorm(v).includes(kanjiNorm(kanjiQuery.trim()))))).map(k=>k.char)"),l+' '+q);
+ }
+ assert.ok(run('kanjiFilter()===kanjiFilter()'));
+});
+test('performance: all 994 character links match baseline exact matching and related-word order',()=>{
+ const {run}=boot();
+ for(const english of [false,true]){
+  run('state.english='+english);
+  const mismatch=run(`(()=>{const lookup=new Map();for(const w of all()){const key=kanjiWordKey(w),prev=lookup.get(key);if(!prev||(!examplesFor(prev).length&&examplesFor(w).length))lookup.set(key,w)}
+    for(const k of URARA_KANJI){const expected=k.examples.map(e=>lookup.get(kanjiWordKey(e))?.id||null),shown=new Set(k.examples.map(kanjiWordKey));const extra=[...lookup.values()].filter(w=>w.word.includes(k.char)&&!shown.has(kanjiWordKey(w))).sort((a,b)=>levels.indexOf(a.level)-levels.indexOf(b.level)||a.word.localeCompare(b.word,'ja')).map(w=>w.id);
+    const actual=kanjiWordLinks(k);if(JSON.stringify(expected)!==JSON.stringify(actual.curated.map(e=>e.card?.id||null))||JSON.stringify(extra)!==JSON.stringify(actual.extra.map(w=>w.id)))return k.char;}return null})()`);
+  assert.equal(mismatch,null);
+ }
+});
+test('performance: deck index refreshes on English toggle, TSV import and same-size backup replacement',async()=>{
+ const {run,value,handlers}=boot();run('this.initialIndex=kanjiDeckIndex()');
+ assert.ok(run('initialIndex===kanjiDeckIndex()'));run('state.english=true');
+ assert.ok(run('initialIndex!==kanjiDeckIndex()'));assert.equal(run('kanjiDeckIndex().deck.length'),run('all().length'));
+ run('state.english=false;this.beforeImport=kanjiDeckIndex()');
+ await handlers.change({target:{id:'wordsFile',files:[{text:async()=>'N2\t早試験ZZ\tはやしけん\t시험용'}],value:'x'}});
+ assert.ok(run('beforeImport!==kanjiDeckIndex()'));assert.ok(run("kanjiWordLinks(kanjiByChar.get('早')).extra.some(w=>w.word==='早試験ZZ')"));
+ const backup=value('state');backup.custom=[{id:'custom-audit-replaced',level:'N2',word:'早検証ZZ',reading:'はやけんしょう',meaning:'검증용'}];
+ run('this.beforeRestore=kanjiDeckIndex()');await handlers.change({target:{id:'backupFile',files:[{text:async()=>JSON.stringify(backup)}],value:'x'}});
+ assert.ok(run('beforeRestore!==kanjiDeckIndex()'));assert.ok(run("kanjiWordLinks(kanjiByChar.get('早')).extra.some(w=>w.word==='早検証ZZ')"));assert.ok(!run("kanjiWordLinks(kanjiByChar.get('早')).extra.some(w=>w.word==='早試験ZZ')"));
+ assert.equal(run('Object.keys(state.records).length'),0);
+ // An explicit deck is isolated from the cached default index and prefers the card with examples.
+ const chosen=value("kanjiWordLinks(kanjiByChar.get('早'),[{id:'custom-no-example',level:'N4',word:'早い',reading:'はやい',meaning:'빠르다'},all().find(w=>w.word==='早い'&&w.reading==='はやい'&&examplesFor(w).length)]).curated.find(e=>e.word==='早い').card.id");
+ assert.notEqual(chosen,'custom-no-example');
+});
+test('performance: warm index benchmark against previous search and link algorithms',t=>{
+ const {run}=boot();const {performance}=require('node:perf_hooks');
+ const oldSearch=`(q)=>URARA_KANJI.filter(k=>[k.char,k.korean,k.meaning,...k.on,...k.kun,...k.kun.map(r=>r.replace('.','')),...k.examples.flatMap(e=>[e.word,e.reading,e.meaning])].some(v=>kanjiNorm(v).includes(q)))`;
+ const oldLink=`k=>{const lookup=new Map();for(const w of all()){const key=kanjiWordKey(w),prev=lookup.get(key);if(!prev||(!examplesFor(prev).length&&examplesFor(w).length))lookup.set(key,w)}const curated=k.examples.map(e=>({...e,card:lookup.get(kanjiWordKey(e))||null}));const shown=new Set(curated.map(kanjiWordKey));const extra=[...lookup.values()].filter(w=>w.word.includes(k.char)&&!shown.has(kanjiWordKey(w))).sort((a,b)=>levels.indexOf(a.level)-levels.indexOf(b.level)||a.word.localeCompare(b.word,'ja'));return {curated,extra}}`;
+ run('this.oldSearch='+oldSearch+';this.oldLink='+oldLink);
+ const queries=JSON.stringify(['早','そう','はやい','부','みず','모서리','のぼせる','い','ZZ_NO_MATCH','하늘']);
+ const measure=code=>{const start=performance.now(),result=run(code);return {ms:Math.round((performance.now()-start)*100)/100,result}};
+ const coldSearch=measure("kanjiLevel='ALL';kanjiQuery='早';kanjiFilter().length");
+ const a=measure('(()=>{let n=0;for(let i=0;i<5;i++)for(const q of '+queries+')n+=oldSearch(q).length;return n})()');
+ const b=measure('(()=>{let n=0;for(let i=0;i<5;i++)for(const q of '+queries+'){kanjiQuery=q;n+=kanjiFilter().length}return n})()');
+ const coldLink=measure('kanjiWordLinks(URARA_KANJI[0]).curated.length');
+ const c=measure('URARA_KANJI.slice(0,60).reduce((n,k)=>{const x=oldLink(k);return n+x.curated.length+x.extra.length},0)');
+ const e=measure('URARA_KANJI.slice(0,60).reduce((n,k)=>{const x=kanjiWordLinks(k);return n+x.curated.length+x.extra.length},0)');
+ assert.equal(a.result,b.result);assert.equal(c.result,e.result);
+ t.diagnostic('KANJI_BENCH '+JSON.stringify({searchQueries:50,searchBaselineMs:a.ms,searchIndexedMs:b.ms,firstSearchMs:coldSearch.ms,detailCharacters:60,linkBaselineMs:c.ms,linkIndexedMs:e.ms,firstLinkMs:coldLink.ms}));
+});
+test('offline: install caches current kanji assets, activate removes only old Urara caches, cached navigation works without network',async()=>{
+ const handlers={},stores=new Map([['urara-old',new Map()],['other-app',new Map()]]);let skipped=false,claimed=false,networkCalls=0;
+ const origin='https://example.test',root=origin+'/urara/';
+ const key=x=>new URL(typeof x==='string'?x:x.url,root).href;
+ const caches={open:async name=>{if(!stores.has(name))stores.set(name,new Map());const store=stores.get(name);return {addAll:async assets=>{for(const a of assets){assert.ok(fs.existsSync(path.join(docs,a)),a);store.set(key(a),{asset:a})}},match:async req=>store.get(key(req))}},keys:async()=>[...stores.keys()],delete:async name=>stores.delete(name)};
+ const ctx=vm.createContext({self:{location:{origin},addEventListener:(n,f)=>handlers[n]=f,skipWaiting:async()=>{skipped=true},clients:{claim:async()=>{claimed=true}}},caches,URL,fetch:async()=>{networkCalls++;throw Error('offline')},Response:{error:()=>({error:true})}});
+ vm.runInContext(read('sw.js'),ctx);const cache=vm.runInContext('CACHE',ctx);
+ const lifecycle=async n=>{let p;handlers[n]({waitUntil:x=>{p=x}});await p};
+ await lifecycle('install');assert.ok(skipped);await lifecycle('activate');assert.ok(claimed);assert.ok(!stores.has('urara-old'));assert.ok(stores.has('other-app'));assert.ok(stores.has(cache));
+ const request=async(url,mode='cors')=>{let p;handlers.fetch({request:{url,method:'GET',mode},respondWith:x=>{p=x}});return await p};
+ for(const a of ['kanji-data.js','kanji-study.js','kanji-study.css','app.js','index.html'])assert.equal((await request(root+a)).asset,'./'+a);
+ assert.equal(networkCalls,0);assert.equal((await request(root+'unknown','navigate')).asset,'./index.html');assert.equal((await request(root+'missing.js')).error,true);
+ assert.equal(await request('https://other.test/script.js'),undefined);
+});
