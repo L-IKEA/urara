@@ -20,7 +20,7 @@ const words=[
 function api(){
  const context={LOCAL_WORDS:words,TRANSLATED_WORDS:[],UNTRANSLATED_WORDS:[],state:{custom:[]}};
  vm.createContext(context);
- vm.runInContext(block+'\nObject.assign(globalThis,{exampleDictionary,exampleTokens,exampleCandidates,exampleUnits,exampleGrammar});',context);
+ vm.runInContext(block+'\nObject.assign(globalThis,{exampleDictionary,exampleTokens,exampleCandidates,exampleUnits,exampleGrammar,exampleRepairUnmatched});',context);
  return context;
 }
 const seg=new Intl.Segmenter('ja',{granularity:'word'});
@@ -42,7 +42,13 @@ test('lookup preserves source text and joins recognized inflections with ruby',(
  ['食べてくれない。','{食|た}べてくれない。','食べてくれない','食べる'],
  ['食べて下さい。','{食|た}べて{下|くだ}さい。','食べて下さい','食べる'],
  ['つかえます。','つかえます。','つかえます','つかう'],
- ['ありますか。','ありますか。','ありますか','ある']
+ ['ありますか。','ありますか。','ありますか','ある'],
+ ['やってる。','やってる。','やってる','やる'],
+ ['なくしちゃった。','なくしちゃった。','なくしちゃった','なくす'],
+ ['調べてる。','{調|しら}べてる。','調べてる','調べる'],
+ ['濡れずに。','{濡|ぬ}れずに。','濡れず','濡れる'],
+ ['ならなきゃ。','ならなきゃ。','ならなきゃ','なる'],
+ ['食べ終わった。','{食|た}べ{終|お}わった。','食べ終わった','食べ終わる']
  ]){
  const tokens=a.exampleTokens({ja,f},index,seg);
  assert.equal(tokens.map(t=>t.units.map(u=>u.s).join('')).join(''),ja);
@@ -89,3 +95,5 @@ test('real corpus preserves every sentence; report local candidate coverage',()=
 test('grammar candidates distinguish meaningful expressions from incomplete fragments',()=>{const a=api();for(const s of ['だ','です','た','て','ます','なさい','ている','について'])assert.ok(a.exampleGrammar(s,s),s);for(const s of ['れ','っ','さい','てい','ま'])assert.equal(a.exampleGrammar(s,s),null,s);assert.equal(a.exampleGrammar('達','たつ'),null);});
 
 test('lookup-only supplements preserve reading distinctions and reject incomplete fragments',()=>{const a=api(),idx=a.exampleDictionary();assert.ok(a.exampleCandidates('月','がつ',idx).some(x=>x.w.meaning.includes('달력')));assert.ok(!a.exampleCandidates('月','つき',idx).some(x=>x.w.meaning.includes('달력')));assert.ok(a.exampleCandidates('もの','もの',idx).some(x=>x.w.exampleSupplement));assert.ok(a.exampleCandidates('よさそう','よさそう',idx).some(x=>x.w.word==='いい'));assert.ok(!a.exampleCandidates('よそう','よそう',idx).some(x=>x.w.word==='いい'));assert.ok(a.exampleGrammar('１２','')?.[1].includes('12'));assert.equal(a.exampleGrammar('っ','っ'),null);assert.equal(a.state.custom.length,0);});
+
+test('repair only unmatched ruby-backed spans without changing source or known words',()=>{const a=api(),idx=a.exampleDictionary();const e={ja:'学校へ',f:'{学校|がっこう}へ'},u=a.exampleUnits(e);const result=a.exampleRepairUnmatched({surface:e.ja,reading:'がっこうへ',units:u,word:true},idx);assert.equal(result.map(t=>t.surface).join(''),e.ja);assert.equal(result[0].surface,'学校');assert.equal(result[0].reading,'がっこう');assert.equal(result[1].surface,'へ');const wrong=a.exampleUnits({ja:'学校へ',f:'{学校|こうこう}へ'});assert.equal(a.exampleRepairUnmatched({surface:e.ja,reading:'こうこうへ',units:wrong,word:true},idx).length,1);const fragment=a.exampleUnits({ja:'てい'});assert.equal(a.exampleRepairUnmatched({surface:'てい',reading:'てい',units:fragment,word:true},idx).length,1);});
