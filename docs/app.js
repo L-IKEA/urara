@@ -20,17 +20,32 @@ function rubySentence(e){if(!state.exampleFur||!e.f)return esc(e.ja);let out='',
 const EXAMPLE_PARTICLES={
   'は':['わ','화제 · 대비 (~은/는)'],'が':['が','주어 (~이/가) · 접속 (~지만)'],'を':['お','목적어 (~을/를)'],'に':['に','시간 · 장소 · 대상 (~에/에게)'],'へ':['え','방향 (~로)'],'で':['で','장소 · 수단 · 원인 (~에서/로)'],'と':['と','동반 · 인용 · 연결 (~와/과, ~라고)'],'の':['の','수식 · 소유 (~의) · 명사화'],'も':['も','추가 (~도)'],'から':['から','출발점 (~부터) · 이유 (~ 때문에)'],'まで':['まで','범위의 끝 (~까지)'],'より':['より','비교 (~보다) · 출발점'],'か':['か','의문 · 선택 (~까, 또는)'],'ね':['ね','확인 · 공감 (~네/죠)'],'よ':['よ','알림 · 강조'],'や':['や','예시 나열 (~이나)']
 };
+
+const EXAMPLE_GRAMMAR={
+ 'だ':['だ','단정의 조동사 · ~이다 (보통체)'],'だった':['だった','단정의 과거형 · ~였다'],'だろう':['だろう','추측 · ~일 것이다, ~겠지'],'です':['です','정중한 단정 · ~입니다'],'でした':['でした','정중한 과거 단정 · ~였습니다'],'でしょう':['でしょう','정중한 추측·확인 · ~겠지요'],
+ 'た':['た','과거·완료 조동사 · ~했다, ~한'],'て':['て','동작 연결 · ~하고, ~해서 (앞말의 활용형 일부일 수 있음)'],'で':['で','연결형 · ~이고, ~해서 (조사 용법도 있음)'],'ます':['ます','정중한 동사 표현 · ~합니다'],'ました':['ました','정중한 과거형 · ~했습니다'],'ません':['ません','정중한 부정형 · ~하지 않습니다'],'ませんでした':['ませんでした','정중한 과거 부정형 · ~하지 않았습니다'],
+ 'な':['な','な형용사의 명사 수식 또는 종조사 · ~한, ~구나, ~하지 마 (문맥에 따라 다름)'],'さ':['さ','정도·성질을 나타내는 접미사 (~함, ~기) 또는 종조사'],'ば':['ば','조건 · ~하면, ~라면'],'たら':['たら','조건·시간 · ~하면, ~했을 때'],'なら':['なら','조건·화제 · ~라면'],'ん':['ん','설명의 の 또는 부정 표현 등의 구어형 후보'],'ず':['ず','부정 연결 · ~하지 않고'],'たい':['たい','희망 · ~하고 싶다'],'たち':['たち','복수를 나타내는 접미사 · ~들'],'達':['たち','복수 접미사 · ~들'],'だけ':['だけ','한정 · ~만, ~만큼'],'しか':['しか','한정 · ~밖에 (부정 표현과 함께)'],'ほど':['ほど','정도 · ~정도, ~만큼'],'くらい':['くらい','정도 · ~쯤, ~만큼'],'ぐらい':['ぐらい','정도 · ~쯤, ~만큼'],'など':['など','예시 · ~등'],'ので':['ので','이유 · ~하므로, ~해서'],'のに':['のに','역접 · ~인데도, ~했는데'],'けど':['けど','역접·완곡 · ~지만'],'けれど':['けれど','역접 · ~지만'],'けれども':['けれども','역접 · ~지만'],'って':['って','구어 인용·화제 · ~라고, ~는 (활용형 일부일 수 있음)'],'という':['という','인용·명명 · ~라고 하는'],'として':['として','자격·입장 · ~로서'],'について':['について','대상·화제 · ~에 대해'],'によって':['によって','수단·원인·차이 · ~에 의해, ~에 따라'],'にとって':['にとって','관점 · ~에게 있어서'],'かも':['かも','가능성 · ~일지도 (구어 표현)'],'なんて':['なんて','예시·놀람·평가 · ~라니, ~따위'],'わ':['わ','종조사 · 감정이나 강조 (화자와 문맥에 따라 다름)'],
+ 'お':['お','공손한 접두사 또는 단어 일부'],'ご':['ご','공손한 접두사 또는 단어 일부'],'れる':['れる','수동·가능·존경·자발의 활용 표현 후보'],'られる':['られる','수동·가능·존경·자발의 활용 표현 후보'],'なさい':['なさい','지시·명령 · ~하세요'],'ください':['ください','정중한 요청 · ~해 주세요'],'ている':['ている','진행·상태 · ~하고 있다, ~해 있다'],'ていた':['ていた','과거 진행·상태 · ~하고 있었다'],'でいる':['でいる','상태·진행 · ~하고 있다 (앞말과 함께)'],'てしまう':['てしまう','완료·유감 · ~해 버리다'],'てしまった':['てしまった','완료·유감의 과거형 · ~해 버렸다'],'てください':['てください','정중한 요청 · ~해 주세요'],'ないで':['ないで','부정 연결·요청 · ~하지 않고, ~하지 말고'],'なくて':['なくて','부정 연결 · ~하지 않아서, ~하지 않고'],'なければ':['なければ','부정 조건 · ~하지 않으면'],'ませんか':['ませんか','정중한 권유·질문 · ~하지 않겠습니까?']
+};
+function exampleGrammar(surface,reading){
+ const v=Object.hasOwn(EXAMPLE_PARTICLES,surface)?EXAMPLE_PARTICLES[surface]:Object.hasOwn(EXAMPLE_GRAMMAR,surface)?EXAMPLE_GRAMMAR[surface]:null;
+ if(!v)return null;
+ if(reading&&exampleKana(reading)!==exampleKana(v[0])&&!['は','を','へ'].includes(surface))return null;
+ return v;
+}
+
 const exampleKana=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 function exampleForms(w){
   const p=String(w.pos||'').split(';').map(s=>s.trim()), out=[];
   const add=(tail,suffix,label)=>{
-    if(/^(ある|有る|在る)$/.test(w.word)&&/^(らない|らなかった)$/.test(suffix))return;
+    if(/^(ある|有る|在る)$/.test(w.word)&&/^らな|^られ|^らせ|^れ(?:る|た|ない)$/.test(suffix))return;
     if(w.word.endsWith(tail)&&w.reading.endsWith(tail))out.push({surface:w.word.slice(0,-tail.length)+suffix,reading:w.reading.slice(0,-tail.length)+suffix,form:label});
   };
   // Explicit irregular forms; do not guess the conjugation class of untagged cards.
   const irregular=(surface,reading,label)=>out.push({surface,reading,form:label});
   const suru=w.word.endsWith('する')&&w.reading.endsWith('する')&&(p.some(x=>/^vs/.test(x))||w.word==='する');
   if(suru){
+    for(const [s,l] of [['し','연용형'],['しよう','의지형'],['すれば','조건형'],['される','수동형'],['された','수동 과거형'],['させる','사역형'],['したい','희망형'],['しなさい','지시형'],['してください','요청형'],['していました','정중 과거 진행형'],['してしまった','완료 과거형'],['してしまう','완료형'],['しなくて','부정 연결형'],['しなければ','부정 조건형']])add('する',s,l);
     for(const [s,l] of [['した','과거형'],['して','て형'],['しない','부정형'],['しなかった','과거 부정형'],['します','정중형'],['しました','정중 과거형'],['しません','정중 부정형'],['しませんでした','정중 과거 부정형'],['している','ている형'],['していた','ていた형']])add('する',s,l);
   }
   if(w.word==='来る'||w.word==='くる'){
@@ -40,6 +55,7 @@ function exampleForms(w){
     irregular('ない','ない','부정형');irregular('なかった','なかった','과거 부정형');
   }
   if(p.includes('v1')){
+    for(const [s,l] of [['','연용형'],['なさい','지시형'],['たい','희망형'],['たかった','과거 희망형'],['られる','가능·수동·존경형'],['られた','가능·수동·존경 과거형'],['られない','가능·수동 부정형'],['させる','사역형'],['させた','사역 과거형'],['よう','의지형'],['れば','조건형'],['たら','과거 조건형'],['なくて','부정 연결형'],['ないで','부정 연결형'],['なければ','부정 조건형'],['ている','진행·상태형'],['ていた','과거 진행·상태형'],['ています','정중 진행·상태형'],['ていました','정중 과거 진행형'],['ていない','부정 진행·상태형'],['てください','요청형'],['てしまう','완료형'],['てしまった','완료 과거형'],['てみる','시도형'],['てみた','시도 과거형']])add('る',s,l);
     for(const [s,l] of [['た','과거형'],['て','て형'],['ない','부정형'],['なかった','과거 부정형'],['ます','정중형'],['ました','정중 과거형'],['ません','정중 부정형'],['ませんでした','정중 과거 부정형']])add('る',s,l);
   }
   const godan={'う':['わ','い','って','った'],'く':['か','き','いて','いた'],'ぐ':['が','ぎ','いで','いだ'],'す':['さ','し','して','した'],'つ':['た','ち','って','った'],'ぬ':['な','に','んで','んだ'],'ぶ':['ば','び','んで','んだ'],'む':['ま','み','んで','んだ'],'る':['ら','り','って','った']};
@@ -47,15 +63,17 @@ function exampleForms(w){
     const tail=w.word.slice(-1),r=godan[tail];
     if(r){
       const [a,i,te,ta]=r,iku=p.includes('v5k-s')||w.word==='行く'||w.word==='いく';
+      const e={'う':'え','く':'け','ぐ':'げ','す':'せ','つ':'て','ぬ':'ね','ぶ':'べ','む':'め','る':'れ'}[tail],o={'う':'お','く':'こ','ぐ':'ご','す':'そ','つ':'と','ぬ':'の','ぶ':'ぼ','む':'も','る':'ろ'}[tail],t=iku?'って':te,past=iku?'った':ta;
+      for(const [s,l] of [[i,'연용형'],[i+'たい','희망형'],[i+'たかった','과거 희망형'],[i+'なさい','지시형'],[e+'る','가능형'],[e+'た','가능 과거형'],[e+'ない','가능 부정형'],[e+'ば','조건형'],[o+'う','의지형'],[a+'れる','수동형'],[a+'れた','수동 과거형'],[a+'れない','수동 부정형'],[a+'せる','사역형'],[a+'せた','사역 과거형'],[a+'なくて','부정 연결형'],[a+'ないで','부정 연결형'],[a+'なければ','부정 조건형'],[past+'ら','과거 조건형'],[t+'いる','진행·상태형'],[t+'いた','과거 진행·상태형'],[t+'います','정중 진행·상태형'],[t+'いました','정중 과거 진행형'],[t+'いない','부정 진행·상태형'],[t+'ください','요청형'],[t+'しまう','완료형'],[t+'しまった','완료 과거형'],[t+'みる','시도형'],[t+'みた','시도 과거형']])add(tail,s,l);
       for(const [s,l] of [[a+'ない','부정형'],[a+'なかった','과거 부정형'],[i+'ます','정중형'],[i+'ました','정중 과거형'],[i+'ません','정중 부정형'],[i+'ませんでした','정중 과거 부정형'],[iku?'って':te,'て형'],[iku?'った':ta,'과거형']])add(tail,s,l);
     }
   }
   if(p.includes('adj-i')&&/^(いい|良い|かっこいい)$/.test(w.word)){
     const stem=w.word==='良い'?'良':w.word==='いい'?'よ':'かっこよ', reading=w.word==='かっこいい'?'かっこよ':'よ';
-    for(const [s,l] of [['かった','과거형'],['くない','부정형'],['くなかった','과거 부정형'],['くて','연결형']])irregular(stem+s,reading+s,l);
+    for(const [s,l] of [['かった','과거형'],['くない','부정형'],['くなかった','과거 부정형'],['くて','연결형'],['く','부사형'],['ければ','조건형'],['さ','명사형'],['そう','추측·양태형']])irregular(stem+s,reading+s,l);
   }
   if(p.includes('adj-i')&&!/^(いい|良い|かっこいい)$/.test(w.word)){
-    for(const [s,l] of [['かった','과거형'],['くない','부정형'],['くなかった','과거 부정형'],['くて','연결형']])add('い',s,l);
+    for(const [s,l] of [['かった','과거형'],['くない','부정형'],['くなかった','과거 부정형'],['くて','연결형'],['く','부사형'],['ければ','조건형'],['さ','명사형'],['そう','추측·양태형']])add('い',s,l);
   }
   return out;
 }
@@ -116,7 +134,7 @@ function exampleTokens(e,index,segmenter){
         const suffix=e.ja.slice(c.end,chunks[j].end);
         if(!/^[\p{Script=Han}ぁ-ゖ]+$/u.test(suffix))break;
         const next=make(c.start,chunks[j].end,true);
-        if(exampleCandidates(next.surface,next.reading,index).some(x=>x.form)){t=next;best=j}
+        if(exampleCandidates(next.surface,next.reading,index).some(x=>x.form&&x.form!=='연용형')||Object.hasOwn(EXAMPLE_GRAMMAR,next.surface)&&exampleGrammar(next.surface,next.reading)){t=next;best=j}
       }
     }
     result.push(t);i=best;
@@ -144,9 +162,9 @@ function exampleLookupAction(el){
   el.setAttribute('aria-pressed','true');
   const surface=el.dataset.exampleToken,reading=el.dataset.exampleReading;
   const matches=exampleCandidates(surface,reading,exampleDictionary());
-  const particle=Object.hasOwn(EXAMPLE_PARTICLES,surface)?EXAMPLE_PARTICLES[surface]:null;
+  const particle=exampleGrammar(surface,reading);
   panel.innerHTML='<div class="row"><div><b lang="ja">'+esc(surface)+'</b>'+(reading&&!particle?'<small lang="ja"> · '+esc(reading)+'</small>':'')+'</div><button type="button" class="alt" data-example-close>닫기</button></div>'+
-    (particle?'<p><b>조사 용법 후보</b> · '+esc(particle[0])+'<br>'+esc(particle[1])+'</p>':'')+
+    (particle?'<p><b>문법·조사 용법 후보</b> · '+esc(particle[0])+'<br>'+esc(particle[1])+'</p>':'')+
     matches.slice(0,8).map(x=>'<div class="example-lookup-entry"><b lang="ja">'+esc(x.w.word)+'</b> <small lang="ja">'+esc(x.w.reading)+'</small><p>'+esc(x.w.meaning)+'</p><small>'+esc([x.w.level,posText(x.w.pos),x.form,x.w.lang==='en'?'영어 뜻':x.w.translationDraft?'한국어 초안':''].filter(Boolean).join(' · '))+'</small></div>').join('')+
     (matches.length>8?'<small>후보 '+matches.length+'개 중 8개 표시</small>':'')+
     (!matches.length&&!particle?'<p class="notice">등록된 뜻을 찾지 못했습니다. 분리 또는 활용형 분석이 정확하지 않을 수 있습니다.</p>':'<small>사전적 의미 후보입니다. 문맥상 의미 및 품사는 확정하지 않습니다.</small>');
