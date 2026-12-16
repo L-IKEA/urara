@@ -1,0 +1,27 @@
+name: Urara morphology pilot
+on:
+  pull_request:
+    paths:
+      - 'scripts/example-morphology-pilot.cjs'
+      - '.github/workflows/morphology-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned analyzer in temporary directory
+        run: npm install --prefix "$RUNNER_TEMP/urara-morph" --no-audit --no-fund --ignore-scripts kuromoji@0.1.2
+      - name: Compare full corpus
+        run: node scripts/example-morphology-pilot.cjs "$RUNNER_TEMP/urara-morph/node_modules/kuromoji" "$RUNNER_TEMP/urara-morph-output/overlay.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: morphology-pilot
+          path: ${{ runner.temp }}/urara-morph-output/
+          retention-days: 14
