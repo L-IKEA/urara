@@ -27,7 +27,68 @@ const EXAMPLE_GRAMMAR={
  'な':['な','な형용사의 명사 수식 또는 종조사 · ~한, ~구나, ~하지 마 (문맥에 따라 다름)'],'さ':['さ','정도·성질을 나타내는 접미사 (~함, ~기) 또는 종조사'],'ば':['ば','조건 · ~하면, ~라면'],'たら':['たら','조건·시간 · ~하면, ~했을 때'],'なら':['なら','조건·화제 · ~라면'],'ん':['ん','설명의 の 또는 부정 표현 등의 구어형 후보'],'ず':['ず','부정 연결 · ~하지 않고'],'たい':['たい','희망 · ~하고 싶다'],'たち':['たち','복수를 나타내는 접미사 · ~들'],'達':['たち','복수 접미사 · ~들'],'だけ':['だけ','한정 · ~만, ~만큼'],'しか':['しか','한정 · ~밖에 (부정 표현과 함께)'],'ほど':['ほど','정도 · ~정도, ~만큼'],'くらい':['くらい','정도 · ~쯤, ~만큼'],'ぐらい':['ぐらい','정도 · ~쯤, ~만큼'],'など':['など','예시 · ~등'],'ので':['ので','이유 · ~하므로, ~해서'],'のに':['のに','역접 · ~인데도, ~했는데'],'けど':['けど','역접·완곡 · ~지만'],'けれど':['けれど','역접 · ~지만'],'けれども':['けれども','역접 · ~지만'],'って':['って','구어 인용·화제 · ~라고, ~는 (활용형 일부일 수 있음)'],'という':['という','인용·명명 · ~라고 하는'],'として':['として','자격·입장 · ~로서'],'について':['について','대상·화제 · ~에 대해'],'によって':['によって','수단·원인·차이 · ~에 의해, ~에 따라'],'にとって':['にとって','관점 · ~에게 있어서'],'かも':['かも','가능성 · ~일지도 (구어 표현)'],'なんて':['なんて','예시·놀람·평가 · ~라니, ~따위'],'わ':['わ','종조사 · 감정이나 강조 (화자와 문맥에 따라 다름)'],
  'お':['お','공손한 접두사 또는 단어 일부'],'ご':['ご','공손한 접두사 또는 단어 일부'],'れる':['れる','수동·가능·존경·자발의 활용 표현 후보'],'られる':['られる','수동·가능·존경·자발의 활용 표현 후보'],'なさい':['なさい','지시·명령 · ~하세요'],'ください':['ください','정중한 요청 · ~해 주세요'],'ている':['ている','진행·상태 · ~하고 있다, ~해 있다'],'ていた':['ていた','과거 진행·상태 · ~하고 있었다'],'でいる':['でいる','상태·진행 · ~하고 있다 (앞말과 함께)'],'てしまう':['てしまう','완료·유감 · ~해 버리다'],'てしまった':['てしまった','완료·유감의 과거형 · ~해 버렸다'],'てください':['てください','정중한 요청 · ~해 주세요'],'ないで':['ないで','부정 연결·요청 · ~하지 않고, ~하지 말고'],'なくて':['なくて','부정 연결 · ~하지 않아서, ~하지 않고'],'なければ':['なければ','부정 조건 · ~하지 않으면'],'ませんか':['ませんか','정중한 권유·질문 · ~하지 않겠습니까?']
 };
+
+// Lookup-only editorial entries. Do not add to the SRS deck or assign JLPT levels.
+// Explicit spelling variants share the same reading; ambiguous readings stay separate.
+const EXAMPLE_SUPPLEMENT=[
+ ['物|もの','もの','물건, 것; 사람·사물의 일반화','n'],
+ ['為|ため','ため','~을 위한 목적, 이유, 때문','n'],
+ ['所|ところ','ところ','곳, 부분, 때, 상황','n'],
+ ['時|とき','とき','때, 시간','n'],
+ ['事|こと','こと','일, 사실, 것','n'],
+ ['全て|すべて','すべて','전부, 모두','n; adv'],
+ ['様|よう','よう','모양, 방식, ~와 같은 (문맥에 따라)','n'],
+ ['方|ほう','ほう','방향, 쪽, 비교 대상','n'],
+ ['前|まえ','まえ','앞, 이전','n'],
+ ['顔|かお','かお','얼굴','n'],
+ ['月','つき','달, 월','n'],['月','がつ','달력의 ~월','n-suf'],
+ ['年','とし','해, 나이','n'],['年','ねん','연도 또는 기간의 ~년','n-suf'],
+ ['日','ひ','날, 해','n'],['日','にち','날짜·일수의 ~일','n-suf'],
+ ['ドル','どる','달러','n'],['セント','せんと','센트','n'],['ポンド','ぽんど','파운드 (화폐·무게 단위)','n'],
+ ['東京','とうきょう','도쿄 (지명)','n'],['トム','とむ','톰 (인명)','n'],
+ ['する','する','하다','vs'],['来る|くる','くる','오다','vk'],['行く|いく','いく','가다','v5k-s'],
+ ['有る|ある','ある','있다 (사물·일 등)','v5r-i'],
+ ['居る|いる','いる','있다 (사람·동물 등)','v1'],
+ ['呉れる|くれる','くれる','주다 (나 또는 내 쪽 사람에게)','v1'],
+ ['上げる|あげる','あげる','올리다, 높이다; 주다','v1'],
+ ['下さる|くださる','くださる','주시다 (존경 표현)','v5aru'],
+ ['貰う|もらう','もらう','받다','v5u'],
+ ['仕舞う|しまう','しまう','넣어 두다, 끝내다; ~해 버리다 (보조동사)','v5u'],
+ ['置く|おく','おく','놓다, 두다; 미리 ~해 두다','v5k'],
+ ['見る|みる','みる','보다; 시험 삼아 ~해 보다','v1'],
+ ['出来る|できる','できる','할 수 있다, 완성되다','v1'],
+ ['分かる|わかる','わかる','알다, 이해하다','v5r'],
+ ['使う|つかう','つかう','쓰다, 사용하다','v5u'],
+ ['言う|いう','いう','말하다','v5u'],
+ ['仰る|おっしゃる','おっしゃる','말씀하시다 (존경 표현)','v5aru'],
+ ['居らっしゃる|いらっしゃる','いらっしゃる','계시다, 오시다, 가시다 (존경 표현)','v5aru'],
+ ['成る|なる','なる','되다, 변하다','v5r'],
+ ['掛ける|かける','かける','걸다, 전화하다, 시간 등을 들이다','v1'],
+ ['過ぎる|すぎる','すぎる','지나가다, 지나치다, 너무 ~하다','v1'],
+ ['終わる|おわる','おわる','끝나다','v5r'],
+ ['始める|はじめる','はじめる','시작하다','v1'],
+ ['続ける|つづける','つづける','계속하다','v1'],
+ ['直す|なおす','なおす','고치다, 다시 ~하다','v5s'],
+ ['なさる','なさる','하시다 (존경 표현)','v5aru'],
+ ['なさい','なさい','~하세요 (지시)','exp'],
+ ['お願い|おねがい','おねがい','부탁, 요청','n'],
+ ['つい','つい','무심코, 그만; 바로 직전','adv'],
+ ['ほっとく','ほっとく','내버려 두다 (放っておく의 구어형)','v5k'],
+ ['赤い|あかい','あかい','빨갛다','adj-i'],['良い|よい','よい','좋다','adj-i'],
+ ['可愛い|かわいい','かわいい','귀엽다','adj-i'],
+ ['濡れる|ぬれる','ぬれる','젖다','v1'],['済む|すむ','すむ','끝나다, 해결되다, ~로 충분하다','v5m'],['なくなる|無くなる','なくなる','없어지다, 다 떨어지다','v5r'],['生える|はえる','はえる','나다, 자라다 (이·털·식물 등)','v1'],['くつろぐ','くつろぐ','편히 쉬다','v5g'],['ぶらつく','ぶらつく','어슬렁거리다, 돌아다니다','v5k'],['泳ぎ切る|泳ぎきる','およぎきる','끝까지 헤엄치다','v5r'],['載せる|のせる','のせる','올려놓다, 싣다, 게재하다','v1'],['閉める|しめる','しめる','닫다','v1'],['浴びる|あびる','あびる','뒤집어쓰다, 샤워하다','v1'],['止める|やめる','やめる','그만두다, 중단하다','v1'],['人々','ひとびと','사람들','n'],['一番|いちばん','いちばん','첫 번째, 가장','n; adv'],['まったく|全く','まったく','완전히, 전혀, 정말','adv'],['ついに|遂に','ついに','마침내','adv'],['ジョン','じょん','존 (인명)','n']
+];
+const EXAMPLE_EXTRA_GRAMMAR={
+ 'ですか':['ですか','정중한 질문 · ~입니까?'],'ですが':['ですが','정중한 역접·완곡 · ~입니다만'],'のです':['のです','설명·강조 · ~인 것입니다'],'のですか':['のですか','이유·상황을 묻는 정중한 질문'],'んです':['んです','설명·강조 (のです의 구어형)'],'んですか':['んですか','이유·상황을 묻는 구어형'],
+ 'ではない':['ではない','단정의 부정 · ~이 아니다'],'ではありません':['ではありません','정중한 단정의 부정 · ~이 아닙니다'],'じゃない':['じゃない','단정의 구어 부정 · ~이 아니다'],
+ 'べきだ':['べきだ','당위 · ~해야 한다'],'べき':['べき','당위 · ~해야 할'],'ほうが':['ほうが','비교·권고 표현의 일부 · ~쪽이, ~하는 편이'],'ように':['ように','방식·목적·기원 · ~하도록, ~처럼'],'ような':['ような','비유·예시 · ~같은'],'ことに':['ことに','사건·내용을 나타내는 こと와 조사 に의 결합 후보'],'これらの':['これらの','이것들의, 이러한'],'だけでなく':['だけでなく','~뿐만 아니라'],'でなく':['でなく','~이 아니라'],'さえ':['さえ','극단적 예시·최소 조건 · ~조차, ~만으로도'],'につき':['につき','단위·이유 · ~당, ~때문에'],'かもしれない':['かもしれない','가능성 · ~일지도 모른다']
+};
+Object.assign(EXAMPLE_GRAMMAR,EXAMPLE_EXTRA_GRAMMAR,{
+ 'そうだ':['そうだ','전언 · ~라고 한다; 양태 · ~할 것 같다 (앞말에 따라 다름)'],'ばかり':['ばかり','한정·정도·직후 · ~만, ~정도, ~한 지 얼마 안 됨'],'ながら':['ながら','동시 동작·역접 · ~하면서, ~이면서도'],'たり':['たり','동작 예시 · ~하기도 하고'],'やすい':['やすい','~하기 쉽다 (동사 연용형 뒤)'],'にくい':['にくい','~하기 어렵다 (동사 연용형 뒤)'],'に対して':['にたいして','대상·대조 · ~에 대하여, ~에 반해'],'に関して':['にかんして','~에 관하여'],'なしに':['なしに','~없이'],'なし':['なし','없음, ~없이'],'わけ':['わけ','이유, 사정, 까닭; 논리적 귀결'],'わけではない':['わけではない','반드시 ~인 것은 아니다'],'かな':['かな','의문·추측 · ~일까'],'ぞ':['ぞ','강조·알림의 종조사'],'ぜ':['ぜ','강조·알림의 종조사'],'なん':['なん','무엇 (何의 읽기 또는 구어 표현 일부)'],'したら':['したら','する의 과거 조건형 · ~하면'],'たんです':['たんです','과거 설명 표현 · ~했던 것입니다'],'たんでしょう':['たんでしょう','과거 상황에 대한 추측·확인 후보']
+});
+
 function exampleGrammar(surface,reading){
+ if(/^[0-9０-９]+(?:[.．][0-9０-９]+)?$/.test(surface))return ['', '숫자 · '+surface.normalize('NFKC')+' (읽기는 뒤의 단위와 문맥에 따라 달라짐)'];
  const v=Object.hasOwn(EXAMPLE_PARTICLES,surface)?EXAMPLE_PARTICLES[surface]:Object.hasOwn(EXAMPLE_GRAMMAR,surface)?EXAMPLE_GRAMMAR[surface]:null;
  if(!v)return null;
  if(reading&&exampleKana(reading)!==exampleKana(v[0])&&!['は','を','へ'].includes(surface))return null;
@@ -38,7 +99,8 @@ const exampleKana=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charC
 function exampleForms(w){
   const p=String(w.pos||'').split(';').map(s=>s.trim()), out=[];
   const add=(tail,suffix,label)=>{
-    if(/^(ある|有る|在る)$/.test(w.word)&&/^らな|^られ|^らせ|^れ(?:る|た|ない)$/.test(suffix))return;
+    if(/^(ある|有る|在る)$/.test(w.word)&&/^(?:らな|られ|らせ|れ(?:る|た|ない)$)/.test(suffix))return;
+    if(p.includes('v5aru')&&/^(?:れ(?:る|た|ない)|られ|らせ)/.test(suffix))return;
     if(w.word.endsWith(tail)&&w.reading.endsWith(tail))out.push({surface:w.word.slice(0,-tail.length)+suffix,reading:w.reading.slice(0,-tail.length)+suffix,form:label});
   };
   // Explicit irregular forms; do not guess the conjugation class of untagged cards.
@@ -62,18 +124,32 @@ function exampleForms(w){
   if(p.some(x=>/^v5/.test(x))){
     const tail=w.word.slice(-1),r=godan[tail];
     if(r){
-      const [a,i,te,ta]=r,iku=p.includes('v5k-s')||w.word==='行く'||w.word==='いく';
+      const [a,regularI,te,ta]=r,i=p.includes('v5aru')?'い':regularI,iku=p.includes('v5k-s')||w.word==='行く'||w.word==='いく';
       const e={'う':'え','く':'け','ぐ':'げ','す':'せ','つ':'て','ぬ':'ね','ぶ':'べ','む':'め','る':'れ'}[tail],o={'う':'お','く':'こ','ぐ':'ご','す':'そ','つ':'と','ぬ':'の','ぶ':'ぼ','む':'も','る':'ろ'}[tail],t=iku?'って':te,past=iku?'った':ta;
-      for(const [s,l] of [[i,'연용형'],[i+'たい','희망형'],[i+'たかった','과거 희망형'],[i+'なさい','지시형'],[e+'る','가능형'],[e+'た','가능 과거형'],[e+'ない','가능 부정형'],[e+'ば','조건형'],[o+'う','의지형'],[a+'れる','수동형'],[a+'れた','수동 과거형'],[a+'れない','수동 부정형'],[a+'せる','사역형'],[a+'せた','사역 과거형'],[a+'なくて','부정 연결형'],[a+'ないで','부정 연결형'],[a+'なければ','부정 조건형'],[past+'ら','과거 조건형'],[t+'いる','진행·상태형'],[t+'いた','과거 진행·상태형'],[t+'います','정중 진행·상태형'],[t+'いました','정중 과거 진행형'],[t+'いない','부정 진행·상태형'],[t+'ください','요청형'],[t+'しまう','완료형'],[t+'しまった','완료 과거형'],[t+'みる','시도형'],[t+'みた','시도 과거형']])add(tail,s,l);
+      for(const [s,l] of [[regularI,'연용형'],[regularI+'たい','희망형'],[regularI+'たかった','과거 희망형'],[regularI+'なさい','지시형'],[e+'る','가능형'],[e+'た','가능 과거형'],[e+'ない','가능 부정형'],[e+'ば','조건형'],[o+'う','의지형'],[a+'れる','수동형'],[a+'れた','수동 과거형'],[a+'れない','수동 부정형'],[a+'せる','사역형'],[a+'せた','사역 과거형'],[a+'なくて','부정 연결형'],[a+'ないで','부정 연결형'],[a+'なければ','부정 조건형'],[past+'ら','과거 조건형'],[t+'いる','진행·상태형'],[t+'いた','과거 진행·상태형'],[t+'います','정중 진행·상태형'],[t+'いました','정중 과거 진행형'],[t+'いない','부정 진행·상태형'],[t+'ください','요청형'],[t+'しまう','완료형'],[t+'しまった','완료 과거형'],[t+'みる','시도형'],[t+'みた','시도 과거형']])add(tail,s,l);
       for(const [s,l] of [[a+'ない','부정형'],[a+'なかった','과거 부정형'],[i+'ます','정중형'],[i+'ました','정중 과거형'],[i+'ません','정중 부정형'],[i+'ませんでした','정중 과거 부정형'],[iku?'って':te,'て형'],[iku?'った':ta,'과거형']])add(tail,s,l);
     }
   }
   if(p.includes('adj-i')&&/^(いい|良い|かっこいい)$/.test(w.word)){
     const stem=w.word==='良い'?'良':w.word==='いい'?'よ':'かっこよ', reading=w.word==='かっこいい'?'かっこよ':'よ';
-    for(const [s,l] of [['かった','과거형'],['くない','부정형'],['くなかった','과거 부정형'],['くて','연결형'],['く','부사형'],['ければ','조건형'],['さ','명사형'],['そう','추측·양태형']])irregular(stem+s,reading+s,l);
+    for(const [s,l] of [['かった','과거형'],['くない','부정형'],['くなかった','과거 부정형'],['くて','연결형'],['く','부사형'],['ければ','조건형'],['さ','명사형'],['そう','추측·양태형']])irregular(stem+(s==='そう'?'さそう':s),reading+(s==='そう'?'さそう':s),l);
   }
   if(p.includes('adj-i')&&!/^(いい|良い|かっこいい)$/.test(w.word)){
     for(const [s,l] of [['かった','과거형'],['くない','부정형'],['くなかった','과거 부정형'],['くて','연결형'],['く','부사형'],['ければ','조건형'],['さ','명사형'],['そう','추측·양태형']])add('い',s,l);
+  }
+  // Extend already recognized passive / potential / causative forms as ichidan,
+  // and add common polite/auxiliary continuations. Do not recurse.
+  for(const f of [...out]){
+    if(/^(?:가능|수동|사역)(?:·[가-힣]+)*형$/.test(f.form)&&f.surface.endsWith('る')&&f.reading.endsWith('る')){
+      for(const [s,l] of [['ます','정중형'],['ました','정중 과거형'],['ません','정중 부정형'],['ませんでした','정중 과거 부정형'],['て','연결형'],['ている','진행·상태형'],['ています','정중 진행형'],['ていた','과거 진행형'],['たら','조건형'],['れば','조건형'],['なかった','과거 부정형'],['なくて','부정 연결형']])irregular(f.surface.slice(0,-1)+s,f.reading.slice(0,-1)+s,f.form+' · '+l);
+    }
+    if(/정중(?: 과거| 부정| 과거 부정)?형$/.test(f.form)&&/(?:ます|ました|ません|ませんでした)$/.test(f.surface))irregular(f.surface+'か',f.reading+'か',f.form+' · 질문형');
+    if(f.form==='정중형'&&f.surface.endsWith('ます')&&f.reading.endsWith('ます'))irregular(f.surface.slice(0,-2)+'ましょう',f.reading.slice(0,-2)+'ましょう','정중 의지·권유형');
+    if(f.form==='て형'){
+      for(const [s,l] of [['くれる','수혜 보조동사'],['くれた','수혜 과거형'],['くれない','수혜 부정형'],['くれます','정중 수혜형'],['あげる','수혜 보조동사'],['あげた','수혜 과거형'],['あげよう','수혜 의지형'],['あげましょう','정중 수혜 권유형'],['おく','준비·유지형'],['おいた','준비·유지 과거형'],['おきなさい','준비·유지 지시형'],['おきます','정중 준비·유지형'],['くる','이동·변화형'],['きた','이동·변화 과거형'],['いく','이동·변화형'],['いった','이동·변화 과거형'],['はいけない','금지형'],['はいない','진행·상태 부정 강조형'],['みました','정중 시도 과거형'],['くれませんか','정중 요청·수혜 질문형'],['くれて','수혜 연결형'],['下さって','존경 수혜 연결형'],['下さい','요청형']]){
+        if(s==='下さい'||s==='下さって')irregular(f.surface+s,f.reading+(s==='下さい'?'ください':'くださって'),l);else irregular(f.surface+s,f.reading+s,l);
+      }
+    }
   }
   return out;
 }
@@ -89,6 +165,12 @@ function exampleDictionary(){
   for(const w of [...LOCAL_WORDS,...TRANSLATED_WORDS,...UNTRANSLATED_WORDS,...state.custom]){
     put(w.word,w.reading,w,'');
     for(const f of exampleForms(w))put(f.surface,f.reading,w,f.form);
+  }
+  for(const [spellings,reading,meaning,pos] of EXAMPLE_SUPPLEMENT){
+    for(const word of spellings.split('|')){
+      const w={word,reading,meaning,pos,lang:'ko',exampleSupplement:true};
+      put(word,reading,w,'');for(const f of exampleForms(w))put(f.surface,f.reading,w,f.form);
+    }
   }
   exampleCustomRef=state.custom;exampleCustomLength=state.custom.length;return exampleIndex=index;
 }
@@ -134,7 +216,7 @@ function exampleTokens(e,index,segmenter){
         const suffix=e.ja.slice(c.end,chunks[j].end);
         if(!/^[\p{Script=Han}ぁ-ゖ]+$/u.test(suffix))break;
         const next=make(c.start,chunks[j].end,true);
-        if(exampleCandidates(next.surface,next.reading,index).some(x=>x.form&&x.form!=='연용형')||Object.hasOwn(EXAMPLE_GRAMMAR,next.surface)&&exampleGrammar(next.surface,next.reading)){t=next;best=j}
+        if(exampleCandidates(next.surface,next.reading,index).some(x=>x.form&&x.form!=='연용형'||x.w.exampleSupplement&&next.surface.length>=2&&!exampleCandidates(t.surface,t.reading,index).length)||Object.hasOwn(EXAMPLE_GRAMMAR,next.surface)&&exampleGrammar(next.surface,next.reading)){t=next;best=j}
       }
     }
     result.push(t);i=best;
@@ -165,7 +247,7 @@ function exampleLookupAction(el){
   const particle=exampleGrammar(surface,reading);
   panel.innerHTML='<div class="row"><div><b lang="ja">'+esc(surface)+'</b>'+(reading&&!particle?'<small lang="ja"> · '+esc(reading)+'</small>':'')+'</div><button type="button" class="alt" data-example-close>닫기</button></div>'+
     (particle?'<p><b>문법·조사 용법 후보</b> · '+esc(particle[0])+'<br>'+esc(particle[1])+'</p>':'')+
-    matches.slice(0,8).map(x=>'<div class="example-lookup-entry"><b lang="ja">'+esc(x.w.word)+'</b> <small lang="ja">'+esc(x.w.reading)+'</small><p>'+esc(x.w.meaning)+'</p><small>'+esc([x.w.level,posText(x.w.pos),x.form,x.w.lang==='en'?'영어 뜻':x.w.translationDraft?'한국어 초안':''].filter(Boolean).join(' · '))+'</small></div>').join('')+
+    matches.slice(0,8).map(x=>'<div class="example-lookup-entry"><b lang="ja">'+esc(x.w.word)+'</b> <small lang="ja">'+esc(x.w.reading)+'</small><p>'+esc(x.w.meaning)+'</p><small>'+esc([x.w.level,posText(x.w.pos),x.form,x.w.lang==='en'?'영어 뜻':x.w.exampleSupplement?'예문 보충 뜻 초안':x.w.translationDraft?'한국어 초안':''].filter(Boolean).join(' · '))+'</small></div>').join('')+
     (matches.length>8?'<small>후보 '+matches.length+'개 중 8개 표시</small>':'')+
     (!matches.length&&!particle?'<p class="notice">등록된 뜻을 찾지 못했습니다. 분리 또는 활용형 분석이 정확하지 않을 수 있습니다.</p>':'<small>사전적 의미 후보입니다. 문맥상 의미 및 품사는 확정하지 않습니다.</small>');
   panel.hidden=false;return true;
@@ -178,7 +260,7 @@ function goto(t){tab=t;render()}
 function render(){document.querySelectorAll('nav button').forEach(b=>{const active=b.dataset.tab===tab||(b.dataset.tab==='words'&&['kanji','kanjiDetail','detail'].includes(tab));b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});const view=({home,words,study:studyView,stats,settings,detail:wordDetail,kanji:kanjiCatalog,kanjiDetail:kanjiDetailView}[tab])();$('#main').innerHTML=tab==='home'?view.replace('<div class="grid growth">',kanjiHome()+'<div class="grid growth">'):tab==='words'?kanjiSwitch('words')+view:view;}
 function streak(){let d=new Date();if(!state.daily[dayKey(d)])d.setDate(d.getDate()-1);let n=0;while(state.daily[dayKey(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
 function xp(){return Object.values(state.daily).reduce((a,b)=>a+b,0)*10}
-function home(){let total=all(), learned=total.filter(w=>known(w)).length;return `<section class="panel welcome"><div><small>SPRING TRAINING CLUB</small><h2>오늘도 달려볼까요? 🌸</h2><p>일본어 실력은 매일의 작은 걸음에서.</p></div><img src="urara-icon-192.webp" alt="우라라 앱 아이콘" width="66" height="66"></section><div class="grid growth"><section class="panel"><small>연속 학습</small><div class="big">${streak()}<small>일</small></div></section><section class="panel"><small>트레이너 Lv. ${Math.floor(xp()/200)+1}</small><div class="big">${xp()}<small> XP</small></div>${bar(xp()%200/2)}</section></div><section class="panel hero"><div class="row"><small>오늘의 학습 · 목표 N2</small><small>${dayKey()}</small></div><div class="big">${today()} <small>/ ${state.goal}회</small></div>${bar(today()/state.goal*100)}<p>何度でも、一歩ずつ。 몇 번이고, 한 걸음씩.</p>${btn('오늘의 트레이닝','startToday','full')}</section><div class="grid"><section class="panel"><small>복습 대기 (유형별)</small><div class="big">${countDue()}</div>${btn('복습 트레이닝','review','alt full')}</section><section class="panel"><small>한자 뜻 숙련 단어</small><div class="big">${learned}<small> / ${total.length}</small></div>${btn('단어장 열기','words','alt full')}</section></div><section class="panel" style="margin-top:13px"><h3>급수별 진도</h3>${levels.map(l=>{const a=total.filter(w=>w.level===l),n=a.filter(w=>known(w)).length;return `<div class="row"><b>${l}</b><small>${n} / ${a.length}</small></div>${bar(n/a.length*100||0)}`}).join('')}</section><p class="notice">V0.3.8-alpha.125 · 한국어 기본 4972개 · 영어 보충 어휘는 설정에서 선택. 급수 분류는 추정입니다.</p>`}
+function home(){let total=all(), learned=total.filter(w=>known(w)).length;return `<section class="panel welcome"><div><small>SPRING TRAINING CLUB</small><h2>오늘도 달려볼까요? 🌸</h2><p>일본어 실력은 매일의 작은 걸음에서.</p></div><img src="urara-icon-192.webp" alt="우라라 앱 아이콘" width="66" height="66"></section><div class="grid growth"><section class="panel"><small>연속 학습</small><div class="big">${streak()}<small>일</small></div></section><section class="panel"><small>트레이너 Lv. ${Math.floor(xp()/200)+1}</small><div class="big">${xp()}<small> XP</small></div>${bar(xp()%200/2)}</section></div><section class="panel hero"><div class="row"><small>오늘의 학습 · 목표 N2</small><small>${dayKey()}</small></div><div class="big">${today()} <small>/ ${state.goal}회</small></div>${bar(today()/state.goal*100)}<p>何度でも、一歩ずつ。 몇 번이고, 한 걸음씩.</p>${btn('오늘의 트레이닝','startToday','full')}</section><div class="grid"><section class="panel"><small>복습 대기 (유형별)</small><div class="big">${countDue()}</div>${btn('복습 트레이닝','review','alt full')}</section><section class="panel"><small>한자 뜻 숙련 단어</small><div class="big">${learned}<small> / ${total.length}</small></div>${btn('단어장 열기','words','alt full')}</section></div><section class="panel" style="margin-top:13px"><h3>급수별 진도</h3>${levels.map(l=>{const a=total.filter(w=>w.level===l),n=a.filter(w=>known(w)).length;return `<div class="row"><b>${l}</b><small>${n} / ${a.length}</small></div>${bar(n/a.length*100||0)}`}).join('')}</section><p class="notice">V0.3.8-alpha.126 · 한국어 기본 4972개 · 영어 보충 어휘는 설정에서 선택. 급수 분류는 추정입니다.</p>`}
 function words(){const q=query.trim().toLowerCase();const list=all().filter(w=>(filter==='ALL'||(filter==='WEAK'?Object.keys(modes).some(m=>rec(w,m)&&rec(w,m).interval<1):w.level===filter))&&[w.word,w.reading,w.meaning].some(x=>x.toLowerCase().includes(q)));return `<h2>단어장</h2><input id="search" type="search" placeholder="한자, 히라가나, 뜻 검색" value="${esc(query)}"><div class="chips">${['ALL',...levels,'WEAK'].map(l=>`<button class="${filter===l?'active':''}" data-filter="${l}">${l==='ALL'?'전체':l==='WEAK'?'취약':l}</button>`).join('')}</div><div id="wordlist">${wordList(list)}</div>`}
 function wordList(list){const size=50,pages=Math.max(1,Math.ceil(list.length/size));wordPage=Math.min(wordPage,pages-1);const page=list.slice(wordPage*size,(wordPage+1)*size);return `<section class="panel"><small>${list.length}개 단어</small>${list.length?page.map(w=>`<div class="entry row"><div><span class="badge">${w.level}</span> <b lang="ja">${esc(w.word)}</b><p lang="ja">${esc(w.reading)}</p><p>${w.lang==='en'?'[영어] ':''}${esc(w.meaning)}</p>${w.pos?`<small>품사: ${esc(posText(w.pos))}</small><br>`:''}<small>${known(w)?'한자 뜻 숙련':rec(w,'kanji')?'학습 중':'미학습'}</small></div><div class="word-actions"><button class="alt" data-speak="${esc(w.id)}" aria-label="${esc(w.word)} 발음 듣기">▶ 듣기</button><button class="out" data-detail="${esc(w.id)}">상세 · ${examplesFor(w).length} 예문</button></div></div>`).join(''):'<p>검색 결과가 없습니다.</p>'}${pages>1?`<div class="row" style="margin-top:12px"><button class="alt" data-action="wordPrev" ${wordPage===0?'disabled':''}>이전</button><small>${wordPage+1} / ${pages} 페이지</small><button class="alt" data-action="wordNext" ${wordPage>=pages-1?'disabled':''}>다음</button></div>`:''}</section>`}
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
@@ -188,7 +270,7 @@ const s=study;if(s.i>=s.deck.length){const n=s.results.length;return `<section c
 const {w,m}=s.deck[s.i];let prompt=m==='kana'?w.reading:m==='audio'?'耳で覚える':w.word;let answer=m==='reading'?w.reading:w.meaning;if(m==='quiz'&&!s.choices){s.choices=shuffle([w.meaning,...shuffle([...new Set(all().filter(x=>x.id!==w.id&&x.meaning!==w.meaning&&(x.lang||'ko')===(w.lang||'ko')).map(x=>x.meaning))]).slice(0,3)])}return `<div class="row"><small>${w.level} · ${modes[m]}${w.lang==='en'?' · 영어 뜻':''}</small>${btn('나가기','exitStudy','out')}</div>${bar(s.i/s.deck.length*100)}<div class="row"><small>${s.i+1} / ${s.deck.length}</small>${btn(state.fur?'후리가나 ON':'후리가나 OFF','toggleFur','alt')}</div><section class="panel flash" ${m!=='quiz'&&!s.reveal&&m!=='audio'?'data-action="reveal" role="button" tabindex="0"':''}>${(state.fur&&['kanji','quiz'].includes(m)||s.reveal)&&m!=='kana'?`<div class="reading" lang="ja">${esc(w.reading)}</div>`:''}<div class="jp" lang="ja">${esc(prompt)}</div>${m==='audio'||s.reveal?btn('▶ 발음 듣기','speakCurrent','alt'):''}${s.reveal?`<div class="meaning">${esc(answer)}</div>${m==='reading'?`<small>${esc(w.meaning)}</small>`:m==='audio'||m==='kana'?`<small lang="ja">${esc(w.word)}</small>`:''}`:`<small>${m==='quiz'?'정답을 선택하세요':m==='audio'?'발음을 듣고 의미를 떠올리세요':'정답을 떠올려 보세요'}</small>`}</section>${s.reveal?examplesPanel(w):''}${m==='quiz'?`<div>${s.choices.map((c,i)=>`<button class="choice ${s.selected!==null?(c===w.meaning?'correct':s.selected===i?'wrong':''):''}" data-choice="${i}" ${s.selected!==null?'disabled':''}>${esc(c)}</button>`).join('')}</div>${s.selected!==null?btn('다음 문항','quizNext','full'):''}`:s.reveal?`<div class="rating">${[['again','모르겠음','10분 후'],['hard','애매함','짧게 복습'],['good','알고 있음','간격 늘리기']].map(([v,t,d])=>`<button class="${v}" data-rate="${v}">${t}<small>${d}</small></button>`).join('')}</div>`:btn('정답 확인','reveal','full')}`}
 function rate(v){const s=study;if(!s||s.i>=s.deck.length)return;const {w,m}=s.deck[s.i],k=w.id+'|'+m,old=rec(w,m)||{interval:0,count:0,good:0};let interval=v==='again'?10/1440:v==='hard'?Math.max(.5,old.interval*1.2):Math.max(1,old.interval*2.5);interval=Math.min(365,interval);const t=now();state.records[k]={interval,due:t+interval*DAY,last:t,count:old.count+1,good:old.good+(v==='good'?1:0)};const date=dayKey();state.daily[date]=(state.daily[date]||0)+1;save();s.results.push(v);s.i++;s.reveal=false;s.choices=null;s.selected=null;render()}
 function stats(){let entries=Object.values(state.records), attempted=entries.reduce((a,r)=>a+r.count,0), correct=entries.reduce((a,r)=>a+r.good,0);const recent=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return {k:dayKey(d),label:`${d.getMonth()+1}/${d.getDate()}`}});return `<h2>학습 통계</h2><div class="grid"><section class="panel"><small>전체 학습 횟수</small><div class="big">${attempted}</div></section><section class="panel"><small>알고 있음 비율</small><div class="big">${attempted?Math.round(correct/attempted*100):0}%</div></section></div><section class="panel" style="margin-top:13px"><h3>최근 7일</h3><div class="daygrid">${recent.map(d=>`<div><small>${d.label}</small><b>${state.daily[d.k]||0}</b></div>`).join('')}</div></section><section class="panel"><h3>학습 유형별 숙련도</h3>${Object.entries(modes).map(([m,label])=>{const total=all().length,n=all().filter(w=>known(w,m)).length;return `<div class="row"><span>${label}</span><small>${n}/${total}</small></div>${bar(n/total*100)}`}).join('')}<small>숙련 기준: 현재 복습 간격 3일 이상. 실제 시험 점수 예측이 아닙니다.</small></section>`}
-function settings(){return `<h2>설정</h2><section class="panel stack"><label>일일 목표 (학습 횟수)${select('goal',{10:'10회',20:'20회',30:'30회',50:'50회',100:'100회'},state.goal)}</label><label>기본 급수${select('defaultLevel',Object.fromEntries(levels.map(l=>[l,l])),state.level)}</label><label><input style="width:auto" type="checkbox" id="furSetting" ${state.fur?'checked':''}> 후리가나 기본 표시 (한자 뜻 학습)</label><label><input style="width:auto" type="checkbox" id="englishSetting" ${state.english?'checked':''}> 영어 보충 어휘 포함 (2953개)</label><p class="notice">기본은 한국어만 학습합니다. 영어 보충 어휘는 OpenJLPT 자료이며 공식 급수 목록이 아닙니다. <a href="data-sources.html">데이터 출처 및 라이선스</a></p><label>일본어 음성 속도${select('ttsRate',{0.65:'0.65배 · 느리게',0.85:'0.85배 · 기본',1:'1배 · 보통',1.15:'1.15배 · 빠르게'},state.ttsRate)}</label><p class="notice">단어와 문장 모두 기기 TTS로 읽습니다. 원어민 녹음 파일은 아직 포함하지 않습니다.</p>${btn('일본어 음성 테스트','ttsTest','alt')}</section><section class="panel stack"><h3>학습 데이터 관리</h3>${btn('백업 내보내기 (JSON)','export','out')}${btn('백업 불러오기','import','out')}<input type="file" id="backupFile" accept=".json,application/json" hidden>${btn('단어 추가 (TSV 파일)','importWords','out')}<input type="file" id="wordsFile" accept=".tsv,.txt,text/plain" hidden><p class="notice">TSV 형식: 급수 탭 한자 탭 읽기 탭 한국어 뜻 (한 줄에 한 단어). 예: N3　希望　きぼう　희망. 실제 탭으로 구분하세요. 학습 기록은 이 기기/브라우저에 저장됩니다. APK로 옮길 때 백업을 이용하세요.</p>${btn('학습 기록 초기화','clear','out danger')}</section><p class="notice">Urara v0.3.8-alpha.125 · 한국어 기본 4972개 · 영어 보충 어휘 2953개 · 비공식 급수 분류 · 단순 간격 반복(아직 FSRS 아님) · 오프라인 음성은 기기 음성팩에 따라 달라집니다.</p>`}
+function settings(){return `<h2>설정</h2><section class="panel stack"><label>일일 목표 (학습 횟수)${select('goal',{10:'10회',20:'20회',30:'30회',50:'50회',100:'100회'},state.goal)}</label><label>기본 급수${select('defaultLevel',Object.fromEntries(levels.map(l=>[l,l])),state.level)}</label><label><input style="width:auto" type="checkbox" id="furSetting" ${state.fur?'checked':''}> 후리가나 기본 표시 (한자 뜻 학습)</label><label><input style="width:auto" type="checkbox" id="englishSetting" ${state.english?'checked':''}> 영어 보충 어휘 포함 (2953개)</label><p class="notice">기본은 한국어만 학습합니다. 영어 보충 어휘는 OpenJLPT 자료이며 공식 급수 목록이 아닙니다. <a href="data-sources.html">데이터 출처 및 라이선스</a></p><label>일본어 음성 속도${select('ttsRate',{0.65:'0.65배 · 느리게',0.85:'0.85배 · 기본',1:'1배 · 보통',1.15:'1.15배 · 빠르게'},state.ttsRate)}</label><p class="notice">단어와 문장 모두 기기 TTS로 읽습니다. 원어민 녹음 파일은 아직 포함하지 않습니다.</p>${btn('일본어 음성 테스트','ttsTest','alt')}</section><section class="panel stack"><h3>학습 데이터 관리</h3>${btn('백업 내보내기 (JSON)','export','out')}${btn('백업 불러오기','import','out')}<input type="file" id="backupFile" accept=".json,application/json" hidden>${btn('단어 추가 (TSV 파일)','importWords','out')}<input type="file" id="wordsFile" accept=".tsv,.txt,text/plain" hidden><p class="notice">TSV 형식: 급수 탭 한자 탭 읽기 탭 한국어 뜻 (한 줄에 한 단어). 예: N3　希望　きぼう　희망. 실제 탭으로 구분하세요. 학습 기록은 이 기기/브라우저에 저장됩니다. APK로 옮길 때 백업을 이용하세요.</p>${btn('학습 기록 초기화','clear','out danger')}</section><p class="notice">Urara v0.3.8-alpha.126 · 한국어 기본 4972개 · 영어 보충 어휘 2953개 · 비공식 급수 분류 · 단순 간격 반복(아직 FSRS 아님) · 오프라인 음성은 기기 음성팩에 따라 달라집니다.</p>`}
 function download(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`urara-${dayKey()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 let installEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('#install').hidden=false});$('#install').onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$('#install').hidden=true}};
 document.addEventListener('click',e=>{const el=e.target.closest('button,[data-action]');if(!el)return;if(exampleLookupAction(el))return;if(kanjiAction(el))return;if(el.dataset.tab){goto(el.dataset.tab);return}if(el.dataset.filter){filter=el.dataset.filter;wordPage=0;render();return}if(el.dataset.detail){detailId=el.dataset.detail;goto('detail');return}if(el.dataset.exampleWord){const w=all().find(w=>w.id===el.dataset.exampleWord),ex=w&&examplesFor(w)[Number(el.dataset.exampleIndex)];if(ex)speak({reading:ex.ja});return}if(el.dataset.speak){const w=all().find(w=>w.id===el.dataset.speak);if(w)speak(w);return}if(el.dataset.rate){rate(el.dataset.rate);return}if(el.dataset.choice!==undefined&&study.selected===null){study.selected=Number(el.dataset.choice);study.reveal=true;render();return}const a=el.dataset.action;switch(a){case'exampleFur':state.exampleFur=!state.exampleFur;save();render();break;case'exampleMeaning':state.exampleMeaning=!state.exampleMeaning;save();render();break;case'wordPrev':wordPage=Math.max(0,wordPage-1);render();break;case'wordNext':wordPage++;render();break;case'home':goto('home');break;case'words':goto('words');break;case'startToday':begin(state.level,'kanji','mixed',state.goal);break;case'review':begin('ALL','ALL','review',state.goal);break;case'begin':begin(setupLevel,setupMode,setupSource,setupCount);break;case'resetStudy':study=null;render();break;case'exitStudy':if(confirm('학습을 종료하시겠습니까? 완료한 문항은 저장됩니다.')){study=null;render()}break;case'toggleFur':state.fur=!state.fur;save();render();break;case'reveal':study.reveal=true;render();break;case'speakCurrent':speak(study.deck[study.i].w);break;case'quizNext':rate(study.choices[study.selected]===study.deck[study.i].w.meaning?'good':'again');break;case'ttsTest':speak({reading:'こんにちは。日本語を勉強しましょう。'});break;case'export':download();break;case'import':$('#backupFile').click();break;case'importWords':$('#wordsFile').click();break;case'clear':if(confirm('모든 학습 기록을 지울까요? 추가 단어와 설정은 유지됩니다.')){state.records={};state.daily={};study=null;save();render()}break;}});

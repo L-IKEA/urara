@@ -36,7 +36,13 @@ test('lookup preserves source text and joins recognized inflections with ruby',(
  ['よかった。','よかった。','よかった','いい'],
  ['食べている。','{食|た}べている。','食べている','食べる'],
  ['学校に行ってください。','{学校|がっこう}に{行|い}ってください。','行ってください','行く'],
- ['勉強しなさい。','{勉強|べんきょう}しなさい。','勉強しなさい','勉強する']
+ ['勉強しなさい。','{勉強|べんきょう}しなさい。','勉強しなさい','勉強する'],
+ ['食べられます。','{食|た}べられます。','食べられます','食べる'],
+ ['行きましょう。','{行|い}きましょう。','行きましょう','行く'],
+ ['食べてくれない。','{食|た}べてくれない。','食べてくれない','食べる'],
+ ['食べて下さい。','{食|た}べて{下|くだ}さい。','食べて下さい','食べる'],
+ ['つかえます。','つかえます。','つかえます','つかう'],
+ ['ありますか。','ありますか。','ありますか','ある']
  ]){
  const tokens=a.exampleTokens({ja,f},index,seg);
  assert.equal(tokens.map(t=>t.units.map(u=>u.s).join('')).join(''),ja);
@@ -81,3 +87,5 @@ test('real corpus preserves every sentence; report local candidate coverage',()=
 });
 
 test('grammar candidates distinguish meaningful expressions from incomplete fragments',()=>{const a=api();for(const s of ['だ','です','た','て','ます','なさい','ている','について'])assert.ok(a.exampleGrammar(s,s),s);for(const s of ['れ','っ','さい','てい','ま'])assert.equal(a.exampleGrammar(s,s),null,s);assert.equal(a.exampleGrammar('達','たつ'),null);});
+
+test('lookup-only supplements preserve reading distinctions and reject incomplete fragments',()=>{const a=api(),idx=a.exampleDictionary();assert.ok(a.exampleCandidates('月','がつ',idx).some(x=>x.w.meaning.includes('달력')));assert.ok(!a.exampleCandidates('月','つき',idx).some(x=>x.w.meaning.includes('달력')));assert.ok(a.exampleCandidates('もの','もの',idx).some(x=>x.w.exampleSupplement));assert.ok(a.exampleCandidates('よさそう','よさそう',idx).some(x=>x.w.word==='いい'));assert.ok(!a.exampleCandidates('よそう','よそう',idx).some(x=>x.w.word==='いい'));assert.ok(a.exampleGrammar('１２','')?.[1].includes('12'));assert.equal(a.exampleGrammar('っ','っ'),null);assert.equal(a.state.custom.length,0);});
