@@ -24,8 +24,21 @@ const exampleKana=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charC
 function exampleForms(w){
   const p=String(w.pos||'').split(';').map(s=>s.trim()), out=[];
   const add=(tail,suffix,label)=>{
+    if(/^(ある|有る|在る)$/.test(w.word)&&/^(らない|らなかった)$/.test(suffix))return;
     if(w.word.endsWith(tail)&&w.reading.endsWith(tail))out.push({surface:w.word.slice(0,-tail.length)+suffix,reading:w.reading.slice(0,-tail.length)+suffix,form:label});
   };
+  // Explicit irregular forms; do not guess the conjugation class of untagged cards.
+  const irregular=(surface,reading,label)=>out.push({surface,reading,form:label});
+  const suru=w.word.endsWith('する')&&w.reading.endsWith('する')&&(p.some(x=>/^vs/.test(x))||w.word==='する');
+  if(suru){
+    for(const [s,l] of [['した','과거형'],['して','て형'],['しない','부정형'],['しなかった','과거 부정형'],['します','정중형'],['しました','정중 과거형'],['しません','정중 부정형'],['しませんでした','정중 과거 부정형'],['している','ている형'],['していた','ていた형']])add('する',s,l);
+  }
+  if(w.word==='来る'||w.word==='くる'){
+    for(const [s,r,l] of [['た','きた','과거형'],['て','きて','て형'],['ない','こない','부정형'],['なかった','こなかった','과거 부정형'],['ます','きます','정중형'],['ました','きました','정중 과거형'],['ません','きません','정중 부정형'],['ませんでした','きませんでした','정중 과거 부정형']])irregular(w.word==='来る'?'来'+s:r,r,l);
+  }
+  if(w.word==='ある'||w.word==='有る'||w.word==='在る'){
+    irregular('ない','ない','부정형');irregular('なかった','なかった','과거 부정형');
+  }
   if(p.includes('v1')){
     for(const [s,l] of [['た','과거형'],['て','て형'],['ない','부정형'],['なかった','과거 부정형'],['ます','정중형'],['ました','정중 과거형'],['ません','정중 부정형'],['ませんでした','정중 과거 부정형']])add('る',s,l);
   }
@@ -33,9 +46,13 @@ function exampleForms(w){
   if(p.some(x=>/^v5/.test(x))){
     const tail=w.word.slice(-1),r=godan[tail];
     if(r){
-      const [a,i,te,ta]=r,iku=p.includes('v5k-s');
+      const [a,i,te,ta]=r,iku=p.includes('v5k-s')||w.word==='行く'||w.word==='いく';
       for(const [s,l] of [[a+'ない','부정형'],[a+'なかった','과거 부정형'],[i+'ます','정중형'],[i+'ました','정중 과거형'],[i+'ません','정중 부정형'],[i+'ませんでした','정중 과거 부정형'],[iku?'って':te,'て형'],[iku?'った':ta,'과거형']])add(tail,s,l);
     }
+  }
+  if(p.includes('adj-i')&&/^(いい|良い|かっこいい)$/.test(w.word)){
+    const stem=w.word==='良い'?'良':w.word==='いい'?'よ':'かっこよ', reading=w.word==='かっこいい'?'かっこよ':'よ';
+    for(const [s,l] of [['かった','과거형'],['くない','부정형'],['くなかった','과거 부정형'],['くて','연결형']])irregular(stem+s,reading+s,l);
   }
   if(p.includes('adj-i')&&!/^(いい|良い|かっこいい)$/.test(w.word)){
     for(const [s,l] of [['かった','과거형'],['くない','부정형'],['くなかった','과거 부정형'],['くて','연결형']])add('い',s,l);
@@ -95,9 +112,9 @@ function exampleTokens(e,index,segmenter){
   for(let i=0;i<chunks.length;i++){
     const c=chunks[i];let t=make(c.start,c.end,c.word),best=i;
     if(c.word){
-      for(let j=i+1;j<Math.min(i+5,chunks.length)&&chunks[j].word;j++){
+      for(let j=i+1;j<Math.min(i+7,chunks.length)&&chunks[j].word;j++){
         const suffix=e.ja.slice(c.end,chunks[j].end);
-        if(!/^[ぁ-ゖ]+$/.test(suffix))break;
+        if(!/^[\p{Script=Han}ぁ-ゖ]+$/u.test(suffix))break;
         const next=make(c.start,chunks[j].end,true);
         if(exampleCandidates(next.surface,next.reading,index).some(x=>x.form)){t=next;best=j}
       }
@@ -118,12 +135,12 @@ function interactiveSentence(e){
   }catch{return rubySentence(e)}
 }
 function exampleLookupAction(el){
-  if(!el.hasAttribute('data-example-token')&&!el.hasAttribute('data-example-close'))return false;
+  if(el.dataset.exampleToken===undefined&&el.dataset.exampleClose===undefined)return false;
   const article=el.closest('.example-item'),panel=article?.querySelector('.example-lookup');
   if(!panel)return true;
   const previous=article.querySelector('.example-token[aria-pressed="true"]');
   article.querySelectorAll('.example-token').forEach(b=>b.setAttribute('aria-pressed','false'));
-  if(el.hasAttribute('data-example-close')||previous===el){panel.hidden=true;previous?.focus();return true}
+  if(el.dataset.exampleClose!==undefined||previous===el){panel.hidden=true;previous?.focus();return true}
   el.setAttribute('aria-pressed','true');
   const surface=el.dataset.exampleToken,reading=el.dataset.exampleReading;
   const matches=exampleCandidates(surface,reading,exampleDictionary());
