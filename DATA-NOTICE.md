@@ -139,3 +139,9 @@ Remaining entries reviewed editorially, not independently dictionary-validated. 
 
 ## v0.3.8-alpha.5 Korean example translations — N5 batches 11–13
 211 additional Korean draft translations of pinned OpenJLPT/Tatoeba Japanese examples by Tatoeba sentence ID (docs/examples-ko-k.js, docs/examples-ko-l.js, docs/examples-ko-m.js), CC BY-SA 4.0; Tatoeba originals CC BY 2.0 FR as above. All 1,255 unique sentences in the N5 source group now have Korean drafts. Original data and IDs preserved. Drafts not independently reviewed; discrepancies and dated examples noted in README.
+
+## Example morphology boundary overlay
+
+Build-time tool: Kuromoji.js 0.1.2, Apache-2.0, https://github.com/takuyaa/kuromoji.js; bundled MeCab IPADIC 2.7.0-20070801, copyright 2000–2003 Nara Institute of Science and Technology (NAIST), with ICOT terms. Upstream full notices: https://github.com/takuyaa/kuromoji.js/blob/master/NOTICE.md and https://www.apache.org/licenses/LICENSE-2.0. IPADIC license reference: https://sources.debian.org/src/mecab-ipadic/2.7.0-20070801%2Bmain-2.1/debian/copyright.
+
+`docs/example-morph-boundaries.js` contains only existing example IDs, original sentence substring and UTF-16 offsets selected by the build-time pipeline. It contains no copied analyzer dictionary entries, analyzer readings, POS or lemmas. The analyzer and dictionary are not shipped in the PWA. The overlay is released as derived example data under CC BY-SA 4.0, preserving existing OpenJLPT/Tatoeba attribution (Tatoeba originals CC BY 2.0 FR). The app resolves meanings using its existing local dictionary. This is a technical attribution review, not legal advice or independent linguistic review.
