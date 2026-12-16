@@ -58,6 +58,23 @@ async function main(){
    console.log('SPLASH_BROWSER PASS '+label+' visible brand frame');
   };
   await checkFast('ungated startup');
+
+  // Real browser example lookup: check keyboard/click, ruby toggle and no learning mutation.
+  const lookup=await ev(`(()=>{const w=all().find(w=>w.word==='早い'&&examplesFor(w).length);if(!w)return null;
+   detailId=w.id;goto('detail');const buttons=[...document.querySelectorAll('.example-token')];
+   const b=buttons.find(b=>exampleCandidates(b.dataset.exampleToken,b.dataset.exampleReading,exampleDictionary()).length);
+   if(!b)return null;const article=b.closest('.example-item'),p=article.querySelector('.example-lookup'),before=JSON.stringify(state.records);
+   b.click();const open=!p.hidden&&b.getAttribute('aria-pressed')==='true'&&p.querySelector('.example-lookup-entry')!==null;
+   p.querySelector('[data-example-close]').click();const closed=p.hidden&&b.getAttribute('aria-pressed')==='false';
+   const beforeRuby=document.querySelectorAll('.example-ja ruby').length;document.querySelector('[data-action="exampleFur"]').click();
+   const afterRuby=document.querySelectorAll('.example-ja ruby').length;
+   document.querySelector('[data-action="exampleFur"]').click();
+   return {open,closed,beforeRuby,afterRuby,unchanged:before===JSON.stringify(state.records),tokens:buttons.length};
+  })()`);
+  assert.ok(lookup&&lookup.open&&lookup.closed&&lookup.unchanged&&lookup.tokens>0,JSON.stringify(lookup));
+  assert.ok(lookup.beforeRuby>0&&lookup.afterRuby===0,JSON.stringify(lookup));
+  console.log('EXAMPLE_LOOKUP_BROWSER PASS '+JSON.stringify(lookup));
+
   await until(()=>ev('!!navigator.serviceWorker.controller'),'service worker active');
   await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   try{const previous=await ev('performance.timeOrigin');await call('Page.reload');await until(()=>ev('performance.timeOrigin!=='+previous),'new offline navigation');await checkFast('offline cached startup')}finally{await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})}
