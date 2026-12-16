@@ -46,6 +46,21 @@ async function main(){
    assert.equal(await ev("document.querySelector('#app-shell').getAttribute('aria-busy')"),'false');
    console.log('SPLASH_BROWSER PASS '+width+'x'+height);
   }
+  // Fast startup without a network gate: observe a genuinely visible frame before fade-out.
+  // Repeat with the installed service worker serving all data offline.
+  await call('Page.addScriptToEvaluateOnNewDocument',{source:`(()=>{window.__splashFrames=[];function sample(){const s=document.querySelector('#urara-splash'),b=s?.querySelector('.urara-splash-brand'),img=b?.querySelector('img');if(s&&b&&img&&!s.hidden){const opacity=Number(getComputedStyle(s).opacity)*Number(getComputedStyle(b).opacity);window.__splashFrames.push({opacity,loaded:img.complete&&img.naturalWidth>0,closing:s.classList.contains('is-ready')});}if(!s?.hidden)requestAnimationFrame(sample);}requestAnimationFrame(sample)})()`});
+  const fast='case8';await call('Emulation.setDeviceMetricsOverride',{width:412,height:915,deviceScaleFactor:1,mobile:true});
+  await call('Network.setCacheDisabled',{cacheDisabled:false});await call('Page.navigate',{url:origin+'/'+fast+'/'});
+  const checkFast=async label=>{
+   await until(()=>ev("document.querySelector('#urara-splash')?.hidden && !document.querySelector('#app-shell')?.inert && document.querySelector('#main')?.textContent.includes('한자 도감')"),label+' app ready');
+   const frames=await ev('window.__splashFrames');
+   assert.ok(frames.some(f=>f.loaded&&f.opacity>=.5&&!f.closing),JSON.stringify(frames));
+   console.log('SPLASH_BROWSER PASS '+label+' visible brand frame');
+  };
+  await checkFast('ungated startup');
+  await until(()=>ev('!!navigator.serviceWorker.controller'),'service worker active');
+  await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+  try{await call('Page.reload');await checkFast('offline cached startup')}finally{await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})}
   // Missing app.js must not spin forever; real DOM displays retry.
   const id='case9',g={fail:true};gates.set(id,g);await call('Page.navigate',{url:origin+'/'+id+'/'});await until(()=>g.requested&&g.release,'failure gate');g.release();
   await until(()=>ev("!document.querySelector('#urara-splash-error')?.hidden && document.querySelector('#urara-splash-dots')?.hidden"),'startup error UI');
