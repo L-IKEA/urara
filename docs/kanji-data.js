@@ -305,6 +305,13 @@ const URARA_KANJI = [
         "word": "六日",
         "reading": "むいか",
         "meaning": "6일"
+      },
+      {
+        "type": "k",
+        "key": "む",
+        "word": "六つ切り",
+        "reading": "むつぎり",
+        "meaning": "육절판 사진, 여섯 조각으로 자름"
       }
     ]
   },
@@ -2093,6 +2100,13 @@ const URARA_KANJI = [
         "word": "今",
         "reading": "いま",
         "meaning": "지금"
+      },
+      {
+        "type": "o",
+        "key": "きん",
+        "word": "今上",
+        "reading": "きんじょう",
+        "meaning": "현재 재위 중인 천황"
       }
     ]
   },
@@ -2644,6 +2658,13 @@ const URARA_KANJI = [
         "word": "南",
         "reading": "みなみ",
         "meaning": "남쪽"
+      },
+      {
+        "type": "o",
+        "key": "な",
+        "word": "南無",
+        "reading": "なむ",
+        "meaning": "귀의함(불교 용어)"
       }
     ]
   },
@@ -3234,6 +3255,20 @@ const URARA_KANJI = [
         "word": "明ける",
         "reading": "あける",
         "meaning": "날이 밝다"
+      },
+      {
+        "type": "o",
+        "key": "みょう",
+        "word": "光明",
+        "reading": "こうみょう",
+        "meaning": "밝은 빛, 희망"
+      },
+      {
+        "type": "k",
+        "key": "あき",
+        "word": "明らか",
+        "reading": "あきらか",
+        "meaning": "명백하다"
       }
     ]
   },
@@ -3319,6 +3354,13 @@ const URARA_KANJI = [
         "word": "夜",
         "reading": "よる",
         "meaning": "밤"
+      },
+      {
+        "type": "k",
+        "key": "よ",
+        "word": "夜中",
+        "reading": "よなか",
+        "meaning": "한밤중"
       }
     ]
   },
@@ -3815,6 +3857,13 @@ const URARA_KANJI = [
         "word": "遠い",
         "reading": "とおい",
         "meaning": "멀다"
+      },
+      {
+        "type": "o",
+        "key": "おん",
+        "word": "久遠",
+        "reading": "くおん",
+        "meaning": "영원, 아득한 옛날"
       }
     ]
   },
@@ -3847,6 +3896,20 @@ const URARA_KANJI = [
         "word": "強い",
         "reading": "つよい",
         "meaning": "강하다"
+      },
+      {
+        "type": "o",
+        "key": "ごう",
+        "word": "強引",
+        "reading": "ごういん",
+        "meaning": "강압적임, 억지로 밀어붙임"
+      },
+      {
+        "type": "k",
+        "key": "し",
+        "word": "強いる",
+        "reading": "しいる",
+        "meaning": "강요하다"
       }
     ]
   },
@@ -3945,6 +4008,20 @@ const URARA_KANJI = [
         "word": "音",
         "reading": "おと",
         "meaning": "소리"
+      },
+      {
+        "type": "o",
+        "key": "いん",
+        "word": "音信",
+        "reading": "いんしん",
+        "meaning": "소식, 연락"
+      },
+      {
+        "type": "k",
+        "key": "ね",
+        "word": "音色",
+        "reading": "ねいろ",
+        "meaning": "음색"
       }
     ]
   },
@@ -3983,6 +4060,13 @@ const URARA_KANJI = [
         "word": "速い",
         "reading": "はやい",
         "meaning": "빠르다"
+      },
+      {
+        "type": "k",
+        "key": "すみ",
+        "word": "速やか",
+        "reading": "すみやか",
+        "meaning": "신속하다"
       }
     ]
   },
@@ -4080,6 +4164,13 @@ const URARA_KANJI = [
         "word": "定める",
         "reading": "さだめる",
         "meaning": "정하다"
+      },
+      {
+        "type": "o",
+        "key": "じょう",
+        "word": "定規",
+        "reading": "じょうぎ",
+        "meaning": "자(측정 도구)"
       }
     ]
   },
@@ -4372,6 +4463,13 @@ const URARA_KANJI = [
         "word": "境",
         "reading": "さかい",
         "meaning": "경계"
+      },
+      {
+        "type": "o",
+        "key": "けい",
+        "word": "境内",
+        "reading": "けいだい",
+        "meaning": "신사나 사찰 경내"
       }
     ]
   },
@@ -4400,6 +4498,20 @@ const URARA_KANJI = [
         "word": "質問",
         "reading": "しつもん",
         "meaning": "질문"
+      },
+      {
+        "type": "o",
+        "key": "しち",
+        "word": "質屋",
+        "reading": "しちや",
+        "meaning": "전당포"
+      },
+      {
+        "type": "o",
+        "key": "ち",
+        "word": "人質",
+        "reading": "ひとじち",
+        "meaning": "인질"
       }
     ]
   },
@@ -4430,6 +4542,13 @@ const URARA_KANJI = [
         "word": "憂い",
         "reading": "うれい",
         "meaning": "근심"
+      },
+      {
+        "type": "k",
+        "key": "う",
+        "word": "憂き目",
+        "reading": "うきめ",
+        "meaning": "괴롭고 쓰라린 경험"
       }
     ]
   },
@@ -5096,6 +5215,13 @@ const URARA_KANJI = [
         "word": "事",
         "reading": "こと",
         "meaning": "일, 사항"
+      },
+      {
+        "type": "o",
+        "key": "ず",
+        "word": "好事家",
+        "reading": "こうずか",
+        "meaning": "특이한 취미나 사물에 관심이 많은 사람"
       }
     ]
   },
@@ -5480,6 +5606,13 @@ const URARA_KANJI = [
         "word": "回す",
         "reading": "まわす",
         "meaning": "돌리다"
+      },
+      {
+        "type": "o",
+        "key": "え",
+        "word": "回向",
+        "reading": "えこう",
+        "meaning": "공덕을 다른 이에게 돌림(불교)"
       }
     ]
   },
@@ -5746,6 +5879,20 @@ const URARA_KANJI = [
         "word": "代える",
         "reading": "かえる",
         "meaning": "대체하다"
+      },
+      {
+        "type": "k",
+        "key": "よ",
+        "word": "御代",
+        "reading": "みよ",
+        "meaning": "임금의 통치 시대"
+      },
+      {
+        "type": "k",
+        "key": "しろ",
+        "word": "代物",
+        "reading": "しろもの",
+        "meaning": "물건, 물품"
       }
     ]
   },
@@ -5882,6 +6029,13 @@ const URARA_KANJI = [
         "word": "通う",
         "reading": "かよう",
         "meaning": "다니다"
+      },
+      {
+        "type": "o",
+        "key": "つ",
+        "word": "通夜",
+        "reading": "つや",
+        "meaning": "장례 전날 밤의 추모 의식"
       }
     ]
   },
@@ -6044,6 +6198,13 @@ const URARA_KANJI = [
         "word": "御主人",
         "reading": "ごしゅじん",
         "meaning": "남편(상대방에 대한 존칭)"
+      },
+      {
+        "type": "o",
+        "key": "す",
+        "word": "坊主",
+        "reading": "ぼうず",
+        "meaning": "승려, 삭발한 사람"
       }
     ]
   },
@@ -6301,6 +6462,13 @@ const URARA_KANJI = [
         "word": "法度",
         "reading": "はっと",
         "meaning": "법도, 금지 규정"
+      },
+      {
+        "type": "o",
+        "key": "たく",
+        "word": "支度",
+        "reading": "したく",
+        "meaning": "준비, 채비"
       }
     ]
   },
@@ -6688,6 +6856,13 @@ const URARA_KANJI = [
         "word": "正す",
         "reading": "ただす",
         "meaning": "바로잡다"
+      },
+      {
+        "type": "k",
+        "key": "まさ",
+        "word": "正に",
+        "reading": "まさに",
+        "meaning": "바로, 틀림없이"
       }
     ]
   },
@@ -7008,6 +7183,13 @@ const URARA_KANJI = [
         "word": "重ねる",
         "reading": "かさねる",
         "meaning": "겹치다"
+      },
+      {
+        "type": "k",
+        "key": "え",
+        "word": "二重",
+        "reading": "ふたえ",
+        "meaning": "두 겹"
       }
     ]
   },
@@ -7191,6 +7373,13 @@ const URARA_KANJI = [
         "word": "集める",
         "reading": "あつめる",
         "meaning": "모으다"
+      },
+      {
+        "type": "k",
+        "key": "つど",
+        "word": "集う",
+        "reading": "つどう",
+        "meaning": "모이다"
       }
     ]
   },
@@ -8400,6 +8589,13 @@ const URARA_KANJI = [
         "word": "着せる",
         "reading": "きせる",
         "meaning": "입히다"
+      },
+      {
+        "type": "o",
+        "key": "じゃく",
+        "word": "執着",
+        "reading": "しゅうじゃく",
+        "meaning": "집착"
       }
     ]
   },
@@ -8487,6 +8683,13 @@ const URARA_KANJI = [
         "word": "病",
         "reading": "やまい",
         "meaning": "병"
+      },
+      {
+        "type": "o",
+        "key": "へい",
+        "word": "疾病",
+        "reading": "しっぺい",
+        "meaning": "질병"
       }
     ]
   },
@@ -8531,6 +8734,13 @@ const URARA_KANJI = [
         "word": "声色",
         "reading": "こわいろ",
         "meaning": "목소리의 빛깔, 말투"
+      },
+      {
+        "type": "o",
+        "key": "しょう",
+        "word": "大音声",
+        "reading": "だいおんじょう",
+        "meaning": "매우 큰 목소리"
       }
     ]
   },
@@ -8719,6 +8929,13 @@ const URARA_KANJI = [
         "word": "映す",
         "reading": "うつす",
         "meaning": "비추다"
+      },
+      {
+        "type": "k",
+        "key": "は",
+        "word": "映える",
+        "reading": "はえる",
+        "meaning": "돋보이다, 빛나다"
       }
     ]
   },
@@ -8918,6 +9135,27 @@ const URARA_KANJI = [
         "word": "頭",
         "reading": "あたま",
         "meaning": "머리"
+      },
+      {
+        "type": "o",
+        "key": "とう",
+        "word": "頭部",
+        "reading": "とうぶ",
+        "meaning": "머리 부분"
+      },
+      {
+        "type": "k",
+        "key": "かしら",
+        "word": "頭",
+        "reading": "かしら",
+        "meaning": "우두머리, 머리"
+      },
+      {
+        "type": "o",
+        "key": "と",
+        "word": "音頭",
+        "reading": "おんど",
+        "meaning": "선창, 노래나 춤의 장단"
       }
     ]
   },
@@ -9024,6 +9262,13 @@ const URARA_KANJI = [
         "word": "仕える",
         "reading": "つかえる",
         "meaning": "섬기다"
+      },
+      {
+        "type": "o",
+        "key": "じ",
+        "word": "給仕",
+        "reading": "きゅうじ",
+        "meaning": "음식 등을 차려 내는 일"
       }
     ]
   },
@@ -10965,6 +11210,13 @@ const URARA_KANJI = [
         "word": "弟",
         "reading": "おとうと",
         "meaning": "남동생"
+      },
+      {
+        "type": "o",
+        "key": "てい",
+        "word": "師弟",
+        "reading": "してい",
+        "meaning": "스승과 제자"
       }
     ]
   },
@@ -11357,6 +11609,13 @@ const URARA_KANJI = [
         "word": "摂政",
         "reading": "せっしょう",
         "meaning": "섭정"
+      },
+      {
+        "type": "k",
+        "key": "まつりごと",
+        "word": "政",
+        "reading": "まつりごと",
+        "meaning": "정치, 통치(문어적)"
       }
     ]
   },
@@ -11537,6 +11796,13 @@ const URARA_KANJI = [
         "word": "内",
         "reading": "うち",
         "meaning": "안, 내부"
+      },
+      {
+        "type": "o",
+        "key": "だい",
+        "word": "内裏",
+        "reading": "だいり",
+        "meaning": "천황의 거처(역사 용어)"
       }
     ]
   },
@@ -11688,6 +11954,13 @@ const URARA_KANJI = [
         "word": "関わる",
         "reading": "かかわる",
         "meaning": "관련되다"
+      },
+      {
+        "type": "k",
+        "key": "せき",
+        "word": "関所",
+        "reading": "せきしょ",
+        "meaning": "옛날의 통행 검문소"
       }
     ]
   },
@@ -11811,6 +12084,13 @@ const URARA_KANJI = [
         "word": "戦う",
         "reading": "たたかう",
         "meaning": "싸우다"
+      },
+      {
+        "type": "k",
+        "key": "いくさ",
+        "word": "戦",
+        "reading": "いくさ",
+        "meaning": "전쟁, 싸움"
       }
     ]
   },
@@ -12286,6 +12566,13 @@ const URARA_KANJI = [
         "word": "治す",
         "reading": "なおす",
         "meaning": "치료하다"
+      },
+      {
+        "type": "k",
+        "key": "おさ",
+        "word": "治める",
+        "reading": "おさめる",
+        "meaning": "다스리다"
       }
     ]
   },
@@ -12581,6 +12868,13 @@ const URARA_KANJI = [
         "word": "平ら",
         "reading": "たいら",
         "meaning": "평평함"
+      },
+      {
+        "type": "k",
+        "key": "ひら",
+        "word": "平仮名",
+        "reading": "ひらがな",
+        "meaning": "히라가나"
       }
     ]
   },
@@ -12711,6 +13005,13 @@ const URARA_KANJI = [
         "word": "数える",
         "reading": "かぞえる",
         "meaning": "세다"
+      },
+      {
+        "type": "o",
+        "key": "す",
+        "word": "人数",
+        "reading": "にんず",
+        "meaning": "사람 수(にんずう로도 읽음)"
       }
     ]
   },
@@ -12799,6 +13100,20 @@ const URARA_KANJI = [
         "word": "初恋",
         "reading": "はつこい",
         "meaning": "첫사랑"
+      },
+      {
+        "type": "k",
+        "key": "うい",
+        "word": "初陣",
+        "reading": "ういじん",
+        "meaning": "첫 출전, 첫 도전"
+      },
+      {
+        "type": "k",
+        "key": "そ",
+        "word": "書き初め",
+        "reading": "かきぞめ",
+        "meaning": "새해 첫 붓글씨"
       }
     ]
   },
@@ -13268,6 +13583,13 @@ const URARA_KANJI = [
         "word": "交わす",
         "reading": "かわす",
         "meaning": "주고받다"
+      },
+      {
+        "type": "k",
+        "key": "ま",
+        "word": "交じる",
+        "reading": "まじる",
+        "meaning": "섞이다"
       }
     ]
   },
@@ -13515,6 +13837,13 @@ const URARA_KANJI = [
         "word": "面影",
         "reading": "おもかげ",
         "meaning": "옛 모습, 기억 속 모습"
+      },
+      {
+        "type": "k",
+        "key": "おもて",
+        "word": "面",
+        "reading": "おもて",
+        "meaning": "겉면, 얼굴"
       }
     ]
   },
@@ -13602,6 +13931,13 @@ const URARA_KANJI = [
         "word": "反らす",
         "reading": "そらす",
         "meaning": "뒤로 젖히다"
+      },
+      {
+        "type": "o",
+        "key": "たん",
+        "word": "反物",
+        "reading": "たんもの",
+        "meaning": "기모노용 천"
       }
     ]
   },
@@ -13824,6 +14160,13 @@ const URARA_KANJI = [
         "word": "不在",
         "reading": "ふざい",
         "meaning": "부재"
+      },
+      {
+        "type": "k",
+        "key": "あ",
+        "word": "在る",
+        "reading": "ある",
+        "meaning": "존재하다"
       }
     ]
   },
@@ -14695,6 +15038,13 @@ const URARA_KANJI = [
         "word": "歳末",
         "reading": "さいまつ",
         "meaning": "연말"
+      },
+      {
+        "type": "o",
+        "key": "せい",
+        "word": "歳暮",
+        "reading": "せいぼ",
+        "meaning": "연말, 연말 선물"
       }
     ]
   },
@@ -15166,6 +15516,13 @@ const URARA_KANJI = [
         "word": "常に",
         "reading": "つねに",
         "meaning": "항상"
+      },
+      {
+        "type": "k",
+        "key": "とこ",
+        "word": "常夏",
+        "reading": "とこなつ",
+        "meaning": "늘 여름인 기후"
       }
     ]
   },
@@ -15475,6 +15832,13 @@ const URARA_KANJI = [
         "word": "割合",
         "reading": "わりあい",
         "meaning": "비율"
+      },
+      {
+        "type": "k",
+        "key": "さ",
+        "word": "割く",
+        "reading": "さく",
+        "meaning": "시간이나 인력 등을 할애하다"
       }
     ]
   },
@@ -15598,6 +15962,13 @@ const URARA_KANJI = [
         "word": "由来",
         "reading": "ゆらい",
         "meaning": "유래"
+      },
+      {
+        "type": "k",
+        "key": "よし",
+        "word": "由",
+        "reading": "よし",
+        "meaning": "까닭, 사연"
       }
     ]
   },
@@ -15836,6 +16207,20 @@ const URARA_KANJI = [
         "word": "石",
         "reading": "いし",
         "meaning": "돌"
+      },
+      {
+        "type": "o",
+        "key": "しゃく",
+        "word": "磁石",
+        "reading": "じしゃく",
+        "meaning": "자석"
+      },
+      {
+        "type": "o",
+        "key": "こく",
+        "word": "石高",
+        "reading": "こくだか",
+        "meaning": "쌀 생산량을 석 단위로 나타낸 수치"
       }
     ]
   },
@@ -15967,6 +16352,13 @@ const URARA_KANJI = [
         "word": "神主",
         "reading": "かんぬし",
         "meaning": "신사의 신관"
+      },
+      {
+        "type": "k",
+        "key": "こう",
+        "word": "神々しい",
+        "reading": "こうごうしい",
+        "meaning": "신성하다, 거룩하다"
       }
     ]
   },
@@ -16538,6 +16930,13 @@ const URARA_KANJI = [
         "word": "助かる",
         "reading": "たすかる",
         "meaning": "구조되다, 도움이 되다"
+      },
+      {
+        "type": "k",
+        "key": "すけ",
+        "word": "助太刀",
+        "reading": "すけだち",
+        "meaning": "싸움이나 일을 거드는 것"
       }
     ]
   },
@@ -17187,6 +17586,13 @@ const URARA_KANJI = [
         "word": "末",
         "reading": "すえ",
         "meaning": "끝"
+      },
+      {
+        "type": "o",
+        "key": "ばつ",
+        "word": "末子",
+        "reading": "ばっし",
+        "meaning": "막내 자녀"
       }
     ]
   },
@@ -17318,8 +17724,7 @@ const URARA_KANJI = [
     "korean": "아름다울 미",
     "meaning": "아름답다",
     "on": [
-      "び",
-      "み"
+      "び"
     ],
     "kun": [
       "うつく.しい"
@@ -18678,6 +19083,13 @@ const URARA_KANJI = [
         "word": "殺す",
         "reading": "ころす",
         "meaning": "죽이다"
+      },
+      {
+        "type": "o",
+        "key": "せつ",
+        "word": "殺生",
+        "reading": "せっしょう",
+        "meaning": "생명을 죽임"
       }
     ]
   },
@@ -19580,6 +19992,13 @@ const URARA_KANJI = [
         "word": "亡くなる",
         "reading": "なくなる",
         "meaning": "돌아가시다"
+      },
+      {
+        "type": "o",
+        "key": "もう",
+        "word": "亡者",
+        "reading": "もうじゃ",
+        "meaning": "죽은 사람, 망자"
       }
     ]
   },
@@ -20824,6 +21243,13 @@ const URARA_KANJI = [
         "word": "幸せ",
         "reading": "しあわせ",
         "meaning": "행복"
+      },
+      {
+        "type": "k",
+        "key": "さち",
+        "word": "幸",
+        "reading": "さち",
+        "meaning": "행복, 복"
       }
     ]
   },
@@ -21665,6 +22091,13 @@ const URARA_KANJI = [
         "word": "取り戻す",
         "reading": "とりもどす",
         "meaning": "되찾다"
+      },
+      {
+        "type": "o",
+        "key": "れい",
+        "word": "返戻",
+        "reading": "へんれい",
+        "meaning": "반환, 되돌려 보냄"
       }
     ]
   },
@@ -22176,6 +22609,13 @@ const URARA_KANJI = [
         "word": "遊ぶ",
         "reading": "あそぶ",
         "meaning": "놀다"
+      },
+      {
+        "type": "o",
+        "key": "ゆ",
+        "word": "遊山",
+        "reading": "ゆさん",
+        "meaning": "산이나 들로 놀러 감"
       }
     ]
   },
@@ -22406,6 +22846,13 @@ const URARA_KANJI = [
         "word": "折れる",
         "reading": "おれる",
         "meaning": "꺾이다"
+      },
+      {
+        "type": "k",
+        "key": "おり",
+        "word": "折",
+        "reading": "おり",
+        "meaning": "때, 기회"
       }
     ]
   },
@@ -22634,6 +23081,13 @@ const URARA_KANJI = [
         "word": "腰掛ける",
         "reading": "こしかける",
         "meaning": "걸터앉다"
+      },
+      {
+        "type": "k",
+        "key": "かかり",
+        "word": "掛かり",
+        "reading": "かかり",
+        "meaning": "비용, 경비"
       }
     ]
   },
@@ -26507,6 +26961,13 @@ const URARA_KANJI = [
         "word": "面接",
         "reading": "めんせつ",
         "meaning": "면접"
+      },
+      {
+        "type": "k",
+        "key": "つ",
+        "word": "接ぐ",
+        "reading": "つぐ",
+        "meaning": "이어 붙이다, 접붙이다"
       }
     ]
   },
@@ -27304,6 +27765,13 @@ const URARA_KANJI = [
         "word": "競う",
         "reading": "きそう",
         "meaning": "겨루다"
+      },
+      {
+        "type": "k",
+        "key": "せ",
+        "word": "競る",
+        "reading": "せる",
+        "meaning": "경쟁하다, 값을 다투다"
       }
     ]
   },
@@ -30317,6 +30785,13 @@ const URARA_KANJI = [
         "word": "倉庫",
         "reading": "そうこ",
         "meaning": "창고"
+      },
+      {
+        "type": "o",
+        "key": "く",
+        "word": "庫裏",
+        "reading": "くり",
+        "meaning": "절의 부엌이나 승려 거처"
       }
     ]
   },
@@ -30428,6 +30903,20 @@ const URARA_KANJI = [
         "word": "香る",
         "reading": "かおる",
         "meaning": "향기가 나다"
+      },
+      {
+        "type": "o",
+        "key": "きょう",
+        "word": "香車",
+        "reading": "きょうしゃ",
+        "meaning": "일본 장기의 말 이름"
+      },
+      {
+        "type": "k",
+        "key": "か",
+        "word": "香",
+        "reading": "か",
+        "meaning": "향기"
       }
     ]
   },
@@ -30456,6 +30945,13 @@ const URARA_KANJI = [
         "word": "坂道",
         "reading": "さかみち",
         "meaning": "비탈길"
+      },
+      {
+        "type": "o",
+        "key": "はん",
+        "word": "急坂",
+        "reading": "きゅうはん",
+        "meaning": "가파른 비탈"
       }
     ]
   },
@@ -30731,6 +31227,13 @@ const URARA_KANJI = [
         "word": "依存",
         "reading": "いぞん",
         "meaning": "의존"
+      },
+      {
+        "type": "o",
+        "key": "え",
+        "word": "依怙",
+        "reading": "えこ",
+        "meaning": "편파적으로 한쪽만 두둔함"
       }
     ]
   },
@@ -31074,6 +31577,13 @@ const URARA_KANJI = [
         "word": "板",
         "reading": "いた",
         "meaning": "판자"
+      },
+      {
+        "type": "o",
+        "key": "はん",
+        "word": "鉄板",
+        "reading": "てっぱん",
+        "meaning": "철판"
       }
     ]
   },
@@ -31692,6 +32202,13 @@ const URARA_KANJI = [
         "word": "旋律",
         "reading": "せんりつ",
         "meaning": "선율"
+      },
+      {
+        "type": "o",
+        "key": "りち",
+        "word": "律儀",
+        "reading": "りちぎ",
+        "meaning": "성실하고 의리를 지킴"
       }
     ]
   },
@@ -31728,6 +32245,13 @@ const URARA_KANJI = [
         "word": "贈り物",
         "reading": "おくりもの",
         "meaning": "선물"
+      },
+      {
+        "type": "o",
+        "key": "そう",
+        "word": "寄贈",
+        "reading": "きそう",
+        "meaning": "기증(きぞう로도 읽음)"
       }
     ]
   },
@@ -31855,6 +32379,13 @@ const URARA_KANJI = [
         "word": "群れ",
         "reading": "むれ",
         "meaning": "무리, 떼"
+      },
+      {
+        "type": "k",
+        "key": "むら",
+        "word": "群がる",
+        "reading": "むらがる",
+        "meaning": "떼 지어 모이다"
       }
     ]
   },
@@ -32954,6 +33485,13 @@ const URARA_KANJI = [
         "word": "砂",
         "reading": "すな",
         "meaning": "모래"
+      },
+      {
+        "type": "o",
+        "key": "しゃ",
+        "word": "土砂",
+        "reading": "どしゃ",
+        "meaning": "흙과 모래"
       }
     ]
   },
@@ -33413,6 +33951,20 @@ const URARA_KANJI = [
         "word": "殿",
         "reading": "との",
         "meaning": "영주, 주군"
+      },
+      {
+        "type": "k",
+        "key": "どの",
+        "word": "殿",
+        "reading": "どの",
+        "meaning": "공문서 등에서 이름 뒤에 붙이는 존칭"
+      },
+      {
+        "type": "o",
+        "key": "てん",
+        "word": "御殿",
+        "reading": "ごてん",
+        "meaning": "궁전, 큰 저택"
       }
     ]
   },
@@ -33749,6 +34301,13 @@ const URARA_KANJI = [
         "word": "黄色い",
         "reading": "きいろい",
         "meaning": "노랗다"
+      },
+      {
+        "type": "k",
+        "key": "こ",
+        "word": "黄金",
+        "reading": "こがね",
+        "meaning": "황금, 금"
       }
     ]
   },
@@ -34160,6 +34719,13 @@ const URARA_KANJI = [
         "word": "乳",
         "reading": "ちち",
         "meaning": "젖"
+      },
+      {
+        "type": "k",
+        "key": "ち",
+        "word": "乳房",
+        "reading": "ちぶさ",
+        "meaning": "유방"
       }
     ]
   },
@@ -34211,6 +34777,13 @@ const URARA_KANJI = [
         "word": "恋しい",
         "reading": "こいしい",
         "meaning": "그립다"
+      },
+      {
+        "type": "k",
+        "key": "こ",
+        "word": "恋い慕う",
+        "reading": "こいしたう",
+        "meaning": "사랑하며 그리워하다"
       }
     ]
   },
@@ -34255,6 +34828,13 @@ const URARA_KANJI = [
         "word": "紅",
         "reading": "くれない",
         "meaning": "진홍색"
+      },
+      {
+        "type": "o",
+        "key": "く",
+        "word": "紅蓮",
+        "reading": "ぐれん",
+        "meaning": "붉은 연꽃"
       }
     ]
   },
@@ -35323,6 +35903,13 @@ const URARA_KANJI = [
         "word": "乾かす",
         "reading": "かわかす",
         "meaning": "말리다"
+      },
+      {
+        "type": "o",
+        "key": "けん",
+        "word": "乾坤",
+        "reading": "けんこん",
+        "meaning": "하늘과 땅, 천지"
       }
     ]
   },
