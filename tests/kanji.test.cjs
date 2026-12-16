@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');const docs=path.join(__dirname,'../docs'),read=f=>fs.readFileSync(path.join(docs,f),'utf8');
-function boot(){const nodes=new Map(),handlers={},storage=new Map(),spoken=[];const node=k=>{if(!nodes.has(k))nodes.set(k,{innerHTML:'',hidden:true,style:{},scrollIntoView:()=>{}});return nodes.get(k)};
+function boot(saved={}){const nodes=new Map(),handlers={},storage=new Map(Object.entries(saved)),spoken=[];const node=k=>{if(!nodes.has(k))nodes.set(k,{innerHTML:'',hidden:true,style:{},scrollIntoView:()=>{}});return nodes.get(k)};
 const speechSynthesis={getVoices:()=>[{lang:'ja-JP'}],cancel:()=>{},speak:u=>spoken.push(u.text)};const ctx=vm.createContext({document:{querySelector:node,querySelectorAll:()=>[],addEventListener:(n,f)=>handlers[n]=f},window:{addEventListener:()=>{},speechSynthesis},speechSynthesis,SpeechSynthesisUtterance:function(t){this.text=t},navigator:{},location:{protocol:'file:'},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},setTimeout:()=>0,clearTimeout:()=>{},confirm:()=>true});for(const f of [...read('index.html').matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]))vm.runInContext(read(f),ctx,{filename:f});const run=s=>vm.runInContext(s,ctx),value=s=>JSON.parse(run('JSON.stringify('+s+')'));return{run,value,nodes,handlers,storage,spoken};}
 test('kanji starter data: unique characters, valid reading groups and example references',()=>{const {value}=boot();const data=value('URARA_KANJI');assert.equal(data.length,994);assert.equal(new Set(data.map(k=>k.char)).size,994);assert.equal(data.reduce((n,k)=>n+k.examples.length,0),3557);for(const k of data){assert.ok(/^\p{Script=Han}$/u.test(k.char));assert.ok(['N5','N4','N3','N2','N1'].includes(k.level));assert.ok(/[가-힣]/.test(k.korean)&&/[가-힣]/.test(k.meaning));assert.ok(k.on.length+k.kun.length>0);for(const e of k.examples){assert.ok(e.word.includes(k.char));assert.ok((e.type==='o'?k.on:k.kun.map(r=>r.split('.')[0])).includes(e.key));assert.ok(/[ぁ-ゖァ-ヺ]/.test(e.reading)&&/[가-힣]/.test(e.meaning));}}});
 test('catalog filters by level and searches Korean and normalized kana without changing records',()=>{const {run,value,nodes,handlers}=boot();assert.ok(nodes.get('#main').innerHTML.includes('한자 도감'));run("kanjiAction({dataset:{kanjiAction:'catalog'}})");assert.ok(nodes.get('#main').innerHTML.includes('한자 집중 학습'));run("kanjiAction({dataset:{kanjiAction:'level',kanjiLevel:'N4'}})");assert.equal(run('kanjiFilter().length'),181);handlers.input({target:{id:'kanjiSearch',value:'早'}});assert.ok(value('kanjiFilter().map(k=>k.char)').includes('早'));assert.ok(value('kanjiFilter()').every(k=>k.level==='N4'));handlers.input({target:{id:'kanjiSearch',value:'ソウ'}});assert.ok(value('kanjiFilter().map(k=>k.char)').includes('早'));assert.equal(run('Object.keys(state.records).length'),0);});
@@ -136,4 +136,32 @@ test('offline: install caches current kanji assets, activate removes only old Ur
  for(const a of ['kanji-data.js','kanji-study.js','kanji-study.css','app.js','index.html'])assert.equal((await request(root+a)).asset,'./'+a);
  assert.equal(networkCalls,0);assert.equal((await request(root+'unknown','navigate')).asset,'./index.html');assert.equal((await request(root+'missing.js')).error,true);
  assert.equal(await request('https://other.test/script.js'),undefined);
+});
+
+test('release: every linked original sentence has Korean text, including kanji catalog connections',()=>{
+ const {run,value,nodes}=boot();
+ const info=value(`(()=>{const ids=new Set();let count=0,missing=0,changed=0;for(const [id,rows] of Object.entries(URARA_EXAMPLES)){const translated=examplesFor({id});for(let i=0;i<rows.length;i++){const e=rows[i],t=translated[i];ids.add(e.id);count++;if(!t.ko||!/[가-힣]/.test(t.ko))missing++;if(t.id!==e.id||t.ja!==e.ja||t.en!==e.en||t.f!==e.f)changed++;}}return {unique:ids.size,count,missing,changed}})()`);
+ assert.deepEqual(info,{unique:12613,count:13715,missing:0,changed:0});
+ for(const english of [false,true]){
+  run('state.english='+english);
+  const linked=value(`(()=>{const by=new Map();for(const k of URARA_KANJI){for(const row of kanjiWordLinks(k).curated){if(row.card)by.set(row.card.id,{char:k.char,card:row.card});}}return [...by.values()].filter(x=>examplesFor(x.card).length).map(x=>({char:x.char,id:x.card.id,level:x.card.level}))})()`);
+  assert.ok(linked.length>0);
+  const selected=linked.find(x=>x.level===(english?'N1':'N2'));
+  assert.ok(selected);
+  run("kanjiAction({dataset:{kanjiAction:'detail',kanjiChar:"+JSON.stringify(selected.char)+"}});kanjiAction({dataset:{kanjiAction:'example',kanjiId:"+JSON.stringify(selected.id)+"}})");
+  const html=nodes.get('#main').innerHTML;
+  assert.ok(html.includes('한국어 번역 초안'));
+  const row=value('examplesFor(kanjiExampleCard(kanjiWordId,kanjiSelected))[0]');
+  assert.ok(row.ko&&/[가-힣]/.test(row.ko));
+  assert.ok(html.includes(run('esc('+JSON.stringify(row.ko)+')')));
+ }
+});
+test('release: existing saved learning progress survives kanji browsing and saving',()=>{
+ const saved={version:1,goal:30,level:'N2',fur:true,english:true,ttsRate:.65,exampleFur:false,exampleMeaning:true,records:{'openjlpt-77ff01a624|kanji':{due:123,interval:3,count:4,good:3,last:100}},daily:{'2026-01-01':4},custom:[{id:'custom-release-check',level:'N2',word:'早検証ZZ',reading:'はやけんしょう',meaning:'검증용'}]};
+ const {run,value,storage}=boot({'urara-v1':JSON.stringify(saved)});
+ assert.deepEqual(value('state'),saved);
+ run("kanjiAction({dataset:{kanjiAction:'catalog'}});kanjiAction({dataset:{kanjiAction:'detail',kanjiChar:'早'}});kanjiAction({dataset:{kanjiAction:'reading'}})");
+ assert.ok(run("kanjiWordLinks(kanjiByChar.get('早')).extra.some(w=>w.id==='custom-release-check')"));
+ assert.deepEqual(value('state'),saved);
+ assert.equal(run('save()'),true);assert.deepEqual(JSON.parse(storage.get('urara-v1')),saved);
 });

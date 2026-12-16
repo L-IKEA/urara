@@ -1,4 +1,4 @@
-# Urara v0.3.8-alpha.119
+# Urara v0.3.8-alpha.120
 
 개인용 한국어 일본어 학습 앱. 프레임워크나 외부 서버 없이 실행 가능한 PWA 소스입니다.
 
@@ -16,7 +16,8 @@
 - 후리가나 토글, 일본어 TTS (브라우저/OS 일본어 음성 필요; 오프라인 보장 없음).
 - 단순 간격 반복: 모름 10분, 애매함 최소 0.5일/기존 간격 1.2배, 앎 최소 1일/2.5배, 최대 365일. FSRS는 미구현.
 - 일일 목표, 최근 7일 통계, 검색 및 50개 단위 페이지, TSV 단어 추가, JSON 백업/복원.
-- 예문 상세 화면 및 정답 공개 후 예문 표시, 후리가나, 영어 해석, 일부 한국어 번역, 문장 TTS. 한자 획순, 문법·독해·청해 모의고사 미구현.
+- 한자 도감 994자(선정 N5~N2 목록 및 N1 초기 4자), 음독·훈독별 활용 관계 3,557개, 한국어·가나 검색, 48자 단위 페이지, 기존 예문 및 TTS 연결. 한자별 별도 복습 기능은 미구현.
+- 예문 상세 화면 및 정답 공개 후 예문 표시, 후리가나, 영어 해석, 고유 예문 12,613개 전체의 한국어 번역 초안, 문장 TTS. 한자 획순, 문법·독해·청해 모의고사 미구현.
 
 ## APK 전환 준비
 
@@ -209,3 +210,9 @@ Settings → Pages → Deploy from a branch → main /docs → Save. 예상 주�
 - `node scripts/examples-ko.cjs status` shows global and level coverage. `node scripts/examples-ko.cjs queue 100` lists the next untranslated IDs, in level order and deduplicated across levels.
 - Translate from the Japanese original. Prepare a JSON array of `{"id":123,"ko":"한국어 문장","note":"Optional review note"}` entries in queue order (up to 100), run `node scripts/examples-ko.cjs apply batch.json`, and run `npm test`. The script updates the overlay, coverage and cache version. Existing source text and earlier translations are left intact.
 - Structural checks do not certify translation quality. The draft review notes are in `data/examples-ko-review.json`.
+
+## v0.3.8-alpha.120 — 한자 도감 통합 테스트 버전
+- 고유 예문 12,613개, 연결 예문 13,715개 모두 한국어 번역 초안 제공. 기존 문장 ID 및 학습 저장 형식 유지.
+- 한자 994자 및 활용 관계 3,557개, 검색/어휘 인덱스와 페이지 분할 적용. N5~N2 선정 학습 목록 등록 완료(공식 시험 범위 보장 아님).
+- N1 영어 보충 어휘 2,953개는 선택 항목으로 유지. 한자별 복습, 전문 언어 검수, 실제 스마트폰 및 APK 테스트는 미완료.
+- 업데이트 전에 설정에서 JSON 백업 내보내기를 권장. 기존 PWA를 삭제하거나 사이트 데이터를 지우지 않고 같은 주소에서 업데이트. 오프라인 TTS는 기기 음성팩에 따라 다름.
