@@ -1,0 +1,55 @@
+name: Urara staged context import audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/example-context-import.cjs'
+      - 'data/context-import-exclusions.json'
+      - '.github/workflows/context-import-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: context-campaign-v1
+          path: inputs
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 87919d7984ac40ef7057888506170b743ae7242f
+          path: results
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate completed campaign and stage compact data
+        shell: bash
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ -f app/data/context-import-exclusions.json ]; then extra+=(app/data/context-import-exclusions.json); fi
+          node app/scripts/example-context-import.cjs inputs/data/context-campaign results/data/context-results "$RUNNER_TEMP/context-import" "${extra[@]}"
+      - name: Verify staged data with existing full-corpus attachment tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/context-import/example-context.js" app/docs/example-context.js
+          cd app
+          node --test tests/example-lookup.test.cjs
+          node scripts/example-boundary-eval.cjs
+          node scripts/example-context-eval.cjs
+          node scripts/splash-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: context-import-staged
+          path: ${{ runner.temp }}/context-import/
+          retention-days: 30
