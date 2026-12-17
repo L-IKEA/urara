@@ -1,0 +1,68 @@
+name: Urara frozen context campaign
+on:
+  pull_request:
+    paths:
+      - 'scripts/example-context-campaign.cjs'
+      - 'tests/example-context-campaign.test.cjs'
+      - '.github/workflows/context-campaign.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/example-context-campaign.cjs'
+      - '.github/workflows/context-campaign.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: context-campaign-v1-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/example-context-campaign.test.cjs
+      - run: node scripts/example-context-campaign.cjs generate "$RUNNER_TEMP/context-campaign"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: context-campaign-v1
+          path: ${{ runner.temp }}/context-campaign/
+          retention-days: 30
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: context-campaign-v1
+          path: ${{ runner.temp }}/context-campaign
+      - name: Publish immutable input branch once (never main)
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=context-campaign-v1
+          if git ls-remote --exit-code --heads origin "refs/heads/$target" >/dev/null; then
+            git fetch origin "$target"
+            git show "FETCH_HEAD:data/context-campaign/manifest.json" > "$RUNNER_TEMP/existing-manifest.json"
+            cmp "$RUNNER_TEMP/existing-manifest.json" "$RUNNER_TEMP/context-campaign/manifest.json"
+            echo "Campaign already published; not overwriting"
+            exit 0
+          fi
+          mkdir -p data/context-campaign
+          cp -a "$RUNNER_TEMP/context-campaign/." data/context-campaign/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/context-campaign/
+          git commit -m "Freeze context campaign v1 inputs"
+          git push origin "HEAD:refs/heads/$target"
