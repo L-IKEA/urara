@@ -52,7 +52,7 @@ function make(e,tokenizer){
    const linkedForm=lexicalStart&&chain&&matches.some(m=>m.form&&m.form!=='연용형');
    // Conservative explicit lexical repair for common interrogative forms split
    // by the analyzer. Do not concatenate arbitrary kana based only on a gloss.
-   const commonRepair=['いつ','だれ','どこ','なぜ','どういう','まもなく','さらに','まぬけ','がっかり'].includes(surface)&&matches.some(m=>!m.form)&&!a.exampleCandidates(get(first.start,first.end).surface,get(first.start,first.end).reading,idx).length;
+   const commonRepair=['いつ','だれ','どこ','なぜ','どういう','まもなく','さらに','まぬけ','がっかり'].includes(surface)&&matches.some(m=>!m.form)&&(!a.exampleCandidates(get(first.start,first.end).surface,get(first.start,first.end).reading,idx).some(m=>!m.form)||(surface==='いつ'&&first.start===0));
    if(commonRepair||linkedForm||pronPlural||grammar||((['動詞','形容詞'].includes(pos)||suru)&&continuation&&matches.some(m=>m.form&&m.form!=='연용형'))||((['動詞','形容詞'].includes(pos)||suru)&&matches.some(m=>m.form&&m.form!=='연용형')&&next.parts.every(t=>t.pos==='助動詞'||t.pos_detail_1==='非自立'||['て','で','なさい','ください','下さい'].includes(t.surface_form)))){end=next.end;best=j;}
    // Stop at independent clause / particle boundary unless this exact grammar is recognized.
    if(!continuation&&!suru&&!pronPlural&&!grammar&&!linkedForm&&!commonRepair&&!(j===i+1&&['助詞','助動詞'].includes(pos)&&next.parts.every(t=>['助詞','助動詞','動詞'].includes(t.pos))))break;
