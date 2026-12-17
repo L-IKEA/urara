@@ -1,0 +1,2911 @@
+{
+  "schema": 1,
+  "level": "N5",
+  "tier": "priority",
+  "sentences": [
+    {
+      "id": 79751,
+      "key": "1w11pnr",
+      "levels": [
+        "N5",
+        "N1"
+      ],
+      "primary": "N5",
+      "ja": "夜にスタジオでは電気をつけない。",
+      "furigana": "{夜|よる}にスタジオでは{電気|でんき}をつけない。",
+      "ko": "밤에는 스튜디오에서 불을 켜지 않는다.",
+      "en": "I don't switch on the light in my studio at night.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "夜",
+          "reading": "よる",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "スタジオ",
+          "reading": "スタジオ",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "で",
+          "reading": "で",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "電気",
+          "reading": "でんき",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "つけない",
+          "reading": "つけない",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 6,
+          "surface": "スタジオ",
+          "reading": "スタジオ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "スタジオ",
+              "reading": "スタジオ",
+              "meaning": "studio",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 11,
+          "end": 15,
+          "surface": "つけない",
+          "reading": "つけない",
+          "route": "annotate",
+          "score": 12,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "つける",
+              "reading": "つける",
+              "meaning": "켜다, 붙이다",
+              "lang": "ko",
+              "form": "부정형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "붙다, 달리다",
+              "lang": "ko",
+              "form": "가능 부정형",
+              "pos": "v5k"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "자리나 직책에 들다",
+              "lang": "ko",
+              "form": "가능 부정형",
+              "pos": "v5k"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 124844,
+      "key": "m6nt4i",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "電気をつけていただけませんか。",
+      "furigana": "{電気|でんき}をつけていただけませんか。",
+      "ko": "불을 켜 주시겠어요?",
+      "en": "Would you be so kind as to turn the light on?",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "電気",
+          "reading": "でんき",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "つけていた",
+          "reading": "つけていた",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "だけ",
+          "reading": "だけ",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "ませんか",
+          "reading": "ませんか",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 3,
+          "end": 8,
+          "surface": "つけていた",
+          "reading": "つけていた",
+          "route": "annotate",
+          "score": 12,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "つける",
+              "reading": "つける",
+              "meaning": "켜다, 붙이다",
+              "lang": "ko",
+              "form": "과거 진행·상태형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "붙다, 달리다",
+              "lang": "ko",
+              "form": "가능형 · 과거 진행형",
+              "pos": "v5k"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "자리나 직책에 들다",
+              "lang": "ko",
+              "form": "가능형 · 과거 진행형",
+              "pos": "v5k"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 127211,
+      "key": "1xm6j9g",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "男はライターでたばこに火をつけた。",
+      "furigana": "{男|おとこ}はライターでたばこに{火|ひ}をつけた。",
+      "ko": "남자는 라이터로 담배에 불을 붙였다.",
+      "en": "The man lit a cigarette with a lighter.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "男",
+          "reading": "おとこ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "ライター",
+          "reading": "ライター",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "で",
+          "reading": "で",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "たばこ",
+          "reading": "たばこ",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "火",
+          "reading": "ひ",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "つけた",
+          "reading": "つけた",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 13,
+          "end": 16,
+          "surface": "つけた",
+          "reading": "つけた",
+          "route": "annotate",
+          "score": 12,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "つける",
+              "reading": "つける",
+              "meaning": "켜다, 붙이다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "붙다, 달리다",
+              "lang": "ko",
+              "form": "가능 과거형",
+              "pos": "v5k"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "자리나 직책에 들다",
+              "lang": "ko",
+              "form": "가능 과거형",
+              "pos": "v5k"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 157236,
+      "key": "1ll9yyv",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "私は古いストーブに１０ドルの値をつけた。",
+      "furigana": "{私|わたし}は{古|ふる}いストーブに１０ドルの{値|あたい}をつけた。",
+      "ko": "나는 낡은 난로에 10달러를 제시했다.",
+      "en": "I bid ten dollars for the old stove.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "私",
+          "reading": "わたし",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "古い",
+          "reading": "ふるい",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "ストーブ",
+          "reading": "ストーブ",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "１",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "０",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "ドル",
+          "reading": "ドル",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "値",
+          "reading": "あたい",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "つけた",
+          "reading": "つけた",
+          "word": true
+        },
+        {
+          "start": 19,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 14,
+          "end": 15,
+          "surface": "値",
+          "reading": "あたい",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "値",
+              "reading": "あたい",
+              "meaning": "value; price; cost; worth; merit",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 16,
+          "end": 19,
+          "surface": "つけた",
+          "reading": "つけた",
+          "route": "annotate",
+          "score": 12,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "つける",
+              "reading": "つける",
+              "meaning": "켜다, 붙이다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "붙다, 달리다",
+              "lang": "ko",
+              "form": "가능 과거형",
+              "pos": "v5k"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "자리나 직책에 들다",
+              "lang": "ko",
+              "form": "가능 과거형",
+              "pos": "v5k"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 176362,
+      "key": "qluigx",
+      "levels": [
+        "N5",
+        "N2"
+      ],
+      "primary": "N5",
+      "ja": "警官はその男をつけた。",
+      "furigana": "{警官|けいかん}はその{男|おとこ}をつけた。",
+      "ko": "경찰관은 그 남자의 뒤를 밟았다.",
+      "en": "The policeman followed him.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "警官",
+          "reading": "けいかん",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "その",
+          "reading": "その",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "男",
+          "reading": "おとこ",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "つけた",
+          "reading": "つけた",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 7,
+          "end": 10,
+          "surface": "つけた",
+          "reading": "つけた",
+          "route": "annotate",
+          "score": 12,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "つける",
+              "reading": "つける",
+              "meaning": "켜다, 붙이다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "붙다, 달리다",
+              "lang": "ko",
+              "form": "가능 과거형",
+              "pos": "v5k"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "자리나 직책에 들다",
+              "lang": "ko",
+              "form": "가능 과거형",
+              "pos": "v5k"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 192073,
+      "key": "13pdecy",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "ワイシャツにボタンをつけて。",
+      "furigana": "",
+      "ko": "와이셔츠에 단추를 달아 줘.",
+      "en": "Would you sew a button on my shirt?",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "ワイシャツ",
+          "reading": "ワイシャツ",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "ボタン",
+          "reading": "ボタン",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "つけて",
+          "reading": "つけて",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 10,
+          "end": 13,
+          "surface": "つけて",
+          "reading": "つけて",
+          "route": "annotate",
+          "score": 12,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "つける",
+              "reading": "つける",
+              "meaning": "켜다, 붙이다",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "붙다, 달리다",
+              "lang": "ko",
+              "form": "가능형 · 연결형",
+              "pos": "v5k"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "자리나 직책에 들다",
+              "lang": "ko",
+              "form": "가능형 · 연결형",
+              "pos": "v5k"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 192597,
+      "key": "x0do5t",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "ラジオをつけてもかまいませんか。",
+      "furigana": "",
+      "ko": "라디오를 켜도 괜찮을까요?",
+      "en": "Do you mind if I turn on the radio?",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "ラジオ",
+          "reading": "ラジオ",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "つけて",
+          "reading": "つけて",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "も",
+          "reading": "も",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "かまいません",
+          "reading": "かまいません",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "か",
+          "reading": "か",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 7,
+          "surface": "つけて",
+          "reading": "つけて",
+          "route": "annotate",
+          "score": 12,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "つける",
+              "reading": "つける",
+              "meaning": "켜다, 붙이다",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "붙다, 달리다",
+              "lang": "ko",
+              "form": "가능형 · 연결형",
+              "pos": "v5k"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "자리나 직책에 들다",
+              "lang": "ko",
+              "form": "가능형 · 연결형",
+              "pos": "v5k"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 201970,
+      "key": "1p42n2v",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "テレビをつけて。",
+      "furigana": "",
+      "ko": "텔레비전 좀 켜 줘.",
+      "en": "Please turn on the television.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "テレビ",
+          "reading": "テレビ",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "つけて",
+          "reading": "つけて",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 7,
+          "surface": "つけて",
+          "reading": "つけて",
+          "route": "annotate",
+          "score": 12,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "つける",
+              "reading": "つける",
+              "meaning": "켜다, 붙이다",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "붙다, 달리다",
+              "lang": "ko",
+              "form": "가능형 · 연결형",
+              "pos": "v5k"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "자리나 직책에 들다",
+              "lang": "ko",
+              "form": "가능형 · 연결형",
+              "pos": "v5k"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 219109,
+      "key": "m2bhpy",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "コピーするページに付箋をつけておいてください。",
+      "furigana": "コピーするページに{付箋|ふせん}をつけておいてください。",
+      "ko": "복사할 페이지에 포스트잇을 붙여 두세요.",
+      "en": "Put a tag on the pages you want copied.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "コピー",
+          "reading": "コピー",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "する",
+          "reading": "する",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "ページ",
+          "reading": "ページ",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "付箋",
+          "reading": "ふせん",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "つけて",
+          "reading": "つけて",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "おいてください",
+          "reading": "おいてください",
+          "word": true
+        },
+        {
+          "start": 22,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 3,
+          "end": 5,
+          "surface": "する",
+          "reading": "する",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        },
+        {
+          "start": 12,
+          "end": 15,
+          "surface": "つけて",
+          "reading": "つけて",
+          "route": "annotate",
+          "score": 12,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "つける",
+              "reading": "つける",
+              "meaning": "켜다, 붙이다",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "붙다, 달리다",
+              "lang": "ko",
+              "form": "가능형 · 연결형",
+              "pos": "v5k"
+            },
+            {
+              "base": "つく",
+              "reading": "つく",
+              "meaning": "자리나 직책에 들다",
+              "lang": "ko",
+              "form": "가능형 · 연결형",
+              "pos": "v5k"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 81634,
+      "key": "mfyseu",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "本をさかさまに入れないで下さい。",
+      "furigana": "{本|ほん}をさかさまに{入|い}れないで{下|くだ}さい。",
+      "ko": "책을 거꾸로 넣지 마세요.",
+      "en": "Don't put the books in the shelf upside down.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "本",
+          "reading": "ほん",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "さ",
+          "reading": "さ",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "か",
+          "reading": "か",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "さま",
+          "reading": "さま",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "入れないで",
+          "reading": "いれないで",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "下さい",
+          "reading": "ください",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 7,
+          "end": 12,
+          "surface": "入れないで",
+          "reading": "いれないで",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "入れる",
+              "reading": "いれる",
+              "meaning": "넣다",
+              "lang": "ko",
+              "form": "부정 연결형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "入る",
+              "reading": "いる",
+              "meaning": "to get in; to go in; to come in; to flow into; to set; to set in",
+              "lang": "en",
+              "form": "가능형 · 부정 연결형",
+              "pos": "v5r; vi"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 83212,
+      "key": "je34z6",
+      "levels": [
+        "N5",
+        "N3"
+      ],
+      "primary": "N5",
+      "ja": "歩きながら本を読んではいけない。",
+      "furigana": "{歩|ある}きながら{本|ほん}を{読|よ}んではいけない。",
+      "ko": "걸으면서 책을 읽으면 안 된다.",
+      "en": "Do not read while walking.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "歩き",
+          "reading": "あるき",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "ながら",
+          "reading": "ながら",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "本",
+          "reading": "ほん",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "読んで",
+          "reading": "よんで",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "いけない",
+          "reading": "いけない",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 11,
+          "end": 15,
+          "surface": "いけない",
+          "reading": "いけない",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "いけない",
+              "reading": "いけない",
+              "meaning": "안 된다",
+              "lang": "ko",
+              "form": "",
+              "pos": "exp; adj-i"
+            },
+            {
+              "base": "いく",
+              "reading": "いく",
+              "meaning": "가다",
+              "lang": "ko",
+              "form": "가능 부정형",
+              "pos": "v5k-s"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 84793,
+      "key": "gpx4gv",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "父は、アメリカへ行ってしまった。",
+      "furigana": "",
+      "ko": "아버지는 미국으로 가 버리셨다.",
+      "en": "My father has gone to America.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "父",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "、",
+          "reading": "",
+          "word": false
+        },
+        {
+          "start": 3,
+          "surface": "アメリカ",
+          "reading": "アメリカ",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "へ",
+          "reading": "へ",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "行ってしまった",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 8,
+          "end": 15,
+          "surface": "行ってしまった",
+          "reading": "",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "行く",
+              "reading": "いく",
+              "meaning": "가다",
+              "lang": "ko",
+              "form": "완료 과거형",
+              "pos": "v5k-s; vi"
+            },
+            {
+              "base": "行う",
+              "reading": "おこなう",
+              "meaning": "실행하다",
+              "lang": "ko",
+              "form": "완료 과거형",
+              "pos": "v5u; vt"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 111040,
+      "key": "l3xdf5",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "彼はふろに水を入れた。",
+      "furigana": "{彼|かれ}はふろに{水|みず}を{入|い}れた。",
+      "ko": "그는 욕조에 물을 넣었다.",
+      "en": "He ran water into the bathtub.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "ふろ",
+          "reading": "ふろ",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "水",
+          "reading": "みず",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "入れた",
+          "reading": "いれた",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 7,
+          "end": 10,
+          "surface": "入れた",
+          "reading": "いれた",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "入れる",
+              "reading": "いれる",
+              "meaning": "넣다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "入る",
+              "reading": "いる",
+              "meaning": "to get in; to go in; to come in; to flow into; to set; to set in",
+              "lang": "en",
+              "form": "가능 과거형",
+              "pos": "v5r; vi"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 142280,
+      "key": "1200pzz",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "赤インクで書いてはいけない。",
+      "furigana": "{赤|あか}インクで{書|か}いてはいけない。",
+      "ko": "빨간 잉크로 쓰면 안 된다.",
+      "en": "Don't write in red ink.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "赤",
+          "reading": "あか",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "インク",
+          "reading": "インク",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "で",
+          "reading": "で",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "書いて",
+          "reading": "かいて",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "いけない",
+          "reading": "いけない",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 9,
+          "end": 13,
+          "surface": "いけない",
+          "reading": "いけない",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "いけない",
+              "reading": "いけない",
+              "meaning": "안 된다",
+              "lang": "ko",
+              "form": "",
+              "pos": "exp; adj-i"
+            },
+            {
+              "base": "いく",
+              "reading": "いく",
+              "meaning": "가다",
+              "lang": "ko",
+              "form": "가능 부정형",
+              "pos": "v5k-s"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 188135,
+      "key": "1k0far7",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "何かおなかに入れてから出かけなさい。",
+      "furigana": "",
+      "ko": "뭐라도 좀 먹고 나가렴.",
+      "en": "You should put something in your stomach before you go.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "何",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "か",
+          "reading": "か",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "おなか",
+          "reading": "おなか",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "入れて",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "から",
+          "reading": "から",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "出かけなさい",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 17,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 0,
+          "end": 1,
+          "surface": "何",
+          "reading": "",
+          "route": "annotate",
+          "score": 4,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas"
+          ],
+          "candidates": [
+            {
+              "base": "何",
+              "reading": "なん",
+              "meaning": "무엇",
+              "lang": "ko",
+              "form": "",
+              "pos": "pn"
+            },
+            {
+              "base": "何",
+              "reading": "なに",
+              "meaning": "무엇",
+              "lang": "ko",
+              "form": "",
+              "pos": "pn"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 6,
+          "end": 9,
+          "surface": "入れて",
+          "reading": "",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "入れる",
+              "reading": "いれる",
+              "meaning": "넣다",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "入る",
+              "reading": "はいる",
+              "meaning": "들어가다",
+              "lang": "ko",
+              "form": "가능형 · 연결형",
+              "pos": "v5r; vi"
+            },
+            {
+              "base": "入る",
+              "reading": "いる",
+              "meaning": "to get in; to go in; to come in; to flow into; to set; to set in",
+              "lang": "en",
+              "form": "가능형 · 연결형",
+              "pos": "v5r; vi"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 197814,
+      "key": "1bwq2uu",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "はるばる来てくれてありがとう。",
+      "furigana": "はるばる{来|き}てくれてありがとう。",
+      "ko": "먼 곳까지 와 줘서 고마워.",
+      "en": "It was nice of you to come all the way.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "はるばる",
+          "reading": "はるばる",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "来てくれて",
+          "reading": "きてくれて",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "ありがとう",
+          "reading": "ありがとう",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 9,
+          "surface": "来てくれて",
+          "reading": "きてくれて",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "来る",
+              "reading": "くる",
+              "meaning": "오다",
+              "lang": "ko",
+              "form": "수혜 연결형",
+              "pos": "vk; vi"
+            },
+            {
+              "base": "来る",
+              "reading": "きたる",
+              "meaning": "to come; to arrive; to be due to; to be next; to be forthcoming",
+              "lang": "en",
+              "form": "수혜 연결형",
+              "pos": "v5r; vi"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 201870,
+      "key": "10j6j1",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "ドアのカギをなくしたので家に入れない。",
+      "furigana": "ドアのカギをなくしたので{家|いえ}に{入|い}れない。",
+      "ko": "현관문 열쇠를 잃어버려서 집에 들어갈 수 없다.",
+      "en": "I lost the door key, so I can't enter the house.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "ドア",
+          "reading": "ドア",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "カギ",
+          "reading": "カギ",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "なくした",
+          "reading": "なくした",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "ので",
+          "reading": "ので",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "家",
+          "reading": "いえ",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "入れない",
+          "reading": "いれない",
+          "word": true
+        },
+        {
+          "start": 18,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 14,
+          "end": 18,
+          "surface": "入れない",
+          "reading": "いれない",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "入れる",
+              "reading": "いれる",
+              "meaning": "넣다",
+              "lang": "ko",
+              "form": "부정형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "入る",
+              "reading": "いる",
+              "meaning": "to get in; to go in; to come in; to flow into; to set; to set in",
+              "lang": "en",
+              "form": "가능 부정형",
+              "pos": "v5r; vi"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 205330,
+      "key": "z30e8v",
+      "levels": [
+        "N5",
+        "N4"
+      ],
+      "primary": "N5",
+      "ja": "それは引き出しに入れておきました。",
+      "furigana": "それは{引|ひ}き{出|だ}しに{入|い}れておきました。",
+      "ko": "그것은 서랍에 넣어 두었습니다.",
+      "en": "I put it in the drawer.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "それ",
+          "reading": "それ",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "引き出し",
+          "reading": "ひきだし",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "入れて",
+          "reading": "いれて",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "おきました",
+          "reading": "おきました",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 3,
+          "end": 7,
+          "surface": "引き出し",
+          "reading": "ひきだし",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "引き出し",
+              "reading": "ひきだし",
+              "meaning": "서랍",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            },
+            {
+              "base": "引き出す",
+              "reading": "ひきだす",
+              "meaning": "끌어내다, 인출하다",
+              "lang": "ko",
+              "form": "연용형",
+              "pos": "v5s; vt"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 8,
+          "end": 11,
+          "surface": "入れて",
+          "reading": "いれて",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "入れる",
+              "reading": "いれる",
+              "meaning": "넣다",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "入る",
+              "reading": "いる",
+              "meaning": "to get in; to go in; to come in; to flow into; to set; to set in",
+              "lang": "en",
+              "form": "가능형 · 연결형",
+              "pos": "v5r; vi"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 208173,
+      "key": "120wreg",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "その男とつきあってはいけないよ。",
+      "furigana": "その{男|おとこ}とつきあってはいけないよ。",
+      "ko": "그 남자와 어울리면 안 돼.",
+      "en": "You must have nothing to do with the man.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "その",
+          "reading": "その",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "男",
+          "reading": "おとこ",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "と",
+          "reading": "と",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "つきあっ",
+          "reading": "つきあっ",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "て",
+          "reading": "て",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "いけない",
+          "reading": "いけない",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "よ",
+          "reading": "よ",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 10,
+          "end": 14,
+          "surface": "いけない",
+          "reading": "いけない",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "いけない",
+              "reading": "いけない",
+              "meaning": "안 된다",
+              "lang": "ko",
+              "form": "",
+              "pos": "exp; adj-i"
+            },
+            {
+              "base": "いく",
+              "reading": "いく",
+              "meaning": "가다",
+              "lang": "ko",
+              "form": "가능 부정형",
+              "pos": "v5k-s"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 215024,
+      "key": "ak17bj",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "スープを入れるくぼんだお皿がありますか。",
+      "furigana": "スープを{入|い}れるくぼんだお{皿|さら}がありますか。",
+      "ko": "수프를 담을 수 있는 오목한 접시가 있나요?",
+      "en": "Do you have a bowl for soup?",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "スープ",
+          "reading": "スープ",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "入れる",
+          "reading": "いれる",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "くぼんだ",
+          "reading": "くぼんだ",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "お",
+          "reading": "お",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "皿",
+          "reading": "さら",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "あります",
+          "reading": "あります",
+          "word": true
+        },
+        {
+          "start": 18,
+          "surface": "か",
+          "reading": "か",
+          "word": true
+        },
+        {
+          "start": 19,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 7,
+          "surface": "入れる",
+          "reading": "いれる",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "入れる",
+              "reading": "いれる",
+              "meaning": "넣다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "入る",
+              "reading": "いる",
+              "meaning": "to get in; to go in; to come in; to flow into; to set; to set in",
+              "lang": "en",
+              "form": "가능형",
+              "pos": "v5r; vi"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 14,
+          "end": 18,
+          "surface": "あります",
+          "reading": "あります",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "ある",
+              "reading": "ある",
+              "meaning": "있다(사물)",
+              "lang": "ko",
+              "form": "정중형",
+              "pos": "v5r-i; vi"
+            },
+            {
+              "base": "ある",
+              "reading": "ある",
+              "meaning": "있다 (사물·일 등)",
+              "lang": "ko",
+              "form": "정중형",
+              "pos": "v5r-i"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 215788,
+      "key": "y6vo3w",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "ジャック、よく来てくれたね。",
+      "furigana": "ジャック、よく{来|き}てくれたね。",
+      "ko": "잭, 잘 와 줬구나.",
+      "en": "You are welcome, Jack!",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "ジャック",
+          "reading": "ジャック",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "、",
+          "reading": "",
+          "word": false
+        },
+        {
+          "start": 5,
+          "surface": "よく",
+          "reading": "よく",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "来てくれた",
+          "reading": "きてくれた",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "ね",
+          "reading": "ね",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 5,
+          "end": 7,
+          "surface": "よく",
+          "reading": "よく",
+          "route": "annotate",
+          "score": 9,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "よく",
+              "reading": "よく",
+              "meaning": "잘, 자주",
+              "lang": "ko",
+              "form": "",
+              "pos": "adv"
+            },
+            {
+              "base": "よい",
+              "reading": "よい",
+              "meaning": "좋다",
+              "lang": "ko",
+              "form": "부사형",
+              "pos": "adj-i"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 7,
+          "end": 12,
+          "surface": "来てくれた",
+          "reading": "きてくれた",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "来る",
+              "reading": "くる",
+              "meaning": "오다",
+              "lang": "ko",
+              "form": "수혜 과거형",
+              "pos": "vk; vi"
+            },
+            {
+              "base": "来る",
+              "reading": "きたる",
+              "meaning": "to come; to arrive; to be due to; to be next; to be forthcoming",
+              "lang": "en",
+              "form": "수혜 과거형",
+              "pos": "v5r; vi"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 223188,
+      "key": "5j7283",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "このホールには人が二千人入れる。",
+      "furigana": "",
+      "ko": "이 홀에는 2천 명이 들어갈 수 있다.",
+      "en": "Two thousand people fit into this hall.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "ホール",
+          "reading": "ホール",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "人",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "二",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "千",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "人",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "入れる",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 5,
+          "surface": "ホール",
+          "reading": "ホール",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "ホール",
+              "reading": "ホール",
+              "meaning": "hall; hole",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 7,
+          "end": 8,
+          "surface": "人",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "人",
+              "reading": "ひと",
+              "meaning": "사람",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            },
+            {
+              "base": "人",
+              "reading": "じん",
+              "meaning": "man; person; people",
+              "lang": "en",
+              "form": "",
+              "pos": "suf"
+            },
+            {
+              "base": "人",
+              "reading": "にん",
+              "meaning": "사람 수를 세는 단위",
+              "lang": "ko",
+              "form": "",
+              "pos": "n-suf"
+            },
+            {
+              "base": "人",
+              "reading": "じん",
+              "meaning": "사람, ~인 (접미사)",
+              "lang": "ko",
+              "form": "",
+              "pos": "n-suf"
+            }
+          ],
+          "candidateCount": 4
+        },
+        {
+          "start": 11,
+          "end": 12,
+          "surface": "人",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "人",
+              "reading": "ひと",
+              "meaning": "사람",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            },
+            {
+              "base": "人",
+              "reading": "じん",
+              "meaning": "man; person; people",
+              "lang": "en",
+              "form": "",
+              "pos": "suf"
+            },
+            {
+              "base": "人",
+              "reading": "にん",
+              "meaning": "사람 수를 세는 단위",
+              "lang": "ko",
+              "form": "",
+              "pos": "n-suf"
+            },
+            {
+              "base": "人",
+              "reading": "じん",
+              "meaning": "사람, ~인 (접미사)",
+              "lang": "ko",
+              "form": "",
+              "pos": "n-suf"
+            }
+          ],
+          "candidateCount": 4
+        },
+        {
+          "start": 12,
+          "end": 15,
+          "surface": "入れる",
+          "reading": "",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "入れる",
+              "reading": "いれる",
+              "meaning": "넣다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "入る",
+              "reading": "はいる",
+              "meaning": "들어가다",
+              "lang": "ko",
+              "form": "가능형",
+              "pos": "v5r; vi"
+            },
+            {
+              "base": "入る",
+              "reading": "いる",
+              "meaning": "to get in; to go in; to come in; to flow into; to set; to set in",
+              "lang": "en",
+              "form": "가능형",
+              "pos": "v5r; vi"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 225249,
+      "key": "10u6rs6",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "けっしてここで遊んではいけない。",
+      "furigana": "けっしてここで{遊|あそ}んではいけない。",
+      "ko": "절대로 여기서 놀면 안 된다.",
+      "en": "Never play here.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "けっして",
+          "reading": "けっして",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "ここ",
+          "reading": "ここ",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "で",
+          "reading": "で",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "遊んで",
+          "reading": "あそんで",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "いけない",
+          "reading": "いけない",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 11,
+          "end": 15,
+          "surface": "いけない",
+          "reading": "いけない",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "いけない",
+              "reading": "いけない",
+              "meaning": "안 된다",
+              "lang": "ko",
+              "form": "",
+              "pos": "exp; adj-i"
+            },
+            {
+              "base": "いく",
+              "reading": "いく",
+              "meaning": "가다",
+              "lang": "ko",
+              "form": "가능 부정형",
+              "pos": "v5k-s"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 232498,
+      "key": "fep841",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "どうやってそのお金を手に入れたんですか。",
+      "furigana": "どうやってそのお{金|かね}を{手|て}に{入|い}れたんですか。",
+      "ko": "그 돈을 어떻게 구했나요?",
+      "en": "How did you come by the money?",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "どう",
+          "reading": "どう",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "やって",
+          "reading": "やって",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "その",
+          "reading": "その",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "お金",
+          "reading": "おかね",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "手",
+          "reading": "て",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "入れた",
+          "reading": "いれた",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "んですか",
+          "reading": "んですか",
+          "word": true
+        },
+        {
+          "start": 19,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 5,
+          "surface": "やって",
+          "reading": "やって",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "やる",
+              "reading": "やる",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "v5r; vt"
+            },
+            {
+              "base": "やる",
+              "reading": "やる",
+              "meaning": "하다, 주다 (상황에 따라)",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 10,
+          "end": 11,
+          "surface": "手",
+          "reading": "て",
+          "route": "annotate",
+          "score": 4,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme"
+          ],
+          "candidates": [
+            {
+              "base": "手",
+              "reading": "て",
+              "meaning": "손",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 12,
+          "end": 15,
+          "surface": "入れた",
+          "reading": "いれた",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "入れる",
+              "reading": "いれる",
+              "meaning": "넣다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "入る",
+              "reading": "いる",
+              "meaning": "to get in; to go in; to come in; to flow into; to set; to set in",
+              "lang": "en",
+              "form": "가능 과거형",
+              "pos": "v5r; vi"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 237462,
+      "key": "eueihw",
+      "levels": [
+        "N5"
+      ],
+      "primary": "N5",
+      "ja": "留学生も入れるのかしら。",
+      "furigana": "{留学生|りゅうがくせい}も{入|い}れるのかしら。",
+      "ko": "유학생도 들어갈 수 있을까?",
+      "en": "Can foreign students be in the club?",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "留学生",
+          "reading": "りゅうがくせい",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "も",
+          "reading": "も",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "入れる",
+          "reading": "いれる",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "かしら",
+          "reading": "かしら",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 7,
+          "surface": "入れる",
+          "reading": "いれる",
+          "route": "annotate",
+          "score": 11,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "context-sensitive-lexeme",
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "入れる",
+              "reading": "いれる",
+              "meaning": "넣다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "入る",
+              "reading": "いる",
+              "meaning": "to get in; to go in; to come in; to flow into; to set; to set in",
+              "lang": "en",
+              "form": "가능형",
+              "pos": "v5r; vi"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    }
+  ],
+  "targets": 37,
+  "batchId": "138e5ff03c7b1438a6ba073156dca91687632f9d92edd9981bf9837e0dd73a8c"
+}
