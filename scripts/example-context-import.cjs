@@ -58,7 +58,7 @@ function main(){
  const root=path.resolve(__dirname,'..'),dir=path.resolve(out);assert.ok(dir!==root&&!dir.startsWith(root+path.sep),'stage outside repository');
  fs.mkdirSync(dir,{recursive:true});const real=fs.realpathSync(dir);assert.ok(real!==root&&!real.startsWith(root+path.sep));
  const exclusions=new Set(exclusionFile?read(exclusionFile).map(x=>key(x.id,x.start)):[]);
- const r=build(load(),input,results,exclusions);fs.writeFileSync(path.join(real,'example-context.js'),r.compact);
+ const r=build(load({campaignBaseline:true}),input,results,exclusions);fs.writeFileSync(path.join(real,'example-context.js'),r.compact);
  for(const [file,value] of Object.entries({'context-decisions.json':r.ledger,'review.json':r.review,'withheld.json':r.withheld,'summary.json':r.summary,'samples.json':r.samples,'flagged.json':r.flagged,'clean-samples.json':r.cleanSamples}))write(path.join(real,file),value);
  console.log('CONTEXT_IMPORT_SUMMARY '+JSON.stringify(r.summary));
  for(const [kind,rows] of [['SAMPLE',r.samples],['FLAGGED',r.flagged],['REVIEW',r.reviewSample],['CLEAN',r.cleanSamples]])for(const row of rows){const {id,start,surface,level,tier,ja,ko,tokenReading,base,reading,gloss,note,status,reason,flags}=row;console.log('CONTEXT_'+kind+' '+JSON.stringify({id,start,surface,level,tier,ja,ko,tokenReading,base,reading,gloss,note,status,reason,flags}));}
