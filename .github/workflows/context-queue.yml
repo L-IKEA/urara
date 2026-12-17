@@ -1,0 +1,49 @@
+name: Urara context annotation queue
+on:
+  pull_request:
+    paths:
+      - 'scripts/example-context-queue.cjs'
+      - 'tests/example-context-queue.test.cjs'
+      - 'data/context-*/**'
+      - 'data/context-decisions.json'
+      - 'docs/example-context.js'
+      - 'docs/example-segments.js'
+      - 'docs/app.js'
+      - '.github/workflows/context-queue.yml'
+  workflow_dispatch:
+    inputs:
+      level:
+        description: JLPT-linked primary level
+        default: N5
+        type: choice
+        options: [N5, N4, N3, N2, N1]
+      sentences:
+        description: Maximum sentences
+        default: '25'
+        type: string
+      targets:
+        description: Maximum expressions
+        default: '60'
+        type: string
+permissions:
+  contents: read
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/example-context-queue.test.cjs
+      - run: node scripts/example-context-queue.cjs export "$RUNNER_TEMP/context-queue" "$LEVEL" "$SENTENCES" "$TARGETS"
+        env:
+          LEVEL: ${{ inputs.level || 'N5' }}
+          SENTENCES: ${{ inputs.sentences || '25' }}
+          TARGETS: ${{ inputs.targets || '60' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: context-annotation-queue
+          path: ${{ runner.temp }}/context-queue/
+          retention-days: 30

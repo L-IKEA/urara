@@ -1,0 +1,33 @@
+const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const {load,scan,makeBatch,validate}=require('../scripts/example-context-queue.cjs');
+test('context queue partitions corpus, protects holdouts and validates staged results',()=>{
+ const db=load(),report=scan(db),s=report.summary.counts;
+ assert.equal(s.sentences,12613);assert.equal(s.wordTokens,101910);
+ assert.ok(s.existingContext>=50);assert.equal(s.holdoutSentences,200);
+ assert.equal(s.wordTokens,s.holdoutTokens+s.existingContext+s.decided+s.ordinary+s.annotate+s.review);
+ assert.ok(s.annotate>0&&s.review>0&&s.ordinary>0);
+ assert.ok(report.rows.every(r=>!db.excluded.has(r.id)&&r.targets.every(t=>t.route==='annotate')));
+ assert.ok(report.review.every(r=>!db.excluded.has(r.id)&&r.targets.every(t=>t.route==='review')));
+ const batch=makeBatch(report,'N5',25,60);
+ assert.ok(batch.sentences.length>0&&batch.sentences.length<=25&&batch.targets>0&&batch.targets<=60);
+ assert.deepEqual(batch,makeBatch(report,'N5',25,60));
+ assert.ok(batch.sentences.every(r=>r.primary==='N5'&&r.targets.every(t=>t.tier==='priority')));assert.equal(report.summary.tiers.priority+report.summary.tiers.secondary,s.annotate);
+ const result={schema:1,batchId:batch.batchId,decisions:batch.sentences.flatMap(r=>r.targets.map(t=>({id:r.id,key:r.key,start:t.start,surface:t.surface,status:'skip',reason:'테스트 전용 건너뛰기'})))};
+ const snapshot=JSON.stringify(db.a.context),ledgerSnapshot=JSON.stringify(db.ledger);
+ const staged=validate(db,batch,result);
+ assert.equal(staged.stats.skip,batch.targets);assert.equal(staged.stats.gloss,0);
+ assert.equal(JSON.stringify(staged.context),snapshot);assert.equal(JSON.stringify(db.ledger),ledgerSnapshot);
+ const d=result.decisions[0],fixture={...d,status:'gloss',base:'テスト',reading:'てすと',gloss:'검증용 가짜 뜻',note:'검증용 데이터이며 배포하지 않음'};delete fixture.reason;
+ const glossResult={...result,decisions:[fixture,...result.decisions.slice(1)]};
+ const preview=validate(db,batch,glossResult);assert.equal(preview.stats.gloss,1);
+ assert.ok(preview.context[d.id][1].some(x=>x[0]===d.start&&x[4]===fixture.gloss));assert.equal(JSON.stringify(db.a.context),snapshot);
+ const bad=f=>{const x=JSON.parse(JSON.stringify(result));f(x);assert.throws(()=>validate(db,batch,x));};
+ bad(x=>x.decisions.pop());bad(x=>x.decisions[0].surface+='違');bad(x=>x.decisions[0].key='stale');bad(x=>x.decisions[0].start++);bad(x=>x.decisions[0].start=String(x.decisions[0].start));bad(x=>x.decisions[0].id=String(x.decisions[0].id));bad(x=>x.decisions[0].id=-1);bad(x=>x.decisions[0].reason='English only');bad(x=>x.decisions[0].extra=true);bad(x=>x.batchId='wrong');
+ if(result.decisions.length>1)bad(x=>x.decisions[1]=x.decisions[0]);
+ assert.throws(()=>validate(db,batch,{...glossResult,decisions:[{...fixture,reading:'ABC'},...result.decisions.slice(1)]}));
+ const stale=JSON.parse(JSON.stringify(batch));stale.sentences[0].key='stale';const {batchId,...payload}=stale;stale.batchId=crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+ assert.throws(()=>validate(db,stale,{...result,batchId:stale.batchId}));
+ // Source-bound decisions must not be accepted twice.
+ const withLedger={...db,ledger:staged.ledger};assert.throws(()=>validate(withLedger,batch,result));
+ console.log('CONTEXT_QUEUE_TEST '+JSON.stringify({counts:s,batchSentences:batch.sentences.length,batchTargets:batch.targets}));
+});

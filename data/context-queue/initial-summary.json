@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "counts": {
+    "sentences": 12613,
+    "wordTokens": 101910,
+    "holdoutSentences": 200,
+    "holdoutTokens": 1390,
+    "existingContext": 50,
+    "decided": 0,
+    "ordinary": 63726,
+    "annotate": 29235,
+    "review": 7509
+  },
+  "byLevel": {
+    "N5": {
+      "sentences": 1125,
+      "wordTokens": 7560,
+      "holdoutTokens": 577,
+      "existingContext": 22,
+      "decided": 0,
+      "ordinary": 4791,
+      "annotate": 1700,
+      "review": 470
+    },
+    "N2": {
+      "sentences": 3035,
+      "wordTokens": 24824,
+      "holdoutTokens": 0,
+      "existingContext": 0,
+      "decided": 0,
+      "ordinary": 15473,
+      "annotate": 7416,
+      "review": 1935
+    },
+    "N3": {
+      "sentences": 2979,
+      "wordTokens": 23148,
+      "holdoutTokens": 52,
+      "existingContext": 1,
+      "decided": 0,
+      "ordinary": 15866,
+      "annotate": 5878,
+      "review": 1351
+    },
+    "N1": {
+      "sentences": 4192,
+      "wordTokens": 37136,
+      "holdoutTokens": 0,
+      "existingContext": 0,
+      "decided": 0,
+      "ordinary": 21672,
+      "annotate": 12227,
+      "review": 3237
+    },
+    "N4": {
+      "sentences": 1282,
+      "wordTokens": 9242,
+      "holdoutTokens": 761,
+      "existingContext": 27,
+      "decided": 0,
+      "ordinary": 5924,
+      "annotate": 2014,
+      "review": 516
+    }
+  },
+  "reasons": {
+    "long-kana-unlinked": 437,
+    "grammar-lexeme-overlap": 424,
+    "context-sensitive-lexeme": 8322,
+    "multiple-gloss-hint": 21166,
+    "complex-inflection": 1903,
+    "multiple-lemmas": 3324,
+    "unlinked-span": 6256,
+    "english-only": 5339,
+    "short-kana-unlinked": 816
+  },
+  "tiers": {
+    "priority": 16912,
+    "secondary": 12323
+  },
+  "annotationSentences": 11658,
+  "reviewSentences": 5461,
+  "method": "heuristic routing; not verified semantic ambiguity or error counts. Primary level = easiest linked JLPT deck; distinct sentences counted once."
+}
