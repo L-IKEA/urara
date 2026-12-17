@@ -1,0 +1,36 @@
+name: Urara context campaign progress
+on:
+  pull_request:
+    paths:
+      - 'data/context-results/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  progress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: context-campaign-v1
+          path: inputs
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: results
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate submitted JSON and report next batch
+        shell: bash
+        run: |
+          set -o pipefail
+          node inputs/scripts/example-context-campaign.cjs status inputs/data/context-campaign results/data/context-results | tee "$RUNNER_TEMP/campaign-progress.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: context-campaign-progress
+          path: ${{ runner.temp }}/campaign-progress.txt
+          retention-days: 30
