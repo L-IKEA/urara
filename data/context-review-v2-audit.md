@@ -37,3 +37,16 @@ staged.json에는 전체 원문/ID/위치/기존 판단, 근거가 포함된 교
 
 다음 단계: 064의 40개를 원본 canonical 항목에서 독립적으로 재작성하고 기존 validator로 검증; 무경고 후보와 의심 큐의 의미 검수; boundary/defer는 토큰 범위 검증 후 별도 처리. 기존 원본 및 앱 코드는 수정하지 않았다.
 
+
+## 3단계: 배치 064 원문 기반 복구
+
+기준 canonical batch: run 50172202669의 artifact 17171807106, batches/review-064.json (batchId 5776391d1070ec59c528ccd336b22ef020d5b1c3112e5660c170c52ae29c4396). 각 40행을 id:start와 표면형으로 직접 대조하고 일본어 원문·한국어 문장 번역·기존 사전 후보를 근거로 새로 판단했다. 원래 배치의 ID, 시작 위치, key, surface 및 batchId는 그대로 유지한다. gloss의 기본형 및 읽기는 canonical 사전 후보에 있는 쌍만 사용했다.
+
+오염된 원본은 data/context-review-quarantine/review-064.original.json에 그대로 보존한다 (SHA256 9a51a7ba6dd04e0bbc087aa41de366daee79994e78f850a992998cbcf16eb439). 활성 검수 파일 data/context-review-results/review-064.json만 복구 결과로 교체하며 다른 배치, 원본 예문, 앱 런타임 및 main은 수정하지 않는다.
+
+- 새 판단: gloss 37개, skip 3개 (働き, なった, 待ってる).
+- 예시: 出さず는 적자를 내지 않고, 乱した는 동요시키다, 不服を唱えた의 唱えた는 이의를 제기했다, 交渉은 이 예문에서 접촉·교류.
+- 사전 원형 する와 활용형(して/させて/された 등)의 첫 읽기 차이로 인해 10개 gloss가 기존 검사에서 계속 경고된다. 실제 사역·수동·희망·연결형을 검토했으나 휴리스틱 정책은 완화하지 않고 추가 검수 큐에 유지한다.
+- 복구 결과의 로컬 감사 미리보기: gloss 후보 1661, skip 후보 409, gloss 의심 782, skip 의심 11, boundary 490, defer 52, 격리 0 (합계 3405). 기존 063/064 교차 배치 중복 신호는 더 이상 검출되지 않는다. 실제 CI가 canonical validator를 포함하여 전수 검사를 다시 수행한다.
+
+이는 원문 기준의 새 AI 언어 판단이자 검수 후보이며 인간 검수나 배포 승인이 아니다. publicationAllowed=false 정책을 유지한다.
