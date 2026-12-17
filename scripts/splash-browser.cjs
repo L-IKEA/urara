@@ -99,10 +99,30 @@ async function main(){
   };
   await checkStable('online');
 
+  const checkContext=async label=>{
+   const result=await ev(`(()=>{const unique=new Map(Object.values(URARA_EXAMPLES).flat().map(e=>[e.id,e])),before=JSON.stringify(state.records);let count=0,fallback=0,errors=0;
+    for(const [id,entry] of Object.entries(URARA_EXAMPLE_CONTEXT)){const e=unique.get(Number(id));if(!e){errors++;continue;}const a=document.createElement('article');a.className='example-item';a.style.maxWidth='270px';a.innerHTML='<div class="example-ja">'+interactiveSentence(e)+'</div><div class="example-lookup" hidden></div>';document.body.appendChild(a);
+     try{const buttons=[...a.querySelectorAll('.example-token')],p=a.querySelector('.example-lookup');for(const b of buttons){const start=Number(b.dataset.exampleContextStart),row=entry[1].find(x=>x[0]===start&&x[1]===b.dataset.exampleToken);if(!row)continue;
+      b.click();const card=p.querySelector('.example-context-gloss');if(p.hidden||!card||!card.textContent.includes(row[4])||!card.textContent.includes(row[2])||!card.textContent.includes('AI 작성 초안'))errors++;
+      const matches=exampleCandidates(b.dataset.exampleToken,b.dataset.exampleReading,exampleDictionary());
+      if(p.querySelectorAll('.example-lookup-entry').length!==Math.min(matches.length,8))errors++;
+      p.querySelector('[data-example-close]').click();if(!p.hidden)errors++;count++;
+     }
+     const plain=buttons.find(b=>b.dataset.exampleContextId===undefined);if(plain){plain.click();if(p.querySelector('.example-context-gloss'))errors++;p.querySelector('[data-example-close]').click();fallback++;}
+     }finally{a.remove();}
+    }
+    return {count,fallback,errors,unchanged:before===JSON.stringify(state.records)};
+   })()`);
+   assert.ok(result?.count===50&&result.fallback>30&&result.errors===0&&result.unchanged,JSON.stringify(result));
+   console.log('CONTEXT_PILOT_BROWSER PASS '+label+' '+JSON.stringify(result));
+  };
+  await checkContext('online');
+
+
 
   await until(()=>ev('!!navigator.serviceWorker.controller'),'service worker active');
   await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
-  try{const previous=await ev('performance.timeOrigin');await call('Page.reload');await until(()=>ev('performance.timeOrigin!=='+previous),'new offline navigation');await checkFast('offline cached startup');await checkMorph('offline');await checkStable('offline')}finally{await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})}
+  try{const previous=await ev('performance.timeOrigin');await call('Page.reload');await until(()=>ev('performance.timeOrigin!=='+previous),'new offline navigation');await checkFast('offline cached startup');await checkMorph('offline');await checkStable('offline');await checkContext('offline')}finally{await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})}
   // Missing app.js must not spin forever; real DOM displays retry.
   const id='case9',g={fail:true};gates.set(id,g);await call('Page.navigate',{url:origin+'/'+id+'/'});await until(()=>g.requested&&g.release,'failure gate');g.release();
   await until(()=>ev("!document.querySelector('#urara-splash-error')?.hidden && document.querySelector('#urara-splash-dots')?.hidden"),'startup error UI');

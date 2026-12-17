@@ -93,6 +93,29 @@ test('real corpus preserves every sentence; report local candidate coverage',()=
  stats.precomputedSentences=Object.keys(URARA_EXAMPLE_SEGMENTS).length;stats.topMissing=[...miss].sort((a,b)=>b[1]-a[1]).slice(0,60).map(([s,n])=>[s,n,samples.get(s)]);return stats})()`,ctx);
  assert.equal(stats.sentences,12613);assert.equal(stats.corrupted,0);assert.equal(stats.wordTokens,stats.matched+stats.unmatched);assert.equal(stats.precomputedSentences,12613);assert.equal(stats.invalidPrecomputed,0);assert.equal(stats.deviceMismatch,0);
  console.log('EXAMPLE_LOOKUP_COVERAGE '+JSON.stringify(stats));
+
+ const contextStats=vm.runInContext(`(()=>{const index=exampleDictionary(),unique=new Map(),result={sentences:0,glosses:0,attached:0,invalid:0,leaks:0,staleRejected:0,offsetRejected:0};
+  for(const list of Object.values(URARA_EXAMPLES))for(const e of list)if(!unique.has(e.id))unique.set(e.id,e);
+  for(const [id,entry] of Object.entries(URARA_EXAMPLE_CONTEXT)){
+   result.sentences++;const e=unique.get(Number(id));if(!e){result.invalid++;continue;}
+   const tokens=exampleDisplayTokens(e,index,null);
+   for(const row of entry[1]){
+    result.glosses++;const [start,surface,base,reading,gloss,note]=row,t=tokens.find(t=>t.units[0]?.start===start&&t.surface===surface),actual=t&&exampleContextGloss(e,t);
+    if(!actual||actual.base!==base||actual.reading!==reading||actual.gloss!==gloss||actual.note!==note)result.invalid++;
+    else result.attached++;
+    if(!exampleContextAt(id,'invalid-'+entry[0],start,surface))result.staleRejected++;
+    if(!exampleContextAt(id,entry[0],start+1,surface))result.offsetRejected++;
+   }
+  }
+  for(const e of unique.values())if(!Object.hasOwn(URARA_EXAMPLE_CONTEXT,e.id))for(const t of exampleDisplayTokens(e,index,null))if(exampleContextGloss(e,t))result.leaks++;
+  return result;
+ })()`,ctx);
+ assert.deepEqual(JSON.parse(JSON.stringify(contextStats)),{sentences:45,glosses:50,attached:50,invalid:0,leaks:0,staleRejected:50,offsetRejected:50});
+ const evalIds=new Set([...require('./fixtures/example-boundary-gold.json').items,...require('./fixtures/example-boundary-holdout.json').items,...require('./fixtures/example-context-holdout.json').items].map(x=>x.id));
+ const pilotIds=vm.runInContext('Object.keys(URARA_EXAMPLE_CONTEXT).map(Number)',ctx);
+ assert.ok(pilotIds.every(id=>!evalIds.has(id)));
+ console.log('CONTEXT_PILOT_COVERAGE '+JSON.stringify(contextStats));
+
  const gold=[[222600,["この","学校","は","たくさん","の","生徒","が","います","。"]],[192885,["よい","友達","が","たくさん","いて","うれしい","。"]],[79333,["友達","が","ここ","に","いない","ので","がっかり","だ","。"]],[101169,["彼","は","彼ら","が","名声","に","憧れている","と","思った","。"]],[206358,["その","問題","全体","を","検討しなさい","。"]],[172419,["今後","旅行","の","際","は","ぜひ","当社","を","ご","検討","ください","。"]],[230690,["あの","人達","は","都会","の","生活","に","あこがれている","。"]]];
  for(const [id,expected] of gold){const actual=vm.runInContext(`(()=>{const e=Object.values(URARA_EXAMPLES).flat().find(e=>e.id===${id}),idx=exampleDictionary();const tokens=exampleDisplayTokens(e,idx,null);return JSON.stringify({tokens:tokens.map(t=>t.surface),missing:tokens.filter(t=>t.word&&!exampleGrammar(t.surface,t.reading)&&!exampleCandidates(t.surface,t.reading,idx).some(x=>x.w.lang!=='en')).map(t=>t.surface)})})()`,ctx);assert.deepEqual(JSON.parse(actual),{tokens:expected,missing:[]},String(id));}
  const audited=[[176617,'さがしています','さがす'],[228970,'洗われました','洗う'],[228970,'いつ','いつ'],[223885,'つくられた','つくる'],[165940,'とった','とる'],[217322,'外出したくない','外出する'],[209091,'あきらめられた','あきらめる'],[222164,'出したくない','出す'],[124816,'すられた','する'],[196552,'打ち上げられた','打ち上げる'],[174378,'あいましょう','あう'],[185035,'しみて','しみる'],[91658,'ひざまずいて','ひざまずく'],[208448,'いま','いま'],[232988,'はずされた','はずす'],[174854,'さけられない','さける'],[159083,'ひったくられた','ひったくる'],[198449,'たのしかった','たのしい'],[124989,'たたまれ','たたむ'],[145362,'かせられた','かせる'],[152833,'たずさわろう','たずさわる'],[182110,'ひっかかりました','ひっかかる']];
