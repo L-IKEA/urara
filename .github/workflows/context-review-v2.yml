@@ -1,0 +1,35 @@
+name: Urara second-pass review queue
+on:
+  pull_request:
+    paths:
+      - 'scripts/example-context-review.cjs'
+      - 'tests/example-context-review.test.cjs'
+      - '.github/workflows/context-review-v2.yml'
+      - 'data/context-review-results/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/example-context-review.test.cjs
+      - run: node scripts/example-context-review.cjs generate "$RUNNER_TEMP/context-review-v2"
+      - name: Validate submitted review decisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for file in data/context-review-results/review-*.json; do
+            node scripts/example-context-review.cjs validate "$RUNNER_TEMP/context-review-v2/batches/$(basename "$file")" "$file"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: context-review-v2
+          path: ${{ runner.temp }}/context-review-v2/
+          retention-days: 30
