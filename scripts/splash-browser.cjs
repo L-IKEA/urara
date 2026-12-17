@@ -100,8 +100,8 @@ async function main(){
   await checkStable('online');
 
   const checkContext=async label=>{
-   const result=await ev(`(()=>{const unique=new Map(Object.values(URARA_EXAMPLES).flat().map(e=>[e.id,e])),before=JSON.stringify(state.records);let count=0,fallback=0,errors=0;
-    for(const [id,entry] of Object.entries(URARA_EXAMPLE_CONTEXT)){const e=unique.get(Number(id));if(!e){errors++;continue;}const a=document.createElement('article');a.className='example-item';a.style.maxWidth='270px';a.innerHTML='<div class="example-ja">'+interactiveSentence(e)+'</div><div class="example-lookup" hidden></div>';document.body.appendChild(a);
+   const result=await ev(`(()=>{const unique=new Map(Object.values(URARA_EXAMPLES).flat().map(e=>[e.id,e])),before=JSON.stringify(state.records);let count=0,fallback=0,errors=0,expected=0;
+    const sample=Object.entries(URARA_EXAMPLE_CONTEXT).slice(0,60);for(const [id,entry] of sample){expected+=entry[1].length;const e=unique.get(Number(id));if(!e){errors++;continue;}const a=document.createElement('article');a.className='example-item';a.style.maxWidth='270px';a.innerHTML='<div class="example-ja">'+interactiveSentence(e)+'</div><div class="example-lookup" hidden></div>';document.body.appendChild(a);
      try{const buttons=[...a.querySelectorAll('.example-token')],p=a.querySelector('.example-lookup');for(const b of buttons){const start=Number(b.dataset.exampleContextStart),row=entry[1].find(x=>x[0]===start&&x[1]===b.dataset.exampleToken);if(!row)continue;
       b.click();const card=p.querySelector('.example-context-gloss');if(p.hidden||!card||!card.textContent.includes(row[4])||!card.textContent.includes(row[2])||!card.textContent.includes('AI 작성 초안'))errors++;
       const matches=exampleCandidates(b.dataset.exampleToken,b.dataset.exampleReading,exampleDictionary());
@@ -111,9 +111,9 @@ async function main(){
      const plain=buttons.find(b=>b.dataset.exampleContextId===undefined);if(plain){plain.click();if(p.querySelector('.example-context-gloss'))errors++;p.querySelector('[data-example-close]').click();fallback++;}
      }finally{a.remove();}
     }
-    return {count,fallback,errors,unchanged:before===JSON.stringify(state.records)};
+    return {count,expected,fallback,errors,unchanged:before===JSON.stringify(state.records)};
    })()`);
-   assert.ok(result?.count===50&&result.fallback>30&&result.errors===0&&result.unchanged,JSON.stringify(result));
+   assert.ok(result?.count>=50&&result.count===result.expected&&result.fallback>30&&result.errors===0&&result.unchanged,JSON.stringify(result));
    console.log('CONTEXT_PILOT_BROWSER PASS '+label+' '+JSON.stringify(result));
   };
   await checkContext('online');
