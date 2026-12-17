@@ -102,7 +102,7 @@ function validate(db,batch,result){
  const next=JSON.parse(JSON.stringify(a.context)),nextLedger=JSON.parse(JSON.stringify(ledger)),stats={gloss:0,skip:0,review:0},seen=new Set();
  for(const d of result.decisions){
   const k=targetKey(d.id,d.start),ref=expected.get(k);assert.ok(ref&&!seen.has(k),'foreign or duplicate decision '+k);seen.add(k);
-  const {row,t}=ref;assert.equal(d.key,row.key);assert.equal(d.surface,t.surface);assert.ok(Object.hasOwn(stats,d.status),'invalid status '+k);
+  const {row,t}=ref;assert.equal(d.id,row.id);assert.equal(d.start,t.start);assert.equal(d.key,row.key);assert.equal(d.surface,t.surface);assert.ok(Object.hasOwn(stats,d.status),'invalid status '+k);
   const fields=d.status==='gloss'?['id','key','start','surface','status','base','reading','gloss','note']:['id','key','start','surface','status','reason'];
   assert.deepEqual(Object.keys(d).sort(),fields.sort(),'unexpected/missing fields '+k);
   if(d.status==='gloss'){
@@ -128,7 +128,7 @@ function main(){
   console.log('CONTEXT_QUEUE_SUMMARY '+JSON.stringify(report.summary));console.log('CONTEXT_BATCH '+JSON.stringify(batch));
  }else if(mode==='validate'){
   const [batchFile,resultFile,out]=args;assert.ok(batchFile&&resultFile&&out);const result=validate(db,json(batchFile),json(resultFile));
-  fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'example-context.js'),'// AI-authored contextual gloss drafts; see DATA-NOTICE.md.\nconst URARA_EXAMPLE_CONTEXT='+JSON.stringify(result.context)+';\n');write(path.join(out,'context-decisions.json'),result.ledger);write(path.join(out,'validation.json'),result.stats);
+  const resolved=path.resolve(out);assert.ok(resolved!==root&&!resolved.startsWith(root+path.sep),'staging directory must be outside repository');fs.mkdirSync(resolved,{recursive:true});const real=fs.realpathSync(resolved);assert.ok(real!==root&&!real.startsWith(root+path.sep),'staging path resolves inside repository');fs.writeFileSync(path.join(real,'example-context.js'),'// AI-authored contextual gloss drafts; see DATA-NOTICE.md.\nconst URARA_EXAMPLE_CONTEXT='+JSON.stringify(result.context)+';\n');write(path.join(real,'context-decisions.json'),result.ledger);write(path.join(real,'validation.json'),result.stats);
   console.log('CONTEXT_IMPORT_PREVIEW '+JSON.stringify(result.stats));
  }else throw Error('export <out> [N5..N1] [maxSentences] [maxTargets] | validate <batch.json> <result.json> <staging-dir>');
 }
