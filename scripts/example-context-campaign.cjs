@@ -31,7 +31,7 @@ function plan(db,report,first){
  const meta={schema:1,campaign:'context-v1',selection:'priority N5-N1, then secondary N5-N1; first batch unchanged; unlinked review separate',limits:{sentences:50,targets:80},totalTargets:assigned.size,totalBatches:rows.length,tiers:report.summary.tiers,excluded:report.summary.counts.review,batches:rows};
  return {manifest:{...meta,manifestId:digest(meta)},batches};
 }
-function generate(dir){const db=load(),report=scan(db),first=read(firstFile),p=plan(db,report,first);fs.mkdirSync(path.join(dir,'batches'),{recursive:true});for(const {name,batch} of p.batches)write(path.join(dir,'batches',name),batch);write(path.join(dir,'manifest.json'),p.manifest);write(path.join(dir,'boundary-review.json'),report.review);console.log('CAMPAIGN_PLAN '+JSON.stringify({...p.manifest,batches:undefined,first:p.manifest.batches[0],last:p.manifest.batches.at(-1),byTier:Object.fromEntries(tiers.map(t=>[t,p.manifest.batches.filter(b=>b.tier===t).length]))}));return p.manifest;}
+function generate(dir){const db=load({campaignBaseline:true}),report=scan(db),first=read(firstFile),p=plan(db,report,first);fs.mkdirSync(path.join(dir,'batches'),{recursive:true});for(const {name,batch} of p.batches)write(path.join(dir,'batches',name),batch);write(path.join(dir,'manifest.json'),p.manifest);write(path.join(dir,'boundary-review.json'),report.review);console.log('CAMPAIGN_PLAN '+JSON.stringify({...p.manifest,batches:undefined,first:p.manifest.batches[0],last:p.manifest.batches.at(-1),byTier:Object.fromEntries(tiers.map(t=>[t,p.manifest.batches.filter(b=>b.tier===t).length]))}));return p.manifest;}
 function status(db,inputDir,resultDir){
  const m=read(path.join(inputDir,'manifest.json')),{manifestId,...meta}=m;assert.equal(digest(meta),manifestId,'manifest checksum');assert.equal(m.totalBatches,m.batches.length);assert.equal(m.totalTargets,m.batches.reduce((n,b)=>n+b.targets,0));
  const allowed=new Set(m.batches.map(b=>b.file));assert.equal(allowed.size,m.batches.length);
@@ -50,6 +50,6 @@ function status(db,inputDir,resultDir){
  const next=m.batches.find(b=>!done.includes(b.file))?.file||null;
  return {campaign:m.campaign,manifestId,totalTargets:m.totalTargets,totalBatches:m.totalBatches,completedBatches:done.length,pendingBatches:pending.length,invalidBatches:invalid.length,totals,byTier,byLevel,foreign,invalid,next,complete:!next&&!foreign.length};
 }
-function main(){const [cmd,input,results]=process.argv.slice(2);assert.ok(input);if(cmd==='generate')generate(input);else if(cmd==='status'){assert.ok(results);const s=status(load(),input,results);console.log('CAMPAIGN_STATUS '+JSON.stringify(s));if(s.invalidBatches||s.foreign.length)process.exitCode=1;}else throw Error('generate <input-dir> | status <input-dir> <result-dir>');}
+function main(){const [cmd,input,results]=process.argv.slice(2);assert.ok(input);if(cmd==='generate')generate(input);else if(cmd==='status'){assert.ok(results);const s=status(load({campaignBaseline:true}),input,results);console.log('CAMPAIGN_STATUS '+JSON.stringify(s));if(s.invalidBatches||s.foreign.length)process.exitCode=1;}else throw Error('generate <input-dir> | status <input-dir> <result-dir>');}
 module.exports={plan,status,generate};
 if(require.main===module)main();

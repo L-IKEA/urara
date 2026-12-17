@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const {load,scan,makeBatch,validate}=require('../scripts/example-context-queue.cjs');
 test('context queue partitions corpus, protects holdouts and validates staged results',()=>{
- const db=load(),report=scan(db),s=report.summary.counts;
+ const db=load({campaignBaseline:true}),report=scan(db),s=report.summary.counts;
  assert.equal(s.sentences,12613);assert.equal(s.wordTokens,101910);
  assert.ok(s.existingContext>=50);assert.equal(s.holdoutSentences,200);
  assert.equal(s.wordTokens,s.holdoutTokens+s.existingContext+s.decided+s.ordinary+s.annotate+s.review);

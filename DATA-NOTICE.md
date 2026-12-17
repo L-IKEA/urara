@@ -151,3 +151,6 @@ Build-time tool: Kuromoji.js 0.1.2, Apache-2.0, https://github.com/takuyaa/kurom
 
 ## Contextual gloss pilot (alpha.134)
 `docs/example-context.js` contains 50 AI-authored Korean contextual gloss drafts for 45 existing example sentences (source-bound IDs, fingerprints, token offsets/surfaces, lemma, reading and explanatory note). Based on the existing OpenJLPT/Tatoeba example corpus, distributed as CC BY-SA 4.0 with the existing source notices above. Not independently linguistically reviewed; no external runtime API or analyzer dictionary is added. Evaluation examples are excluded from the pilot.
+
+## Selected contextual gloss expansion (alpha.135)
+The existing 50 pilot drafts and 9,570 selected AI-authored Korean contextual gloss drafts (6,713 example sentences) are distributed in `docs/example-context.js`, CC BY-SA 4.0, derived from the existing OpenJLPT/Tatoeba examples. Original attribution and source IDs remain unchanged. Automated source attachment checks and AI sample review are not independent linguistic review; 2,597 flagged drafts and 808 original review requests remain excluded. Development-only decisions and review files outside `docs/` are not shipped by the PWA.

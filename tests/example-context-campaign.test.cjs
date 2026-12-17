@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {load,scan}=require('../scripts/example-context-queue.cjs'),{plan,status}=require('../scripts/example-context-campaign.cjs');
 const first=require('../data/context-queue/batch-n5-001.json');
 test('campaign covers each eligible target once and resumes after a valid batch',()=>{
- const db=load(),report=scan(db),p=plan(db,report,first),dir=fs.mkdtempSync(path.join(os.tmpdir(),'urara-campaign-'));
+ const db=load({campaignBaseline:true}),report=scan(db),p=plan(db,report,first),dir=fs.mkdtempSync(path.join(os.tmpdir(),'urara-campaign-'));
  try{
   assert.equal(p.manifest.totalTargets,29235);assert.equal(p.manifest.tiers.priority,16912);assert.equal(p.manifest.tiers.secondary,12323);
   assert.deepEqual(p.batches[0].batch,first);assert.equal(p.batches[0].name,'batch-n5-001.json');
