@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "level": "N1",
+  "tier": "priority",
+  "sentences": [
+    {
+      "id": 8777264,
+      "key": "18rceji",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "卵にはタンパク質が豊富に含まれているんですか？",
+      "furigana": "",
+      "ko": "달걀에는 단백질이 많이 들어 있나요?",
+      "en": "Are eggs a good source of protein?",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "卵",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "タンパク質",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "豊富",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "含まれている",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 18,
+          "surface": "んですか",
+          "reading": "んですか",
+          "word": true
+        },
+        {
+          "start": 22,
+          "surface": "？",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 12,
+          "end": 18,
+          "surface": "含まれている",
+          "reading": "",
+          "route": "annotate",
+          "score": 3,
+          "tier": "priority",
+          "reasons": [
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "含む",
+              "reading": "ふくむ",
+              "meaning": "포함하다",
+              "lang": "ko",
+              "form": "수동형 · 진행·상태형",
+              "pos": "v5m; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    }
+  ],
+  "targets": 1,
+  "batchId": "c231ba833c25a5f1f878beebf2ffd23869048e9bfac7bcd6b5b48155294ecebb"
+}

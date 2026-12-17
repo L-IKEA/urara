@@ -1,0 +1,5079 @@
+{
+  "schema": 1,
+  "level": "N1",
+  "tier": "priority",
+  "sentences": [
+    {
+      "id": 219591,
+      "key": "110dkix",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この本は心理学を取り扱っている。",
+      "furigana": "この{本|ほん}は{心理学|しんりがく}を{取|と}り{扱|あつか}っている。",
+      "ko": "이 책은 심리학을 다룬다.",
+      "en": "This book deals with psychology.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "本",
+          "reading": "ほん",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "心理",
+          "reading": "しんり",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "学",
+          "reading": "がく",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "取り扱っている",
+          "reading": "とりあつかっている",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 8,
+          "end": 15,
+          "surface": "取り扱っている",
+          "reading": "とりあつかっている",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "取り扱う",
+              "reading": "とりあつかう",
+              "meaning": "to treat; to handle; to deal in",
+              "lang": "en",
+              "form": "진행·상태형",
+              "pos": "v5u; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 219598,
+      "key": "1h1f02r",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この本は初心者にとって良い手本となる。",
+      "furigana": "この{本|ほん}は{初心者|しょしんしゃ}にとって{良|よ}い{手本|てほん}となる。",
+      "ko": "이 책은 초보자에게 좋은 본보기가 된다.",
+      "en": "This book is a good guide for beginners.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "本",
+          "reading": "ほん",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "初心者",
+          "reading": "しょしんしゃ",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "にとって",
+          "reading": "にとって",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "良い",
+          "reading": "よい",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "手本",
+          "reading": "てほん",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "と",
+          "reading": "と",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "なる",
+          "reading": "なる",
+          "word": true
+        },
+        {
+          "start": 18,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 11,
+          "end": 13,
+          "surface": "良い",
+          "reading": "よい",
+          "route": "annotate",
+          "score": 4,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme"
+          ],
+          "candidates": [
+            {
+              "base": "良い",
+              "reading": "よい",
+              "meaning": "좋다",
+              "lang": "ko",
+              "form": "",
+              "pos": "adj-i"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "surface": "手本",
+          "reading": "てほん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "手本",
+              "reading": "てほん",
+              "meaning": "model; pattern",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 16,
+          "end": 18,
+          "surface": "なる",
+          "reading": "なる",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "なる",
+              "reading": "なる",
+              "meaning": "되다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r; vi"
+            },
+            {
+              "base": "なる",
+              "reading": "なる",
+              "meaning": "되다, 변하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 219603,
+      "key": "1hva2h4",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この本は若い読者にも理解できる。",
+      "furigana": "この{本|ほん}は{若|わか}い{読者|どくしゃ}にも{理解|りかい}できる。",
+      "ko": "이 책은 어린 독자도 이해할 수 있다.",
+      "en": "This book is within the capacity of young readers.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "本",
+          "reading": "ほん",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "若い",
+          "reading": "わかい",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "読者",
+          "reading": "どくしゃ",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "も",
+          "reading": "も",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "理解",
+          "reading": "りかい",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "できる",
+          "reading": "できる",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 6,
+          "end": 8,
+          "surface": "読者",
+          "reading": "どくしゃ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "読者",
+              "reading": "どくしゃ",
+              "meaning": "reader",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 219643,
+      "key": "1ntauot",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この本は原書の要約版です。",
+      "furigana": "",
+      "ko": "이 책은 원서를 요약한 판본입니다.",
+      "en": "This book is abridged from the original.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "本",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "原書",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "要約",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "版",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "です",
+          "reading": "です",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 6,
+          "surface": "原書",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "原書",
+              "reading": "げんしょ",
+              "meaning": "original document",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 9,
+          "end": 10,
+          "surface": "版",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "版",
+              "reading": "はん",
+              "meaning": "edition",
+              "lang": "en",
+              "form": "",
+              "pos": "n; n-suf"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 219712,
+      "key": "14hb59q",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この本はかつてはベストセラーだったが、今は絶版になっている。",
+      "furigana": "この{本|ほん}はかつてはベストセラーだったが、{今|いま}は{絶版|ぜっぱん}になっている。",
+      "ko": "이 책은 한때 베스트셀러였지만 지금은 절판됐다.",
+      "en": "This book, which was once a best seller, is now out of print.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "本",
+          "reading": "ほん",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "かつて",
+          "reading": "かつて",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "ベストセラー",
+          "reading": "ベストセラー",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "だった",
+          "reading": "だった",
+          "word": true
+        },
+        {
+          "start": 17,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 18,
+          "surface": "、",
+          "reading": "",
+          "word": false
+        },
+        {
+          "start": 19,
+          "surface": "今",
+          "reading": "いま",
+          "word": true
+        },
+        {
+          "start": 20,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 21,
+          "surface": "絶版",
+          "reading": "ぜっぱん",
+          "word": true
+        },
+        {
+          "start": 23,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 24,
+          "surface": "なっている",
+          "reading": "なっている",
+          "word": true
+        },
+        {
+          "start": 29,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 7,
+          "surface": "かつて",
+          "reading": "かつて",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "かつて",
+              "reading": "かつて",
+              "meaning": "once; ever",
+              "lang": "en",
+              "form": "",
+              "pos": "adv; adj-no"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 8,
+          "end": 14,
+          "surface": "ベストセラー",
+          "reading": "ベストセラー",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "ベストセラー",
+              "reading": "ベストセラー",
+              "meaning": "best-seller",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 21,
+          "end": 23,
+          "surface": "絶版",
+          "reading": "ぜっぱん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "絶版",
+              "reading": "ぜっぱん",
+              "meaning": "out of print",
+              "lang": "en",
+              "form": "",
+              "pos": "n; adj-no"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 24,
+          "end": 29,
+          "surface": "なっている",
+          "reading": "なっている",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "なる",
+              "reading": "なる",
+              "meaning": "되다",
+              "lang": "ko",
+              "form": "진행·상태형",
+              "pos": "v5r; vi"
+            },
+            {
+              "base": "なる",
+              "reading": "なる",
+              "meaning": "되다, 변하다",
+              "lang": "ko",
+              "form": "진행·상태형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 219786,
+      "key": "q42go",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この本が図書館にあるかどうか問い合わせて下さい。",
+      "furigana": "この{本|ほん}が{図書館|としょかん}にあるかどうか{問|と}い{合|あ}わせて{下|くだ}さい。",
+      "ko": "이 책이 도서관에 있는지 문의해 주세요.",
+      "en": "Please ask whether they have this book at the library.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "本",
+          "reading": "ほん",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "図書館",
+          "reading": "としょかん",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "ある",
+          "reading": "ある",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "か",
+          "reading": "か",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "どう",
+          "reading": "どう",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "か",
+          "reading": "か",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "問い合わせて下さい",
+          "reading": "といあわせてください",
+          "word": true
+        },
+        {
+          "start": 23,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 8,
+          "end": 10,
+          "surface": "ある",
+          "reading": "ある",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "ある",
+              "reading": "ある",
+              "meaning": "있다(사물)",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r-i; vi"
+            },
+            {
+              "base": "ある",
+              "reading": "ある",
+              "meaning": "있다 (사물·일 등)",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r-i"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 14,
+          "end": 23,
+          "surface": "問い合わせて下さい",
+          "reading": "といあわせてください",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "問い合わせる",
+              "reading": "といあわせる",
+              "meaning": "to enquire; to seek information",
+              "lang": "en",
+              "form": "요청형",
+              "pos": "v1; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 219832,
+      "key": "skgzlx",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この方を玄関まで御案内しなさい。",
+      "furigana": "この{方|かた}を{玄関|げんかん}まで{御|ご}{案内|あんない}しなさい。",
+      "ko": "이분을 현관까지 안내해 드리세요.",
+      "en": "Show this gentleman to the front door.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "方",
+          "reading": "かた",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "玄関",
+          "reading": "げんかん",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "まで",
+          "reading": "まで",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "御",
+          "reading": "ご",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "案内しなさい",
+          "reading": "あんないしなさい",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 3,
+          "surface": "方",
+          "reading": "かた",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "方",
+              "reading": "かた",
+              "meaning": "분(사람), 방법",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 8,
+          "end": 9,
+          "surface": "御",
+          "reading": "ご",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "御",
+              "reading": "ご",
+              "meaning": "go-; honourable",
+              "lang": "en",
+              "form": "",
+              "pos": "pref"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 219847,
+      "key": "1ducfs0",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この報告書の写しを取りなさい。",
+      "furigana": "この{報告書|ほうこくしょ}の{写|うつ}しを{取|と}りなさい。",
+      "ko": "이 보고서를 복사하세요.",
+      "en": "Make a copy of this report.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "報告",
+          "reading": "ほうこく",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "書",
+          "reading": "しょ",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "写し",
+          "reading": "うつし",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "取りなさい",
+          "reading": "とりなさい",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 6,
+          "end": 8,
+          "surface": "写し",
+          "reading": "うつし",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "写す",
+              "reading": "うつす",
+              "meaning": "찍다, 베끼다",
+              "lang": "ko",
+              "form": "연용형",
+              "pos": "v5s; vt"
+            },
+            {
+              "base": "写し",
+              "reading": "うつし",
+              "meaning": "copy; duplicate; facsimile; transcript",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 9,
+          "end": 14,
+          "surface": "取りなさい",
+          "reading": "とりなさい",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "取る",
+              "reading": "とる",
+              "meaning": "잡다, 취하다",
+              "lang": "ko",
+              "form": "지시형",
+              "pos": "v5r; vt"
+            },
+            {
+              "base": "取る",
+              "reading": "とる",
+              "meaning": "잡다, 취하다, 얻다",
+              "lang": "ko",
+              "form": "지시형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 219854,
+      "key": "1pu1gx1",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この保険は何もかもカバーする。",
+      "furigana": "この{保険|ほけん}は{何|なに}もかもカバーする。",
+      "ko": "이 보험은 모든 것을 보장한다.",
+      "en": "This insurance covers everything.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "保険",
+          "reading": "ほけん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "何もかも",
+          "reading": "なにもかも",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "カバー",
+          "reading": "カバー",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "する",
+          "reading": "する",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "保険",
+          "reading": "ほけん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "保険",
+              "reading": "ほけん",
+              "meaning": "insurance; guarantee",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "surface": "する",
+          "reading": "する",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 219858,
+      "key": "hu1yoi",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この返答はほとんど脅迫に近い。",
+      "furigana": "この{返答|へんとう}はほとんど{脅迫|きょうはく}に{近|ちか}い。",
+      "ko": "이 답변은 거의 협박이나 다름없다.",
+      "en": "This answer almost amounts to a threat.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "返答",
+          "reading": "へんとう",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "ほとんど",
+          "reading": "ほとんど",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "脅迫",
+          "reading": "きょうはく",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "近い",
+          "reading": "ちかい",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "返答",
+          "reading": "へんとう",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "返答",
+              "reading": "へんとう",
+              "meaning": "reply",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vt; vi"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "脅迫",
+          "reading": "きょうはく",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "脅迫",
+              "reading": "きょうはく",
+              "meaning": "threat; menace; coercion; terrorism",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 219945,
+      "key": "ee7si3",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この仏像の年代は正確に推定することができない。",
+      "furigana": "",
+      "ko": "이 불상이 어느 시대에 만들어졌는지 정확히 추정할 수 없다.",
+      "en": "This Buddhist image cannot be dated exactly.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "仏像",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "年代",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "正確",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "推定",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "する",
+          "reading": "する",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "こと",
+          "reading": "こと",
+          "word": true
+        },
+        {
+          "start": 17,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 18,
+          "surface": "できない",
+          "reading": "できない",
+          "word": true
+        },
+        {
+          "start": 22,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "仏像",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "仏像",
+              "reading": "ぶつぞう",
+              "meaning": "Buddhist image (statue)",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "surface": "する",
+          "reading": "する",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "surface": "こと",
+          "reading": "こと",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "こと",
+              "reading": "こと",
+              "meaning": "일, 것",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            },
+            {
+              "base": "こと",
+              "reading": "こと",
+              "meaning": "일, 사실, 것",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 219948,
+      "key": "aa7xin",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この服装様式はパリに始まった。",
+      "furigana": "この{服装|ふくそう}{様式|ようしき}はパリに{始|はじ}まった。",
+      "ko": "이 옷차림은 파리에서 시작됐다.",
+      "en": "This style of costume originated in Paris.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "服装",
+          "reading": "ふくそう",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "様式",
+          "reading": "ようしき",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "パリ",
+          "reading": "パリ",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "始まった",
+          "reading": "はじまった",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 6,
+          "surface": "様式",
+          "reading": "ようしき",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "様式",
+              "reading": "ようしき",
+              "meaning": "style; form; pattern",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 219957,
+      "key": "11x6ffb",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この服はすぐしわになる。",
+      "furigana": "この{服|ふく}はすぐしわになる。",
+      "ko": "이 옷은 구김이 잘 생긴다.",
+      "en": "This dress creases easily.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "服",
+          "reading": "ふく",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "すぐ",
+          "reading": "すぐ",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "しわ",
+          "reading": "しわ",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "なる",
+          "reading": "なる",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 6,
+          "surface": "すぐ",
+          "reading": "すぐ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "すぐ",
+              "reading": "すぐ",
+              "meaning": "곧, 바로",
+              "lang": "ko",
+              "form": "",
+              "pos": "adv; n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "なる",
+          "reading": "なる",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "なる",
+              "reading": "なる",
+              "meaning": "되다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r; vi"
+            },
+            {
+              "base": "なる",
+              "reading": "なる",
+              "meaning": "되다, 변하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 220062,
+      "key": "hr12na",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この部屋からは町の見晴らしがよい。",
+      "furigana": "この{部屋|へや}からは{町|まち}の{見晴|みは}らしがよい。",
+      "ko": "이 방에서는 마을이 훤히 내려다보인다.",
+      "en": "This room commands a fine view of the city.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "部屋",
+          "reading": "へや",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "から",
+          "reading": "から",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "町",
+          "reading": "まち",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "見晴らし",
+          "reading": "みはらし",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "よい",
+          "reading": "よい",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 9,
+          "end": 13,
+          "surface": "見晴らし",
+          "reading": "みはらし",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "見晴らし",
+              "reading": "みはらし",
+              "meaning": "view",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 14,
+          "end": 16,
+          "surface": "よい",
+          "reading": "よい",
+          "route": "annotate",
+          "score": 4,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme"
+          ],
+          "candidates": [
+            {
+              "base": "よい",
+              "reading": "よい",
+              "meaning": "좋다",
+              "lang": "ko",
+              "form": "",
+              "pos": "adj-i"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 220074,
+      "key": "1nkc5io",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この布は裂けやすい。",
+      "furigana": "この{布|ぬの}は{裂|さ}けやすい。",
+      "ko": "이 천은 쉽게 찢어진다.",
+      "en": "This cloth tears easily.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "布",
+          "reading": "ぬの",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "裂け",
+          "reading": "さけ",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "やすい",
+          "reading": "やすい",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 6,
+          "surface": "裂け",
+          "reading": "さけ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "裂ける",
+              "reading": "さける",
+              "meaning": "to split; to tear; to burst",
+              "lang": "en",
+              "form": "연용형",
+              "pos": "v1; vi"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 220128,
+      "key": "1arztca",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この美術館には防火の設備がある。",
+      "furigana": "この{美術館|びじゅつかん}には{防火|ぼうか}の{設備|せつび}がある。",
+      "ko": "이 미술관에는 방화 설비가 있다.",
+      "en": "This museum is equipped with a fire prevention system.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "美術館",
+          "reading": "びじゅつかん",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "防火",
+          "reading": "ぼうか",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "設備",
+          "reading": "せつび",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "ある",
+          "reading": "ある",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 7,
+          "end": 9,
+          "surface": "防火",
+          "reading": "ぼうか",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "防火",
+              "reading": "ぼうか",
+              "meaning": "fire prevention; fire fighting; fire proof",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "surface": "ある",
+          "reading": "ある",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "ある",
+              "reading": "ある",
+              "meaning": "있다(사물)",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r-i; vi"
+            },
+            {
+              "base": "ある",
+              "reading": "ある",
+              "meaning": "있다 (사물·일 등)",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r-i"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 220169,
+      "key": "3j86qg",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この畑は良質の作物を産出する。",
+      "furigana": "この{畑|はたけ}は{良質|りょうしつ}の{作物|さくもつ}を{産出|さんしゅつ}する。",
+      "ko": "이 밭에서는 질 좋은 작물이 난다.",
+      "en": "These fields produce fine crops.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "畑",
+          "reading": "はたけ",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "良質",
+          "reading": "りょうしつ",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "作物",
+          "reading": "さくもつ",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "産出",
+          "reading": "さんしゅつ",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "する",
+          "reading": "する",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 6,
+          "surface": "良質",
+          "reading": "りょうしつ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "良質",
+              "reading": "りょうしつ",
+              "meaning": "good quality; superior quality",
+              "lang": "en",
+              "form": "",
+              "pos": "adj-na; adj-no; n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "surface": "産出",
+          "reading": "さんしゅつ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "産出",
+              "reading": "さんしゅつ",
+              "meaning": "yield; produce",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vt"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "surface": "する",
+          "reading": "する",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 220184,
+      "key": "1wn6xlp",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この箱はかさばりすぎて運べない。",
+      "furigana": "この{箱|はこ}はかさばりすぎて{運|はこ}べない。",
+      "ko": "이 상자는 부피가 너무 커서 옮길 수 없다.",
+      "en": "This box is too bulky to carry.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "箱",
+          "reading": "はこ",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "かさばり",
+          "reading": "かさばり",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "すぎて",
+          "reading": "すぎて",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "運べない",
+          "reading": "はこべない",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 8,
+          "end": 11,
+          "surface": "すぎて",
+          "reading": "すぎて",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "すぎる",
+              "reading": "すぎる",
+              "meaning": "지나가다, 지나치다, 너무 ~하다",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "v1"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 11,
+          "end": 15,
+          "surface": "運べない",
+          "reading": "はこべない",
+          "route": "annotate",
+          "score": 3,
+          "tier": "priority",
+          "reasons": [
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "運ぶ",
+              "reading": "はこぶ",
+              "meaning": "나르다",
+              "lang": "ko",
+              "form": "가능 부정형",
+              "pos": "v5b; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 220186,
+      "key": "t280xb",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この箱はテーブルの代用となる。",
+      "furigana": "この{箱|はこ}はテーブルの{代用|だいよう}となる。",
+      "ko": "이 상자는 탁자 대신 쓸 수 있다.",
+      "en": "This box will serve as a table.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "箱",
+          "reading": "はこ",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "テーブル",
+          "reading": "テーブル",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "代用",
+          "reading": "だいよう",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "と",
+          "reading": "と",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "なる",
+          "reading": "なる",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "代用",
+          "reading": "だいよう",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "代用",
+              "reading": "だいよう",
+              "meaning": "substitution",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vt; adj-no"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "surface": "なる",
+          "reading": "なる",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "なる",
+              "reading": "なる",
+              "meaning": "되다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r; vi"
+            },
+            {
+              "base": "なる",
+              "reading": "なる",
+              "meaning": "되다, 변하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 220204,
+      "key": "8hlo8d",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この爆弾はたくさんの人を殺すことができる。",
+      "furigana": "この{爆弾|ばくだん}はたくさんの{人|ひと}を{殺|ころ}すことができる。",
+      "ko": "이 폭탄은 많은 사람의 목숨을 앗아갈 수 있다.",
+      "en": "This bomb can kill many people.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "爆弾",
+          "reading": "ばくだん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "たくさん",
+          "reading": "たくさん",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "人",
+          "reading": "ひと",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "殺す",
+          "reading": "ころす",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "こと",
+          "reading": "こと",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 17,
+          "surface": "できる",
+          "reading": "できる",
+          "word": true
+        },
+        {
+          "start": 20,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "爆弾",
+          "reading": "ばくだん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "爆弾",
+              "reading": "ばくだん",
+              "meaning": "bomb",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 14,
+          "end": 16,
+          "surface": "こと",
+          "reading": "こと",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "こと",
+              "reading": "こと",
+              "meaning": "일, 것",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            },
+            {
+              "base": "こと",
+              "reading": "こと",
+              "meaning": "일, 사실, 것",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 220218,
+      "key": "jugcwo",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この年鑑には美しい写真がたくさん載っている。",
+      "furigana": "この{年鑑|ねんかん}には{美|うつく}しい{写真|しゃしん}がたくさん{載|の}っている。",
+      "ko": "이 연감에는 아름다운 사진이 많이 실려 있다.",
+      "en": "This yearbook is illustrated with a lot of beautiful photographs.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "年鑑",
+          "reading": "ねんかん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "美しい",
+          "reading": "うつくしい",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "写真",
+          "reading": "しゃしん",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "たくさん",
+          "reading": "たくさん",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "載っている",
+          "reading": "のっている",
+          "word": true
+        },
+        {
+          "start": 21,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "年鑑",
+          "reading": "ねんかん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "年鑑",
+              "reading": "ねんかん",
+              "meaning": "yearbook",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 220224,
+      "key": "n8wsqh",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この任務はすべての任務に優先する。",
+      "furigana": "この{任務|にんむ}はすべての{任務|にんむ}に{優先|ゆうせん}する。",
+      "ko": "이 임무는 다른 모든 임무보다 우선한다.",
+      "en": "This duty has priority over all others.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "任務",
+          "reading": "にんむ",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "すべて",
+          "reading": "すべて",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "任務",
+          "reading": "にんむ",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "優先",
+          "reading": "ゆうせん",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "する",
+          "reading": "する",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "任務",
+          "reading": "にんむ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "任務",
+              "reading": "にんむ",
+              "meaning": "duty; function; office; mission; task",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "任務",
+          "reading": "にんむ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "任務",
+              "reading": "にんむ",
+              "meaning": "duty; function; office; mission; task",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "surface": "優先",
+          "reading": "ゆうせん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "優先",
+              "reading": "ゆうせん",
+              "meaning": "preference; priority",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vt; vi; adj-no"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 14,
+          "end": 16,
+          "surface": "する",
+          "reading": "する",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 220416,
+      "key": "b5tp8g",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この店は紳士用品を扱っている。",
+      "furigana": "この{店|みせ}は{紳士|しんし}{用品|ようひん}を{扱|あつか}っている。",
+      "ko": "이 가게는 남성용품을 취급하고 있다.",
+      "en": "This shop carries men's clothing.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "店",
+          "reading": "みせ",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "紳士",
+          "reading": "しんし",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "用品",
+          "reading": "ようひん",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "扱っている",
+          "reading": "あつかっている",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 6,
+          "surface": "紳士",
+          "reading": "しんし",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "紳士",
+              "reading": "しんし",
+              "meaning": "gentleman",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 6,
+          "end": 8,
+          "surface": "用品",
+          "reading": "ようひん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "用品",
+              "reading": "ようひん",
+              "meaning": "articles; supplies; parts",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 220441,
+      "key": "4jxide",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この店ではちゃんとした身なりをしなさい。",
+      "furigana": "この{店|みせ}ではちゃんとした{身|み}なりをしなさい。",
+      "ko": "이 가게에서는 옷차림을 단정하게 하세요.",
+      "en": "You are expected to dress well for this shop.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "店",
+          "reading": "みせ",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "で",
+          "reading": "で",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "ちゃんと",
+          "reading": "ちゃんと",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "した",
+          "reading": "した",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "身なり",
+          "reading": "みなり",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "しなさい",
+          "reading": "しなさい",
+          "word": true
+        },
+        {
+          "start": 19,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "した",
+          "reading": "した",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        },
+        {
+          "start": 11,
+          "end": 14,
+          "surface": "身なり",
+          "reading": "みなり",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "身なり",
+              "reading": "みなり",
+              "meaning": "personal appearance",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 15,
+          "end": 19,
+          "surface": "しなさい",
+          "reading": "しなさい",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "지시형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "지시형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "지시형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 220537,
+      "key": "gtjnfl",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この町には大きな公立図書館がある。",
+      "furigana": "",
+      "ko": "이 마을에는 큰 공립 도서관이 있다.",
+      "en": "This town boasts a large public library.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "町",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "大きな",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "公立",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "図書館",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "ある",
+          "reading": "ある",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 8,
+          "end": 10,
+          "surface": "公立",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "公立",
+              "reading": "こうりつ",
+              "meaning": "public (institution)",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 14,
+          "end": 16,
+          "surface": "ある",
+          "reading": "ある",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "ある",
+              "reading": "ある",
+              "meaning": "있다(사물)",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r-i; vi"
+            },
+            {
+              "base": "ある",
+              "reading": "ある",
+              "meaning": "있다 (사물·일 등)",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r-i"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 220553,
+      "key": "1703cao",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この駐車券に判を押して下さい。",
+      "furigana": "",
+      "ko": "이 주차권에 도장을 찍어 주세요.",
+      "en": "Can you validate this parking ticket?",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "駐車",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "券",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "判",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "押して下さい",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 6,
+          "end": 7,
+          "surface": "判",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "判",
+              "reading": "はん",
+              "meaning": "seal; stamp; monogram signature; judgment",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 220583,
+      "key": "1xk186k",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この地点では海は狭くなって海峡となっている。",
+      "furigana": "この{地点|ちてん}では{海|うみ}は{狭|せま}くなって{海峡|かいきょう}となっている。",
+      "ko": "이 지점에서는 바다가 좁아져 해협을 이룬다.",
+      "en": "At this point the sea narrows into a strait.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "地点",
+          "reading": "ちてん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "で",
+          "reading": "で",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "海",
+          "reading": "うみ",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "狭く",
+          "reading": "せまく",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "なって",
+          "reading": "なって",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "海峡",
+          "reading": "かいきょう",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "と",
+          "reading": "と",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "なっている",
+          "reading": "なっている",
+          "word": true
+        },
+        {
+          "start": 21,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 10,
+          "end": 13,
+          "surface": "なって",
+          "reading": "なって",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "なる",
+              "reading": "なる",
+              "meaning": "되다",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "v5r; vi"
+            },
+            {
+              "base": "なる",
+              "reading": "なる",
+              "meaning": "되다, 변하다",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "surface": "海峡",
+          "reading": "かいきょう",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "海峡",
+              "reading": "かいきょう",
+              "meaning": "channel",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 16,
+          "end": 21,
+          "surface": "なっている",
+          "reading": "なっている",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "なる",
+              "reading": "なる",
+              "meaning": "되다",
+              "lang": "ko",
+              "form": "진행·상태형",
+              "pos": "v5r; vi"
+            },
+            {
+              "base": "なる",
+              "reading": "なる",
+              "meaning": "되다, 변하다",
+              "lang": "ko",
+              "form": "진행·상태형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 220603,
+      "key": "1vg354m",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この地域はきわめて孤立している。",
+      "furigana": "この{地域|ちいき}はきわめて{孤立|こりつ}している。",
+      "ko": "이 지역은 심하게 고립돼 있다.",
+      "en": "This area is extremely isolated.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "地域",
+          "reading": "ちいき",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "きわめて",
+          "reading": "きわめて",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "孤立",
+          "reading": "こりつ",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "している",
+          "reading": "している",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "孤立",
+          "reading": "こりつ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "孤立",
+              "reading": "こりつ",
+              "meaning": "isolation; helplessness",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vi"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 11,
+          "end": 15,
+          "surface": "している",
+          "reading": "している",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "ている형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "ている형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "ている형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 220632,
+      "key": "1wekeh9",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この暖房装置は石油を燃料とする。",
+      "furigana": "",
+      "ko": "이 난방 장치는 석유를 연료로 쓴다.",
+      "en": "This heating system burns oil.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "暖房",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "装置",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "石油",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "燃料",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "と",
+          "reading": "と",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "する",
+          "reading": "する",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 10,
+          "end": 12,
+          "surface": "燃料",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "燃料",
+              "reading": "ねんりょう",
+              "meaning": "fuel",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "surface": "する",
+          "reading": "する",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 220634,
+      "key": "1cqupml",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この探検には、お金がかかる。",
+      "furigana": "この{探検|たんけん}には、お{金|かね}がかかる。",
+      "ko": "이 탐험에는 돈이 든다.",
+      "en": "This expedition will be expensive.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "探検",
+          "reading": "たんけん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "、",
+          "reading": "",
+          "word": false
+        },
+        {
+          "start": 7,
+          "surface": "お金",
+          "reading": "おかね",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "かかる",
+          "reading": "かかる",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "探検",
+          "reading": "たんけん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "探検",
+              "reading": "たんけん",
+              "meaning": "exploration; expedition",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 220666,
+      "key": "og2v8r",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この大学には１万人の学生がいる。",
+      "furigana": "",
+      "ko": "이 대학에는 학생이 만 명 있다.",
+      "en": "There are ten thousand students in this university.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "大学",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "１",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "万",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "人",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "学生",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "いる",
+          "reading": "いる",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 8,
+          "end": 9,
+          "surface": "人",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "人",
+              "reading": "ひと",
+              "meaning": "사람",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            },
+            {
+              "base": "人",
+              "reading": "じん",
+              "meaning": "man; person; people",
+              "lang": "en",
+              "form": "",
+              "pos": "suf"
+            },
+            {
+              "base": "人",
+              "reading": "にん",
+              "meaning": "사람 수를 세는 단위",
+              "lang": "ko",
+              "form": "",
+              "pos": "n-suf"
+            },
+            {
+              "base": "人",
+              "reading": "じん",
+              "meaning": "사람, ~인 (접미사)",
+              "lang": "ko",
+              "form": "",
+              "pos": "n-suf"
+            }
+          ],
+          "candidateCount": 4
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "surface": "いる",
+          "reading": "いる",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "いる",
+              "reading": "いる",
+              "meaning": "있다(사람·동물)",
+              "lang": "ko",
+              "form": "",
+              "pos": "aux-v; v1"
+            },
+            {
+              "base": "いる",
+              "reading": "いる",
+              "meaning": "필요하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            },
+            {
+              "base": "いる",
+              "reading": "いる",
+              "meaning": "있다 (사람·동물 등)",
+              "lang": "ko",
+              "form": "",
+              "pos": "v1"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 220727,
+      "key": "asx08d",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この素材は決してすり減ったりしない。",
+      "furigana": "",
+      "ko": "이 소재는 결코 닳지 않는다.",
+      "en": "This material never wears out.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "素材",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "決して",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "すり減っ",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "たり",
+          "reading": "たり",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "しない",
+          "reading": "しない",
+          "word": true
+        },
+        {
+          "start": 17,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "素材",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "素材",
+              "reading": "そざい",
+              "meaning": "raw materials; subject matter",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 14,
+          "end": 17,
+          "surface": "しない",
+          "reading": "しない",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "부정형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "부정형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "부정형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 220780,
+      "key": "19vs13m",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この線はあの線に平行です。",
+      "furigana": "この{線|せん}はあの{線|せん}に{平行|へいこう}です。",
+      "ko": "이 선은 저 선과 평행합니다.",
+      "en": "This line is parallel to that.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "線",
+          "reading": "せん",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "あの",
+          "reading": "あの",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "線",
+          "reading": "せん",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "平行",
+          "reading": "へいこう",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "です",
+          "reading": "です",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 8,
+          "end": 10,
+          "surface": "平行",
+          "reading": "へいこう",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "平行",
+              "reading": "へいこう",
+              "meaning": "(going) side by side; concurrent; abreast; at the same time; occurring together; parallel; parallelism",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vi; adj-no"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 220783,
+      "key": "itbwnk",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この潜水時計は少し値段が高すぎます。",
+      "furigana": "",
+      "ko": "이 잠수용 시계는 가격이 조금 비쌉니다.",
+      "en": "This diver's watch is a little too expensive.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "潜水",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "時計",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "少し",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "値段",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "高",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "すぎます",
+          "reading": "すぎます",
+          "word": true
+        },
+        {
+          "start": 17,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "潜水",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "潜水",
+              "reading": "せんすい",
+              "meaning": "diving",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vi"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 12,
+          "end": 13,
+          "surface": "高",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "高",
+              "reading": "たか",
+              "meaning": "quantity; amount; volume; number; amount of money",
+              "lang": "en",
+              "form": "",
+              "pos": "n; n-suf"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 13,
+          "end": 17,
+          "surface": "すぎます",
+          "reading": "すぎます",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "すぎる",
+              "reading": "すぎる",
+              "meaning": "지나가다, 지나치다, 너무 ~하다",
+              "lang": "ko",
+              "form": "정중형",
+              "pos": "v1"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 220918,
+      "key": "u6qyrg",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この晴天が週末まで続くことを望む。",
+      "furigana": "この{晴天|せいてん}が{週末|しゅうまつ}まで{続|つづ}くことを{望|のぞ}む。",
+      "ko": "이 맑은 날씨가 주말까지 이어지면 좋겠다.",
+      "en": "I hope this fine weather lasts till the weekend.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "晴天",
+          "reading": "せいてん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "週末",
+          "reading": "しゅうまつ",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "まで",
+          "reading": "まで",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "続く",
+          "reading": "つづく",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "こと",
+          "reading": "こと",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "望む",
+          "reading": "のぞむ",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "晴天",
+          "reading": "せいてん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "晴天",
+              "reading": "せいてん",
+              "meaning": "fine weather",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "surface": "こと",
+          "reading": "こと",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "こと",
+              "reading": "こと",
+              "meaning": "일, 것",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            },
+            {
+              "base": "こと",
+              "reading": "こと",
+              "meaning": "일, 사실, 것",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 220924,
+      "key": "nc6z8s",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この政策の結果、物価が大幅に上昇した。",
+      "furigana": "",
+      "ko": "이 정책의 결과로 물가가 크게 상승했다.",
+      "en": "Prices rose drastically as a result of this policy.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "政策",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "結果",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "、",
+          "reading": "",
+          "word": false
+        },
+        {
+          "start": 8,
+          "surface": "物価",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "大幅",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "上昇",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "した",
+          "reading": "した",
+          "word": true
+        },
+        {
+          "start": 18,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 11,
+          "end": 13,
+          "surface": "大幅",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "大幅",
+              "reading": "おおはば",
+              "meaning": "full width; large scale; drastic",
+              "lang": "en",
+              "form": "",
+              "pos": "adj-na; n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 14,
+          "end": 16,
+          "surface": "上昇",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "上昇",
+              "reading": "じょうしょう",
+              "meaning": "rising; ascending; climbing",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vi; adj-no"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 16,
+          "end": 18,
+          "surface": "した",
+          "reading": "した",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 220925,
+      "key": "v3u2l6",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この政策で物価は大幅に値上がりした。",
+      "furigana": "",
+      "ko": "이 정책으로 물가가 크게 올랐다.",
+      "en": "This policy resulted in a great rise in prices.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "政策",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "で",
+          "reading": "で",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "物価",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "大幅",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "値上がり",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "した",
+          "reading": "した",
+          "word": true
+        },
+        {
+          "start": 17,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 8,
+          "end": 10,
+          "surface": "大幅",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "大幅",
+              "reading": "おおはば",
+              "meaning": "full width; large scale; drastic",
+              "lang": "en",
+              "form": "",
+              "pos": "adj-na; n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "surface": "した",
+          "reading": "した",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 220963,
+      "key": "gwls21",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この水着は伸縮性のある素材でできている。",
+      "furigana": "この{水着|みずぎ}は{伸縮性|しんしゅくせい}のある{素材|そざい}でできている。",
+      "ko": "이 수영복은 신축성 있는 소재로 만들었다.",
+      "en": "This swimming suit is made of elastic material.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "水着",
+          "reading": "みずぎ",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "伸縮",
+          "reading": "しんしゅく",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "性",
+          "reading": "せい",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "ある",
+          "reading": "ある",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "素材",
+          "reading": "そざい",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "で",
+          "reading": "で",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "できている",
+          "reading": "できている",
+          "word": true
+        },
+        {
+          "start": 19,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "ある",
+          "reading": "ある",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "ある",
+              "reading": "ある",
+              "meaning": "있다(사물)",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r-i; vi"
+            },
+            {
+              "base": "ある",
+              "reading": "ある",
+              "meaning": "있다 (사물·일 등)",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r-i"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "surface": "素材",
+          "reading": "そざい",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "素材",
+              "reading": "そざい",
+              "meaning": "raw materials; subject matter",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 220987,
+      "key": "uvcdfq",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "この図解は地球の深い内部を示している。",
+      "furigana": "",
+      "ko": "이 그림은 지구 깊숙한 내부 구조를 보여 준다.",
+      "en": "The illustration shows the deep interior.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "この",
+          "reading": "この",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "図解",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "地球",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "深い",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "内部",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "示している",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 18,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 10,
+          "end": 12,
+          "surface": "内部",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "内部",
+              "reading": "ないぶ",
+              "meaning": "interior; inside; internal",
+              "lang": "en",
+              "form": "",
+              "pos": "n; adj-no"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    }
+  ],
+  "targets": 80,
+  "batchId": "89e2b667344b6c1b7a7dcdabcddd40d3ec912c4c958139514d6a5b1fedc99c9f"
+}

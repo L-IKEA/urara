@@ -1,0 +1,5350 @@
+{
+  "schema": 1,
+  "level": "N1",
+  "tier": "priority",
+  "sentences": [
+    {
+      "id": 101219,
+      "key": "nm4uhh",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は犯行に及んだと信じられていた。",
+      "furigana": "{彼|かれ}は{犯行|はんこう}に{及|およ}んだと{信|しん}じられていた。",
+      "ko": "사람들은 그가 범행을 저질렀다고 믿었다.",
+      "en": "He was believed to have committed the crime.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "犯行",
+          "reading": "はんこう",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "及んだ",
+          "reading": "およんだ",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "と",
+          "reading": "と",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "信じられていた",
+          "reading": "しんじられていた",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 5,
+          "end": 8,
+          "surface": "及んだ",
+          "reading": "およんだ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "及ぶ",
+              "reading": "およぶ",
+              "meaning": "to reach; to come up to; to amount to; to befall; to happen to; to extend; to match; to equal",
+              "lang": "en",
+              "form": "과거형",
+              "pos": "v5b; vi"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 9,
+          "end": 16,
+          "surface": "信じられていた",
+          "reading": "しんじられていた",
+          "route": "annotate",
+          "score": 3,
+          "tier": "priority",
+          "reasons": [
+            "complex-inflection"
+          ],
+          "candidates": [
+            {
+              "base": "信じる",
+              "reading": "しんじる",
+              "meaning": "믿다",
+              "lang": "ko",
+              "form": "가능·수동·존경형 · 과거 진행형",
+              "pos": "v1; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 101220,
+      "key": "hec8l2",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は犯した罪を悔いて、白状した。",
+      "furigana": "{彼|かれ}は{犯|おか}した{罪|つみ}を{悔|く}いて、{白状|はくじょう}した。",
+      "ko": "그는 죄를 뉘우치고 자백했다.",
+      "en": "He repented and confessed his crime.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "犯した",
+          "reading": "おかした",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "罪",
+          "reading": "つみ",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "悔い",
+          "reading": "くい",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "て",
+          "reading": "て",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "、",
+          "reading": "",
+          "word": false
+        },
+        {
+          "start": 11,
+          "surface": "白状",
+          "reading": "はくじょう",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "した",
+          "reading": "した",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 5,
+          "surface": "犯した",
+          "reading": "おかした",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "犯す",
+              "reading": "おかす",
+              "meaning": "to commit; to perpetrate; to violate; to rape",
+              "lang": "en",
+              "form": "과거형",
+              "pos": "v5s; vt"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "surface": "白状",
+          "reading": "はくじょう",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "白状",
+              "reading": "はくじょう",
+              "meaning": "confession",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vt"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "surface": "した",
+          "reading": "した",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 101221,
+      "key": "1rpb70r",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は犯した罪の大きさを悟った。",
+      "furigana": "{彼|かれ}は{犯|おか}した{罪|つみ}の{大|おお}きさを{悟|さと}った。",
+      "ko": "그는 자신이 저지른 죄가 얼마나 큰지 깨달았다.",
+      "en": "He realized the magnitude of his crime.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "犯した",
+          "reading": "おかした",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "罪",
+          "reading": "つみ",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "大きさ",
+          "reading": "おおきさ",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "悟った",
+          "reading": "さとった",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 5,
+          "surface": "犯した",
+          "reading": "おかした",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "犯す",
+              "reading": "おかす",
+              "meaning": "to commit; to perpetrate; to violate; to rape",
+              "lang": "en",
+              "form": "과거형",
+              "pos": "v5s; vt"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 11,
+          "end": 14,
+          "surface": "悟った",
+          "reading": "さとった",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "悟る",
+              "reading": "さとる",
+              "meaning": "to attain enlightenment; to perceive; to understand; to discern",
+              "lang": "en",
+              "form": "과거형",
+              "pos": "v5r; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 101230,
+      "key": "1gudylx",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は判断を誤った。",
+      "furigana": "{彼|かれ}は{判断|はんだん}を{誤|あやま}った。",
+      "ko": "그는 판단을 잘못했다.",
+      "en": "He erred in his judgement.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "判断",
+          "reading": "はんだん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "誤った",
+          "reading": "あやまった",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 5,
+          "end": 8,
+          "surface": "誤った",
+          "reading": "あやまった",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "誤る",
+              "reading": "あやまる",
+              "meaning": "to make a mistake",
+              "lang": "en",
+              "form": "과거형",
+              "pos": "v5r; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 101286,
+      "key": "1j9m9a7",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は背が高く骨組みのがっちりした人だ。",
+      "furigana": "{彼|かれ}は{背|せ}が{高|たか}く{骨組|ほねぐ}みのがっちりした{人|ひと}だ。",
+      "ko": "그는 키가 크고 골격이 탄탄한 사람이다.",
+      "en": "He is a tall and strongly built man.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "背",
+          "reading": "せ",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "高く",
+          "reading": "たかく",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "骨組み",
+          "reading": "ほねぐみ",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "がっちり",
+          "reading": "がっちり",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "した",
+          "reading": "した",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "人",
+          "reading": "ひと",
+          "word": true
+        },
+        {
+          "start": 17,
+          "surface": "だ",
+          "reading": "だ",
+          "word": true
+        },
+        {
+          "start": 18,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 3,
+          "surface": "背",
+          "reading": "せ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "背",
+              "reading": "せ",
+              "meaning": "키, 등",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 10,
+          "end": 14,
+          "surface": "がっちり",
+          "reading": "がっちり",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "がっちり",
+              "reading": "がっちり",
+              "meaning": "solidly built; tightly; shrewd; calculating",
+              "lang": "en",
+              "form": "",
+              "pos": "adv; adv-to; vs"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 14,
+          "end": 16,
+          "surface": "した",
+          "reading": "した",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 101307,
+      "key": "61slzk",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は馬の善し悪しを見る目は確かだ。",
+      "furigana": "{彼|かれ}は{馬|うま}の{善|よ}し{悪|あ}しを{見|み}る{目|め}は{確|たし}かだ。",
+      "ko": "그는 말의 좋고 나쁨을 보는 눈이 정확하다.",
+      "en": "He is a good judge of horses.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "馬",
+          "reading": "うま",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "善し悪し",
+          "reading": "よしあし",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "見る",
+          "reading": "みる",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "目",
+          "reading": "め",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "確か",
+          "reading": "たしか",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "だ",
+          "reading": "だ",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 8,
+          "surface": "善し悪し",
+          "reading": "よしあし",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "善し悪し",
+              "reading": "よしあし",
+              "meaning": "good or bad; merits or demerits; quality; suitability",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "見る",
+          "reading": "みる",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "見る",
+              "reading": "みる",
+              "meaning": "보다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v1; vt"
+            },
+            {
+              "base": "見る",
+              "reading": "みる",
+              "meaning": "보다; 시험 삼아 ~해 보다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v1"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 101326,
+      "key": "1o2yy8",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は農園を売って大金をにぎった。",
+      "furigana": "{彼|かれ}は{農園|のうえん}を{売|う}って{大金|たいきん}をにぎった。",
+      "ko": "그는 농장을 팔아 큰돈을 손에 넣었다.",
+      "en": "He realized a large sum by the sale of the plantation.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "農園",
+          "reading": "のうえん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "売って",
+          "reading": "うって",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "大金",
+          "reading": "たいきん",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "にぎっ",
+          "reading": "にぎっ",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "た",
+          "reading": "た",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 8,
+          "end": 10,
+          "surface": "大金",
+          "reading": "たいきん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "大金",
+              "reading": "たいきん",
+              "meaning": "great cost",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 101367,
+      "key": "frmeng",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は年の割には老けて見える。",
+      "furigana": "{彼|かれ}は{年|とし}の{割|わり}には{老|ふ}けて{見|み}える。",
+      "ko": "그는 나이에 비해 늙어 보인다.",
+      "en": "He looks old for his age.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "年",
+          "reading": "とし",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "割",
+          "reading": "わり",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "老けて",
+          "reading": "ふけて",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "見える",
+          "reading": "みえる",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 7,
+          "end": 10,
+          "surface": "老けて",
+          "reading": "ふけて",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "老ける",
+              "reading": "ふける",
+              "meaning": "to age",
+              "lang": "en",
+              "form": "て형",
+              "pos": "v1; vi"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 101583,
+      "key": "1gq4lki",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は読書をし、その傍らで妻が手袋を編んでいた。",
+      "furigana": "{彼|かれ}は{読書|どくしょ}をし、その{傍|かたわ}らで{妻|#1294330}が{手袋|てぶくろ}を{編|あ}んでいた。",
+      "ko": "그는 책을 읽고, 그 옆에서 아내는 장갑을 뜨고 있었다.",
+      "en": "He sat reading, with his wife knitting a pair of gloves beside him.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "読書",
+          "reading": "どくしょ",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "し",
+          "reading": "し",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "、",
+          "reading": "",
+          "word": false
+        },
+        {
+          "start": 7,
+          "surface": "その",
+          "reading": "その",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "傍ら",
+          "reading": "かたわら",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "で",
+          "reading": "で",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "妻",
+          "reading": "#1294330",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "手袋",
+          "reading": "てぶくろ",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 17,
+          "surface": "編んでいた",
+          "reading": "あんでいた",
+          "word": true
+        },
+        {
+          "start": 22,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 5,
+          "end": 6,
+          "surface": "し",
+          "reading": "し",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "연용형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "연용형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "연용형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        },
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "傍ら",
+          "reading": "かたわら",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "傍ら",
+              "reading": "かたわら",
+              "meaning": "beside(s); while; nearby",
+              "lang": "en",
+              "form": "",
+              "pos": "adj-no; n; adv"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 101609,
+      "key": "1odipzv",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は独占に反対していた。",
+      "furigana": "{彼|かれ}は{独占|どくせん}に{反対|はんたい}していた。",
+      "ko": "그는 독점에 반대했다.",
+      "en": "He was opposed to monopolies.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "独占",
+          "reading": "どくせん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "反対していた",
+          "reading": "はんたいしていた",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "独占",
+          "reading": "どくせん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "独占",
+              "reading": "どくせん",
+              "meaning": "monopoly",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 101719,
+      "key": "s8hy7",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は糖尿病のどんな兆しにも注意していた。",
+      "furigana": "{彼|かれ}は{糖尿病|とうにょうびょう}のどんな{兆|きざ}しにも{注意|ちゅうい}していた。",
+      "ko": "그는 당뇨병의 징후가 조금이라도 나타나는지 주의를 기울였다.",
+      "en": "He was watchful for any sign of diabetes.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "糖尿",
+          "reading": "とうにょう",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "病",
+          "reading": "びょう",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "どんな",
+          "reading": "どんな",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "兆し",
+          "reading": "きざし",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "も",
+          "reading": "も",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "注意していた",
+          "reading": "ちゅういしていた",
+          "word": true
+        },
+        {
+          "start": 19,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "兆し",
+          "reading": "きざし",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "兆し",
+              "reading": "きざし",
+              "meaning": "signs; omen; symptoms",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 101748,
+      "key": "4deced",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は盗みをするような人ではない。",
+      "furigana": "{彼|かれ}は{盗|ぬす}みをするような{人|ひと}ではない。",
+      "ko": "그는 남의 물건을 훔칠 만한 사람이 아니다.",
+      "en": "He isn't the kind of person who steals.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "盗み",
+          "reading": "ぬすみ",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "する",
+          "reading": "する",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "ような",
+          "reading": "ような",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "人",
+          "reading": "ひと",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "ではない",
+          "reading": "ではない",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "盗み",
+          "reading": "ぬすみ",
+          "route": "annotate",
+          "score": 4,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas"
+          ],
+          "candidates": [
+            {
+              "base": "盗む",
+              "reading": "ぬすむ",
+              "meaning": "훔치다",
+              "lang": "ko",
+              "form": "연용형",
+              "pos": "v5m; vt"
+            },
+            {
+              "base": "盗み",
+              "reading": "ぬすみ",
+              "meaning": "stealing",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 5,
+          "end": 7,
+          "surface": "する",
+          "reading": "する",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 101764,
+      "key": "163cdd6",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は東京銀行へ就職の願書を出した。",
+      "furigana": "{彼|かれ}は{東京|とうきょう}{銀行|ぎんこう}へ{就職|しゅうしょく}の{願書|がんしょ}を{出|だ}した。",
+      "ko": "그는 도쿄은행에 입사 지원서를 냈다.",
+      "en": "He applied for a job with the Bank of Tokyo.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "東京銀行",
+          "reading": "とうきょうぎんこう",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "へ",
+          "reading": "へ",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "就職",
+          "reading": "しゅうしょく",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "願書",
+          "reading": "がんしょ",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "出した",
+          "reading": "だした",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 10,
+          "end": 12,
+          "surface": "願書",
+          "reading": "がんしょ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "願書",
+              "reading": "がんしょ",
+              "meaning": "written application or petition",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 13,
+          "end": 16,
+          "surface": "出した",
+          "reading": "だした",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "出す",
+              "reading": "だす",
+              "meaning": "내다, 꺼내다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5s; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 101765,
+      "key": "da8wo9",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は東京近郊に住んでいる。",
+      "furigana": "",
+      "ko": "그는 도쿄 근교에 살고 있다.",
+      "en": "He lives in the suburbs of Tokyo.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "東京",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "近郊",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "住んでいる",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 6,
+          "surface": "近郊",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "近郊",
+              "reading": "きんこう",
+              "meaning": "suburbs; outskirts",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 101789,
+      "key": "1baw3pb",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は党を内部から改革しようとした。",
+      "furigana": "{彼|かれ}は{党|とう}を{内部|ないぶ}から{改革|かいかく}しようとした。",
+      "ko": "그는 당을 내부에서부터 개혁하려 했다.",
+      "en": "He tried to reform the party from within.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "党",
+          "reading": "とう",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "内部",
+          "reading": "ないぶ",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "から",
+          "reading": "から",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "改革",
+          "reading": "かいかく",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "しよう",
+          "reading": "しよう",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "と",
+          "reading": "と",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "した",
+          "reading": "した",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 6,
+          "surface": "内部",
+          "reading": "ないぶ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "内部",
+              "reading": "ないぶ",
+              "meaning": "interior; inside; internal",
+              "lang": "en",
+              "form": "",
+              "pos": "n; adj-no"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 8,
+          "end": 10,
+          "surface": "改革",
+          "reading": "かいかく",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "改革",
+              "reading": "かいかく",
+              "meaning": "reform; reformation; innovation",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vt"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 10,
+          "end": 13,
+          "surface": "しよう",
+          "reading": "しよう",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "의지형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "의지형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "의지형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        },
+        {
+          "start": 14,
+          "end": 16,
+          "surface": "した",
+          "reading": "した",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 101850,
+      "key": "1liyap9",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は努力によって財を成した。",
+      "furigana": "{彼|かれ}は{努力|どりょく}によって{財|ざい}を{成|な}した。",
+      "ko": "그는 노력으로 재산을 모았다.",
+      "en": "He has made a fortune through hard work.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "努力",
+          "reading": "どりょく",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "によって",
+          "reading": "によって",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "財",
+          "reading": "ざい",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "成し",
+          "reading": "なし",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "た",
+          "reading": "た",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 8,
+          "end": 9,
+          "surface": "財",
+          "reading": "ざい",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "財",
+              "reading": "ざい",
+              "meaning": "fortune; riches",
+              "lang": "en",
+              "form": "",
+              "pos": "n; n-suf"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 101942,
+      "key": "wtaau5",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は天を仰いだ。",
+      "furigana": "{彼|かれ}は{天|てん}を{仰|あお}いだ。",
+      "ko": "그는 하늘을 우러러보았다.",
+      "en": "He looked up at the sky.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "天",
+          "reading": "てん",
+          "word": true
+        },
+        {
+          "start": 3,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "仰いだ",
+          "reading": "あおいだ",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 7,
+          "surface": "仰いだ",
+          "reading": "あおいだ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "仰ぐ",
+              "reading": "あおぐ",
+              "meaning": "to look up (to); to respect; to depend on; to ask for; to seek; to revere; to drink; to take",
+              "lang": "en",
+              "form": "과거형",
+              "pos": "v5g; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 101973,
+      "key": "1n2su98",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は提案を受け入れて賢明だった。",
+      "furigana": "{彼|かれ}は{提案|ていあん}を{受|う}け{入|い}れて{賢明|けんめい}だった。",
+      "ko": "그가 제안을 받아들인 건 현명한 일이었다.",
+      "en": "He did well to accept the offer.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "提案",
+          "reading": "ていあん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "受け入れて",
+          "reading": "うけいれて",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "賢明",
+          "reading": "けんめい",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "だった",
+          "reading": "だった",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 5,
+          "end": 10,
+          "surface": "受け入れて",
+          "reading": "うけいれて",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "受け入れる",
+              "reading": "うけいれる",
+              "meaning": "to accept; to receive",
+              "lang": "en",
+              "form": "て형",
+              "pos": "v1; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 101996,
+      "key": "1nmimku",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は定年まで大過なく勤めあげた。",
+      "furigana": "{彼|かれ}は{定年|ていねん}まで{大過|たいか}なく{勤|つと}めあげた。",
+      "ko": "그는 큰 과오 없이 정년까지 근무했다.",
+      "en": "He served without any serious errors until he reached retirement age.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "定年",
+          "reading": "ていねん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "まで",
+          "reading": "まで",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "大過",
+          "reading": "たいか",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "なく",
+          "reading": "なく",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "勤め",
+          "reading": "つとめ",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "あげた",
+          "reading": "あげた",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "定年",
+          "reading": "ていねん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "定年",
+              "reading": "ていねん",
+              "meaning": "retirement age",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "surface": "勤め",
+          "reading": "つとめ",
+          "route": "annotate",
+          "score": 4,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas"
+          ],
+          "candidates": [
+            {
+              "base": "勤める",
+              "reading": "つとめる",
+              "meaning": "근무하다",
+              "lang": "ko",
+              "form": "연용형",
+              "pos": "v1; vt; vi"
+            },
+            {
+              "base": "勤め",
+              "reading": "つとめ",
+              "meaning": "근무",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 102101,
+      "key": "fkablj",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は朝寝坊して学校に遅れた。",
+      "furigana": "{彼|かれ}は{朝寝坊|あさねぼう}して{学校|がっこう}に{遅|おく}れた。",
+      "ko": "그는 늦잠을 자서 학교에 지각했다.",
+      "en": "He got up late and was late for school.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "朝寝坊",
+          "reading": "あさねぼう",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "して",
+          "reading": "して",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "学校",
+          "reading": "がっこう",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "遅れた",
+          "reading": "おくれた",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 5,
+          "surface": "朝寝坊",
+          "reading": "あさねぼう",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "朝寝坊",
+              "reading": "あさねぼう",
+              "meaning": "oversleeping; late riser",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vi"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 5,
+          "end": 7,
+          "surface": "して",
+          "reading": "して",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "て형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 102118,
+      "key": "4wl1ld",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は懲役十年で、女房には三年の刑が下った。",
+      "furigana": "",
+      "ko": "그는 징역 10년을, 그의 아내는 3년형을 선고받았다.",
+      "en": "He was given ten years and his wife three.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "懲役",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "十",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "年",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "で",
+          "reading": "で",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "、",
+          "reading": "",
+          "word": false
+        },
+        {
+          "start": 8,
+          "surface": "女房",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "三",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "年",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "刑",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 17,
+          "surface": "下った",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 20,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 5,
+          "end": 6,
+          "surface": "年",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "年",
+              "reading": "とし",
+              "meaning": "해, 나이",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            },
+            {
+              "base": "年",
+              "reading": "ねん",
+              "meaning": "연도 또는 기간의 ~년",
+              "lang": "ko",
+              "form": "",
+              "pos": "n-suf"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 12,
+          "end": 13,
+          "surface": "三",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "三",
+              "reading": "さん",
+              "meaning": "셋, 삼",
+              "lang": "ko",
+              "form": "",
+              "pos": "num"
+            },
+            {
+              "base": "三",
+              "reading": "み",
+              "meaning": "three",
+              "lang": "en",
+              "form": "",
+              "pos": "num"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 13,
+          "end": 14,
+          "surface": "年",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "年",
+              "reading": "とし",
+              "meaning": "해, 나이",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            },
+            {
+              "base": "年",
+              "reading": "ねん",
+              "meaning": "연도 또는 기간의 ~년",
+              "lang": "ko",
+              "form": "",
+              "pos": "n-suf"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 15,
+          "end": 16,
+          "surface": "刑",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "刑",
+              "reading": "けい",
+              "meaning": "penalty; sentence; punishment",
+              "lang": "en",
+              "form": "",
+              "pos": "n; n-suf"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 102150,
+      "key": "6sc4kw",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は中流階級の出だ。",
+      "furigana": "",
+      "ko": "그는 중산층 출신이다.",
+      "en": "He comes from the middle class.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "中流",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "階級",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "出",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "だ",
+          "reading": "だ",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 4,
+          "end": 6,
+          "surface": "階級",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "階級",
+              "reading": "かいきゅう",
+              "meaning": "class; rank; grade",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 7,
+          "end": 8,
+          "surface": "出",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "出る",
+              "reading": "でる",
+              "meaning": "나가다, 나오다",
+              "lang": "ko",
+              "form": "연용형",
+              "pos": "v1; vi"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 102186,
+      "key": "v128u1",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は遅れを取り戻そうと焦っている。",
+      "furigana": "{彼|かれ}は{遅|おく}れを{取|と}り{戻|もど}そうと{焦|あせ}っている。",
+      "ko": "그는 밀린 것을 만회하려고 조급해하고 있다.",
+      "en": "He's desperately trying to make up for the delay.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "遅れ",
+          "reading": "おくれ",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "取り戻そう",
+          "reading": "とりもどそう",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "と",
+          "reading": "と",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "焦っている",
+          "reading": "あせっている",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "遅れ",
+          "reading": "おくれ",
+          "route": "annotate",
+          "score": 4,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas"
+          ],
+          "candidates": [
+            {
+              "base": "遅れる",
+              "reading": "おくれる",
+              "meaning": "늦다",
+              "lang": "ko",
+              "form": "연용형",
+              "pos": "v1; vi"
+            },
+            {
+              "base": "遅れ",
+              "reading": "おくれ",
+              "meaning": "delay; lag",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 5,
+          "end": 10,
+          "surface": "取り戻そう",
+          "reading": "とりもどそう",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "取り戻す",
+              "reading": "とりもどす",
+              "meaning": "to take back; to regain",
+              "lang": "en",
+              "form": "의지형",
+              "pos": "v5s; vt"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 11,
+          "end": 16,
+          "surface": "焦っている",
+          "reading": "あせっている",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "焦る",
+              "reading": "あせる",
+              "meaning": "to be in a hurry; to be impatient",
+              "lang": "en",
+              "form": "진행·상태형",
+              "pos": "v5r; vi"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 102267,
+      "key": "1lxsb5z",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は断じて芸術家なんかではない。",
+      "furigana": "{彼|かれ}は{断|だん}じて{芸術家|げいじゅつか}なんかではない。",
+      "ko": "그는 결단코 예술가 따위가 아니다.",
+      "en": "He is anything but that.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "断じて",
+          "reading": "だんじて",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "芸術",
+          "reading": "げいじゅつ",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "家",
+          "reading": "か",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "なんか",
+          "reading": "なんか",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "ではない",
+          "reading": "ではない",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 8,
+          "end": 11,
+          "surface": "なんか",
+          "reading": "なんか",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "なんか",
+              "reading": "なんか",
+              "meaning": "things like ...; or something like that .. (often derogatory)",
+              "lang": "en",
+              "form": "",
+              "pos": "prt; adv"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 102366,
+      "key": "z04n47",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は大統領の職から強制的に退くべきか。",
+      "furigana": "",
+      "ko": "그는 대통령직에서 강제로 물러나야 하는가?",
+      "en": "Ought he to be forced out of the presidency?",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "大統領",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "職",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "から",
+          "reading": "から",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "強制",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "的",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "退く",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "べき",
+          "reading": "べき",
+          "word": true
+        },
+        {
+          "start": 17,
+          "surface": "か",
+          "reading": "か",
+          "word": true
+        },
+        {
+          "start": 18,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "強制",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "強制",
+              "reading": "きょうせい",
+              "meaning": "obligation; coercion; compulsion; enforcement",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vt"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 11,
+          "end": 12,
+          "surface": "的",
+          "reading": "",
+          "route": "annotate",
+          "score": 3,
+          "tier": "priority",
+          "reasons": [
+            "grammar-lexeme-overlap"
+          ],
+          "candidates": [
+            {
+              "base": "的",
+              "reading": "てき",
+              "meaning": "-like; typical",
+              "lang": "en",
+              "form": "",
+              "pos": "suf; adj-na"
+            }
+          ],
+          "candidateCount": 1,
+          "grammar": "~적 (접미사)"
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "surface": "退く",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "退く",
+              "reading": "どく",
+              "meaning": "비키다, 자리를 내주다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5k; vi"
+            },
+            {
+              "base": "退く",
+              "reading": "しりぞく",
+              "meaning": "to retreat; to recede; to withdraw",
+              "lang": "en",
+              "form": "",
+              "pos": "v5k; vi"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 102432,
+      "key": "3on8ah",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は大学教育の改革を主張している。",
+      "furigana": "{彼|かれ}は{大学教育|だいがくきょういく}の{改革|かいかく}を{主張|しゅちょう}している。",
+      "ko": "그는 대학교육을 개혁해야 한다고 주장한다.",
+      "en": "He advocates reform of university education.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "大学",
+          "reading": "だいがく",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "教育",
+          "reading": "きょういく",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "改革",
+          "reading": "かいかく",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "主張している",
+          "reading": "しゅちょうしている",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 7,
+          "end": 9,
+          "surface": "改革",
+          "reading": "かいかく",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "改革",
+              "reading": "かいかく",
+              "meaning": "reform; reformation; innovation",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 102528,
+      "key": "1e36abz",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は体力をすべて使い果たした。",
+      "furigana": "{彼|かれ}は{体力|たいりょく}をすべて{使|つか}い{果|は}たした。",
+      "ko": "그는 체력을 모두 소진했다.",
+      "en": "He exhausted all his energy.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "体力",
+          "reading": "たいりょく",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "すべて",
+          "reading": "すべて",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "使い果たし",
+          "reading": "つかいはたし",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "た",
+          "reading": "た",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "体力",
+          "reading": "たいりょく",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "体力",
+              "reading": "たいりょく",
+              "meaning": "physical strength",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 102534,
+      "key": "90pyaf",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は体格が良い。",
+      "furigana": "{彼|かれ}は{体格|たいかく}が{良|よ}い。",
+      "ko": "그는 체격이 좋다.",
+      "en": "He's well built.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "体格",
+          "reading": "たいかく",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "が",
+          "reading": "が",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "良い",
+          "reading": "よい",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "体格",
+          "reading": "たいかく",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "体格",
+              "reading": "たいかく",
+              "meaning": "physique; constitution",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 5,
+          "end": 7,
+          "surface": "良い",
+          "reading": "よい",
+          "route": "annotate",
+          "score": 4,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme"
+          ],
+          "candidates": [
+            {
+              "base": "良い",
+              "reading": "よい",
+              "meaning": "좋다",
+              "lang": "ko",
+              "form": "",
+              "pos": "adj-i"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 102563,
+      "key": "1rbmzv6",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は多数の護衛を連れて旅行した。",
+      "furigana": "",
+      "ko": "그는 여러 명의 경호원을 대동하고 여행했다.",
+      "en": "He traveled with a large escort.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "多数",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "護衛",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "連れて",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "旅行した",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 5,
+          "end": 7,
+          "surface": "護衛",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "護衛",
+              "reading": "ごえい",
+              "meaning": "guard; convoy; escort",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 102606,
+      "key": "1qjlkj3",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は他人を欺くようなことはしない。",
+      "furigana": "{彼|かれ}は{他人|たにん}を{欺|あざむ}くようなことはしない。",
+      "ko": "그는 남을 속이는 짓은 하지 않는다.",
+      "en": "He is above deceiving others.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "他人",
+          "reading": "たにん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "欺く",
+          "reading": "あざむく",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "ような",
+          "reading": "ような",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "こと",
+          "reading": "こと",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "しない",
+          "reading": "しない",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 5,
+          "end": 7,
+          "surface": "欺く",
+          "reading": "あざむく",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "欺く",
+              "reading": "あざむく",
+              "meaning": "to deceive",
+              "lang": "en",
+              "form": "",
+              "pos": "v5k; vt"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "surface": "こと",
+          "reading": "こと",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "こと",
+              "reading": "こと",
+              "meaning": "일, 것",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            },
+            {
+              "base": "こと",
+              "reading": "こと",
+              "meaning": "일, 사실, 것",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 13,
+          "end": 16,
+          "surface": "しない",
+          "reading": "しない",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "부정형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "부정형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "부정형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 102609,
+      "key": "1b2fmne",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は他人の私事を妨害する。",
+      "furigana": "{彼|かれ}は{他人|たにん}の{私事|しじ}を{妨害|ぼうがい}する。",
+      "ko": "그는 남의 사적인 일에 끼어들어 방해한다.",
+      "en": "He invades the privacy of others.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "他人",
+          "reading": "たにん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "私事",
+          "reading": "しじ",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "妨害",
+          "reading": "ぼうがい",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "する",
+          "reading": "する",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 8,
+          "end": 10,
+          "surface": "妨害",
+          "reading": "ぼうがい",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "妨害",
+              "reading": "ぼうがい",
+              "meaning": "disturbance; obstruction; hindrance; jamming; interference",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vt"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "surface": "する",
+          "reading": "する",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 102717,
+      "key": "1kojaqw",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は息子の将来をとても案じている。",
+      "furigana": "{彼|かれ}は{息子|むすこ}の{将来|しょうらい}をとても{案|あん}じている。",
+      "ko": "그는 아들의 앞날을 몹시 걱정한다.",
+      "en": "He is very much concerned about the future of his son.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "息子",
+          "reading": "むすこ",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "将来",
+          "reading": "しょうらい",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "とても",
+          "reading": "とても",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "案じている",
+          "reading": "あんじている",
+          "word": true
+        },
+        {
+          "start": 16,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 11,
+          "end": 16,
+          "surface": "案じている",
+          "reading": "あんじている",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "案じる",
+              "reading": "あんじる",
+              "meaning": "to be anxious; to ponder",
+              "lang": "en",
+              "form": "진행·상태형",
+              "pos": "v1; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 102844,
+      "key": "8azlyn",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は相手より少し優勢だった。",
+      "furigana": "{彼|かれ}は{相手|あいて}より{少|すこ}し{優勢|ゆうせい}だった。",
+      "ko": "그는 상대보다 조금 앞서 있었다.",
+      "en": "He had a slight edge on his opponent.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "相手",
+          "reading": "あいて",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "より",
+          "reading": "より",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "少し",
+          "reading": "すこし",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "優勢",
+          "reading": "ゆうせい",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "だった",
+          "reading": "だった",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 8,
+          "end": 10,
+          "surface": "優勢",
+          "reading": "ゆうせい",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "優勢",
+              "reading": "ゆうせい",
+              "meaning": "superiority; superior power; predominance; preponderance",
+              "lang": "en",
+              "form": "",
+              "pos": "n; adj-na"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 102877,
+      "key": "csm0tz",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は双方の候補者から票を奪った。",
+      "furigana": "",
+      "ko": "그는 양쪽 후보의 표를 빼앗아 왔다.",
+      "en": "He attracted votes away from both candidates.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "双方",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "候補",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "者",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "から",
+          "reading": "から",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "票",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "奪った",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 7,
+          "end": 8,
+          "surface": "者",
+          "reading": "",
+          "route": "annotate",
+          "score": 4,
+          "tier": "priority",
+          "reasons": [
+            "multiple-gloss-hint",
+            "grammar-lexeme-overlap"
+          ],
+          "candidates": [
+            {
+              "base": "者",
+              "reading": "もの",
+              "meaning": "사람, 자",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1,
+          "grammar": "~자, 사람 (접미사)"
+        },
+        {
+          "start": 10,
+          "end": 11,
+          "surface": "票",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "票",
+              "reading": "ひょう",
+              "meaning": "label; ballot; ticket; sign",
+              "lang": "en",
+              "form": "",
+              "pos": "n-suf; n"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 102889,
+      "key": "13i4xq2",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は素早くフランス語を習得した。",
+      "furigana": "{彼|かれ}は{素早|すばや}くフランス{語|ご}を{習得|しゅうとく}した。",
+      "ko": "그는 프랑스어를 빠르게 익혔다.",
+      "en": "He acquired French quickly.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "素早く",
+          "reading": "すばやく",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "フランス語",
+          "reading": "フランスご",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "習得",
+          "reading": "しゅうとく",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "した",
+          "reading": "した",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 5,
+          "surface": "素早く",
+          "reading": "すばやく",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "素早い",
+              "reading": "すばやい",
+              "meaning": "fast; quick; prompt; agile",
+              "lang": "en",
+              "form": "부사형",
+              "pos": "adj-i"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "surface": "した",
+          "reading": "した",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "과거형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 102904,
+      "key": "1bzzadh",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は全力を尽くして彼女を救った。",
+      "furigana": "{彼|かれ}は{全力|ぜんりょく}を{尽|つ}くして{彼女|かのじょ}を{救|すく}った。",
+      "ko": "그는 온 힘을 다해 그녀를 구했다.",
+      "en": "He did his best to rescue her.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "全力",
+          "reading": "ぜんりょく",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "尽くして",
+          "reading": "つくして",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "彼女",
+          "reading": "かのじょ",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "救った",
+          "reading": "すくった",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 5,
+          "end": 9,
+          "surface": "尽くして",
+          "reading": "つくして",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "尽くす",
+              "reading": "つくす",
+              "meaning": "to exhaust; to run out; to serve (a person); to befriend",
+              "lang": "en",
+              "form": "て형",
+              "pos": "v5s; vt"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 102959,
+      "key": "1aief90",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は善良そのものである。",
+      "furigana": "{彼|かれ}は{善良|ぜんりょう}そのものである。",
+      "ko": "그는 그야말로 선량한 사람이다.",
+      "en": "He is the epitome of goodness.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "善良",
+          "reading": "ぜんりょう",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "そのもの",
+          "reading": "そのもの",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "で",
+          "reading": "で",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "ある",
+          "reading": "ある",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 4,
+          "surface": "善良",
+          "reading": "ぜんりょう",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "善良",
+              "reading": "ぜんりょう",
+              "meaning": "goodness; excellence; virtue",
+              "lang": "en",
+              "form": "",
+              "pos": "adj-na; n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "ある",
+          "reading": "ある",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "ある",
+              "reading": "ある",
+              "meaning": "있다(사물)",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r-i; vi"
+            },
+            {
+              "base": "ある",
+              "reading": "ある",
+              "meaning": "있다 (사물·일 등)",
+              "lang": "ko",
+              "form": "",
+              "pos": "v5r-i"
+            }
+          ],
+          "candidateCount": 2
+        }
+      ]
+    },
+    {
+      "id": 102972,
+      "key": "19nbh8f",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は前置きとして、すこし話した。",
+      "furigana": "{彼|かれ}は{前置|まえお}きとして、すこし{話|はな}した。",
+      "ko": "그는 서두에 짧게 이야기를 꺼냈다.",
+      "en": "He said a few words by way of preface.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "前置き",
+          "reading": "まえおき",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "として",
+          "reading": "として",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "、",
+          "reading": "",
+          "word": false
+        },
+        {
+          "start": 9,
+          "surface": "すこし",
+          "reading": "すこし",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "話した",
+          "reading": "はなした",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 5,
+          "surface": "前置き",
+          "reading": "まえおき",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "前置き",
+              "reading": "まえおき",
+              "meaning": "preface; introduction",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vi"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 103024,
+      "key": "rwua0a",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は専門家はだしの優れた技術をもっている。",
+      "furigana": "{彼|かれ}は{専門家|せんもんか}はだしの{優|すぐ}れた{技術|ぎじゅつ}をもっている。",
+      "ko": "그는 전문가가 울고 갈 만큼 뛰어난 기술을 갖고 있다.",
+      "en": "He has excellent techniques which would outdo a specialist.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "専門",
+          "reading": "せんもん",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "家",
+          "reading": "か",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "はだし",
+          "reading": "はだし",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "優れた",
+          "reading": "すぐれた",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "技術",
+          "reading": "ぎじゅつ",
+          "word": true
+        },
+        {
+          "start": 14,
+          "surface": "を",
+          "reading": "を",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "もっている",
+          "reading": "もっている",
+          "word": true
+        },
+        {
+          "start": 20,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 15,
+          "end": 20,
+          "surface": "もっている",
+          "reading": "もっている",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "もつ",
+              "reading": "もつ",
+              "meaning": "가지다, 들다, 지속되다",
+              "lang": "ko",
+              "form": "진행·상태형",
+              "pos": "v5t"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 103030,
+      "key": "1ie6j6k",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は先天的な詩人です。",
+      "furigana": "",
+      "ko": "그는 타고난 시인입니다.",
+      "en": "He is a born poet.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "先天的",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "な",
+          "reading": "な",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "詩人",
+          "reading": "",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "です",
+          "reading": "です",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 5,
+          "surface": "先天的",
+          "reading": "",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "先天的",
+              "reading": "せんてんてき",
+              "meaning": "a priori; inborn; innate; inherent; congenital; hereditary",
+              "lang": "en",
+              "form": "",
+              "pos": "adj-na"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 103183,
+      "key": "1cm6bs8",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は生命の起源にまで説き及んだ。",
+      "furigana": "{彼|かれ}は{生命|せいめい}の{起源|きげん}にまで{説|と}き{及|およ}んだ。",
+      "ko": "그는 생명의 기원에까지 이야기를 넓혔다.",
+      "en": "He even referred to the origin of life.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "生命",
+          "reading": "せいめい",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "起源",
+          "reading": "きげん",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "まで",
+          "reading": "まで",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "説き",
+          "reading": "とき",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "及んだ",
+          "reading": "およんだ",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 5,
+          "end": 7,
+          "surface": "起源",
+          "reading": "きげん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "起源",
+              "reading": "きげん",
+              "meaning": "origin; beginning; rise",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "surface": "説き",
+          "reading": "とき",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "説く",
+              "reading": "とく",
+              "meaning": "to explain; to advocate; to preach; to persuade",
+              "lang": "en",
+              "form": "연용형",
+              "pos": "v5k; vt"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 12,
+          "end": 15,
+          "surface": "及んだ",
+          "reading": "およんだ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "及ぶ",
+              "reading": "およぶ",
+              "meaning": "to reach; to come up to; to amount to; to befall; to happen to; to extend; to match; to equal",
+              "lang": "en",
+              "form": "과거형",
+              "pos": "v5b; vi"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 103188,
+      "key": "1cyxhiz",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は生物学の研究に従事していた。",
+      "furigana": "{彼|かれ}は{生物学|せいぶつがく}の{研究|けんきゅう}に{従事|じゅうじ}していた。",
+      "ko": "그는 생물학 연구에 종사하고 있었다.",
+      "en": "He was engaged in biological research.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "生物",
+          "reading": "せいぶつ",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "学",
+          "reading": "がく",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "研究",
+          "reading": "けんきゅう",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 9,
+          "surface": "従事",
+          "reading": "じゅうじ",
+          "word": true
+        },
+        {
+          "start": 11,
+          "surface": "していた",
+          "reading": "していた",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 9,
+          "end": 11,
+          "surface": "従事",
+          "reading": "じゅうじ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "従事",
+              "reading": "じゅうじ",
+              "meaning": "engaging; pursuing; following",
+              "lang": "en",
+              "form": "",
+              "pos": "n; vs; vi"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 11,
+          "end": 15,
+          "surface": "していた",
+          "reading": "していた",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "하다",
+              "lang": "ko",
+              "form": "ていた형",
+              "pos": "vs-i"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "문지르다; (문맥에 따라) 소매치기하다",
+              "lang": "ko",
+              "form": "ていた형",
+              "pos": "v5r"
+            },
+            {
+              "base": "する",
+              "reading": "する",
+              "meaning": "소매치기하다",
+              "lang": "ko",
+              "form": "ていた형",
+              "pos": "v5r"
+            }
+          ],
+          "candidateCount": 3
+        }
+      ]
+    },
+    {
+      "id": 103231,
+      "key": "1op2e96",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は生まれはいわゆる貴族だった。",
+      "furigana": "{彼|かれ}は{生|う}まれはいわゆる{貴族|きぞく}だった。",
+      "ko": "그는 이른바 귀족으로 태어났다.",
+      "en": "He was a so-called aristocrat by birth.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "生まれ",
+          "reading": "うまれ",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "いわゆる",
+          "reading": "いわゆる",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "貴族",
+          "reading": "きぞく",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "だった",
+          "reading": "だった",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 2,
+          "end": 5,
+          "surface": "生まれ",
+          "reading": "うまれ",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "multiple-lemmas",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "生まれる",
+              "reading": "うまれる",
+              "meaning": "태어나다",
+              "lang": "ko",
+              "form": "연용형",
+              "pos": "v1; vi"
+            },
+            {
+              "base": "生まれ",
+              "reading": "うまれ",
+              "meaning": "출생, 태생",
+              "lang": "ko",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 2
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "surface": "貴族",
+          "reading": "きぞく",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "貴族",
+              "reading": "きぞく",
+              "meaning": "noble; aristocrat",
+              "lang": "en",
+              "form": "",
+              "pos": "n; adj-no"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 103276,
+      "key": "geqb9l",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は正直の模範だ。",
+      "furigana": "{彼|かれ}は{正直|しょうじき}の{模範|もはん}だ。",
+      "ko": "그는 정직함의 본보기다.",
+      "en": "He is a model of honesty.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "正直",
+          "reading": "しょうじき",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "の",
+          "reading": "の",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "模範",
+          "reading": "もはん",
+          "word": true
+        },
+        {
+          "start": 7,
+          "surface": "だ",
+          "reading": "だ",
+          "word": true
+        },
+        {
+          "start": 8,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 5,
+          "end": 7,
+          "surface": "模範",
+          "reading": "もはん",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "模範",
+              "reading": "もはん",
+              "meaning": "exemplar; exemplification; exemplum; model; example",
+              "lang": "en",
+              "form": "",
+              "pos": "n"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    },
+    {
+      "id": 103345,
+      "key": "i17dbs",
+      "levels": [
+        "N1"
+      ],
+      "primary": "N1",
+      "ja": "彼は政治にはまったく無知である。",
+      "furigana": "{彼|かれ}は{政治|せいじ}にはまったく{無知|むち}である。",
+      "ko": "그는 정치에 관해서는 전혀 아는 게 없다.",
+      "en": "He knows nothing about politics.",
+      "tokens": [
+        {
+          "start": 0,
+          "surface": "彼",
+          "reading": "かれ",
+          "word": true
+        },
+        {
+          "start": 1,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 2,
+          "surface": "政治",
+          "reading": "せいじ",
+          "word": true
+        },
+        {
+          "start": 4,
+          "surface": "に",
+          "reading": "に",
+          "word": true
+        },
+        {
+          "start": 5,
+          "surface": "は",
+          "reading": "は",
+          "word": true
+        },
+        {
+          "start": 6,
+          "surface": "まったく",
+          "reading": "まったく",
+          "word": true
+        },
+        {
+          "start": 10,
+          "surface": "無知",
+          "reading": "むち",
+          "word": true
+        },
+        {
+          "start": 12,
+          "surface": "で",
+          "reading": "で",
+          "word": true
+        },
+        {
+          "start": 13,
+          "surface": "ある",
+          "reading": "ある",
+          "word": true
+        },
+        {
+          "start": 15,
+          "surface": "。",
+          "reading": "",
+          "word": false
+        }
+      ],
+      "targets": [
+        {
+          "start": 6,
+          "end": 10,
+          "surface": "まったく",
+          "reading": "まったく",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "context-sensitive-lexeme",
+            "multiple-gloss-hint"
+          ],
+          "candidates": [
+            {
+              "base": "まったく",
+              "reading": "まったく",
+              "meaning": "완전히, 전혀, 정말",
+              "lang": "ko",
+              "form": "",
+              "pos": "adv"
+            }
+          ],
+          "candidateCount": 1
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "surface": "無知",
+          "reading": "むち",
+          "route": "annotate",
+          "score": 5,
+          "tier": "priority",
+          "reasons": [
+            "english-only"
+          ],
+          "candidates": [
+            {
+              "base": "無知",
+              "reading": "むち",
+              "meaning": "ignorance",
+              "lang": "en",
+              "form": "",
+              "pos": "n; adj-na"
+            }
+          ],
+          "candidateCount": 1
+        }
+      ]
+    }
+  ],
+  "targets": 80,
+  "batchId": "9de3ee633829f38722ac04f93c8be0a91de4c388f1281b1b1fc1a8855a33f90e"
+}
