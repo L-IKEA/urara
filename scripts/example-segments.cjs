@@ -46,10 +46,10 @@ function make(e,tokenizer){
    const pronPlural=/^(?:彼|彼女|私|僕|俺|君|われ|わたし)(?:ら|たち|達)$/.test(surface);
    const continuation=next.parts.every(t=>t.pos==='助動詞'||(t.pos==='助詞'&&['て','で','たら','ば'].includes(t.surface_form))||((t.pos==='動詞'||t.pos==='形容詞')&&t.pos_detail_1==='非自立')||t.pos_detail_1==='接尾');
    const suru=pos==='名詞'&&chunks[i+1].parts[0].basic_form==='する';
-   const grammar=Object.hasOwn({'ので':1,'のに':1,'だけ':1,'について':1,'によって':1,'に対して':1,'という':1,'として':1,'なさい':1,'ではない':1,'じゃない':1},surface);
+   const grammar=!!a.exampleGrammar(surface,x.reading)&&surface.length>=2&&!/^[０-９0-9]+$/.test(surface);
    if(pronPlural||grammar||((['動詞','形容詞'].includes(pos)||suru)&&continuation&&matches.some(m=>m.form&&m.form!=='연용형'))||((['動詞','形容詞'].includes(pos)||suru)&&matches.some(m=>m.form&&m.form!=='연용형')&&next.parts.every(t=>t.pos==='助動詞'||t.pos_detail_1==='非自立'||['て','で','なさい','ください','下さい'].includes(t.surface_form)))){end=next.end;best=j;}
    // Stop at independent clause / particle boundary unless this exact grammar is recognized.
-   if(!continuation&&!suru&&!pronPlural&&!grammar)break;
+   if(!continuation&&!suru&&!pronPlural&&!grammar&&!(j===i+1&&['助詞','助動詞'].includes(pos)&&next.parts.every(t=>['助詞','助動詞','動詞'].includes(t.pos))))break;
   }
   parts.push(e.ja.slice(first.start,end));i=best+1;
  }
@@ -81,7 +81,7 @@ function stats(tokens){const out={tokens:0,matched:0,ko:0,chars:0,matchedChars:0
   for(const t of r.tokens)if(t.word&&!a.exampleGrammar(t.surface,t.reading)&&!a.exampleCandidates(t.surface,t.reading,idx).some(x=>x.w.lang!=='en')){const s=miss.get(t.surface)||{n:0,ja:e.ja};s.n++;miss.set(t.surface,s);}
  }
  report.unknown=[...miss].sort((a,b)=>b[1].n-a[1].n).slice(0,30);report.bytes=Buffer.byteLength(JSON.stringify(data));report.gzipBytes=zlib.gzipSync(JSON.stringify(data)).length;
- assert.equal(report.sentences,12613);assert.ok(report.gold.length>=6);
+ assert.equal(report.sentences,12613);assert.equal(report.gold.length,7);assert.ok(report.gold.every(x=>x.missing.length===0),JSON.stringify(report.gold));
  fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(data));fs.writeFileSync(output+'.report.json',JSON.stringify(report,null,2));
  // Short numbered lines make the generated artifact recoverable without a write-enabled CI token.
  const entries=Object.entries(data);for(let i=0;i<entries.length;i+=100)console.log('SEGMENT_DATA '+(i/100)+' '+JSON.stringify(entries.slice(i,i+100)));
