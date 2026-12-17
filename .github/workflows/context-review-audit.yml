@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/example-context-review-audit.cjs'
       - 'tests/example-context-review-audit.test.cjs'
+      - 'scripts/example-context-review-stage.cjs'
+      - 'tests/example-context-review-stage.test.cjs'
       - '.github/workflows/context-review-audit.yml'
       - 'data/context-review-results/**'
   workflow_dispatch:
@@ -18,11 +20,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/example-context-review-audit.test.cjs
+      - run: node --test tests/example-context-review-audit.test.cjs tests/example-context-review-stage.test.cjs
       - name: Audit complete canonical queue
         run: node scripts/example-context-review-audit.cjs data/context-review-results "$RUNNER_TEMP/context-audit/report.json"
+      - name: Stage review candidates and quarantine suspected batches
+        run: node scripts/example-context-review-stage.cjs "$RUNNER_TEMP/context-audit/report.json" "$RUNNER_TEMP/context-audit/staged.json"
       - uses: actions/upload-artifact@v4
         with:
           name: context-review-v2-audit
-          path: ${{ runner.temp }}/context-audit/report.json
+          path: |
+            ${{ runner.temp }}/context-audit/report.json
+            ${{ runner.temp }}/context-audit/staged.json
           retention-days: 30
+
