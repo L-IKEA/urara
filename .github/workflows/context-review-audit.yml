@@ -8,6 +8,7 @@ on:
       - 'tests/example-context-review-stage.test.cjs'
       - '.github/workflows/context-review-audit.yml'
       - 'data/context-review-results/**'
+      - 'data/context-review-quarantine/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,4 +33,3 @@ jobs:
             ${{ runner.temp }}/context-audit/report.json
             ${{ runner.temp }}/context-audit/staged.json
           retention-days: 30
-
