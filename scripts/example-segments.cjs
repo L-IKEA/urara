@@ -82,7 +82,7 @@ function make(e,tokenizer){
 function stats(tokens){const out={tokens:0,matched:0,ko:0,chars:0,matchedChars:0,koChars:0,longKanaUnknown:0};for(const t of tokens){if(!t.word)continue;const m=a.exampleCandidates(t.surface,t.reading,idx),g=a.exampleGrammar(t.surface,t.reading),ok=!!(m.length||g),ko=!!(g||m.some(x=>x.w.lang!=='en'));out.tokens++;out.chars+=t.surface.length;if(ok){out.matched++;out.matchedChars+=t.surface.length;}if(ko){out.ko++;out.koChars+=t.surface.length;}if(!ok&&/^[ぁ-ゖ]{5,}$/.test(t.surface))out.longKanaUnknown++;}return out;}
 (async()=>{
  const tokenizer=await new Promise((res,rej)=>k.builder({dicPath:path.resolve(dir,'dict')}).build((e,t)=>e?rej(e):res(t)));
- const data={},report={sentences:0,rubySplits:0,gold:[],baseline:{},previous:{},stable:{},unknown:[],changedSentences:0,regressionExamples:[],auditCounts:{unknown:0,longKana:0,shortKana:0,missingKorean:0}},miss=new Map(),audit=[],kanaGroups=new Map();report.byLevel={};
+ const data={},report={sentences:0,rubySplits:0,gold:[],baseline:{},previous:{},stable:{},unknown:[],changedSentences:0,regressionExamples:[],auditCounts:{unknown:0,longKana:0,shortKana:0,missingKorean:0}},miss=new Map(),audit=[],kanaGroups=new Map();report.byLevel={};report.rejectedRegressions=0;
  const independent=[
  ['このカメラはドイツでつくられた。','つくられた','つくる'],
  ['その少年は死んだものとしてあきらめられた。','あきらめられた','あきらめる'],
@@ -99,9 +99,11 @@ function stats(tokens){const out={tokens:0,matched:0,ko:0,chars:0,matchedChars:0
  ['その船はいま港にある。','いま','いま']
  ];const checks=new Map(independent.map(x=>[x[0],x.slice(1)]));
  for(const e of unique.values()){
-  const r=make(e,tokenizer);data[e.id]=r.entry;report.sentences++;report.rubySplits+=r.splits;
+  let r=make(e,tokenizer);const prev=a.examplePrecomputedTokens(e,a.previous[e.id]);assert.ok(prev,e.ja);
+  const oldStats=stats(prev),newStats=stats(r.tokens);
+  if(!r.gold&&!checks.has(e.ja)&&(newStats.koChars<oldStats.koChars||newStats.matchedChars<oldStats.matchedChars)){r={...r,entry:a.previous[e.id],tokens:prev,splits:a.previous[e.id][2]?.length||0};report.rejectedRegressions++;}
+  data[e.id]=r.entry;report.sentences++;report.rubySplits+=r.splits;
   if(r.gold)report.gold.push({id:e.id,ja:e.ja,tokens:r.tokens.map(t=>t.surface),missing:r.tokens.filter(t=>t.word&&!a.exampleGrammar(t.surface,t.reading)&&!a.exampleCandidates(t.surface,t.reading,idx).some(x=>x.w.lang!=='en')).map(t=>t.surface)});
-  const prev=a.examplePrecomputedTokens(e,a.previous[e.id]);assert.ok(prev,e.ja);
   if(JSON.stringify(prev.map(t=>t.surface))!==JSON.stringify(r.tokens.map(t=>t.surface)))report.changedSentences++;
   if(checks.has(e.ja)){const [target,base]=checks.get(e.ja),t=r.tokens.find(t=>t.surface===target);const candidates=t?a.exampleCandidates(t.surface,t.reading,idx):[];report.regressionExamples.push({id:e.id,ja:e.ja,target,base,found:!!t,baseFound:candidates.some(x=>x.w.word===base),tokens:r.tokens.map(t=>t.surface)});}
   for(const [key,toks] of [['baseline',a.exampleTokens(e,idx,seg)],['previous',prev],['stable',r.tokens]]){for(const [k,v] of Object.entries(stats(toks)))report[key][k]=(report[key][k]||0)+v;}
