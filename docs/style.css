@@ -8,3 +8,6 @@
 
 /* Keep lookup close control readable at narrow mobile widths. */
 .example-lookup .row>div{min-width:0;overflow-wrap:anywhere;flex:1}.example-lookup [data-example-close]{flex:0 0 auto;white-space:nowrap;word-break:keep-all;min-width:48px}.example-lookup .row{align-items:flex-start}
+
+/* Optional source-bound contextual gloss, distinct from dictionary entries. */
+.example-context-gloss{margin:10px 0;padding:10px 12px;border-left:3px solid var(--green);background:var(--pale);border-radius:6px;overflow-wrap:anywhere}.example-context-gloss p{margin:5px 0;font-size:1.05rem}.example-context-gloss small{display:block}.example-context-gloss div small{display:inline}.example-dictionary-label{font-weight:600}
