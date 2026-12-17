@@ -1,0 +1,26 @@
+name: Urara deterministic example segments
+on:
+  pull_request:
+    paths:
+      - 'scripts/example-segments.cjs'
+      - '.github/workflows/example-segments.yml'
+      - 'docs/app.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  segments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/urara-morph" --no-audit --no-fund --ignore-scripts kuromoji@0.1.2
+      - run: node scripts/example-segments.cjs "$RUNNER_TEMP/urara-morph/node_modules/kuromoji" "$RUNNER_TEMP/urara-segments/data.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: example-segments
+          path: ${{ runner.temp }}/urara-segments/
+          retention-days: 14
