@@ -19,6 +19,7 @@ const exampleLevels=new Map();
  ['今後旅行の際はぜひ当社をご検討ください。',['今後','旅行','の','際','は','ぜひ','当社','を','ご','検討','ください','。']],
  ['その問題全体を検討しなさい。',['その','問題','全体','を','検討しなさい','。']]
 ];
+const auditedOverrides=new Map([['おもちゃをひとまとめにしておきなさい。',['おもちゃ','を','ひとまとめ','に','しておきなさい','。']],['卵を一ダースづつつめなさい。',['卵','を','一','ダース','づつ','つめなさい','。']]]);
 const goldMap=new Map(gold),norm=s=>a.exampleKana(s.normalize('NFKC')),lex=s=>/[\p{L}\p{N}]/u.test(s);
 function make(e,tokenizer){
  const morph=tokenizer.tokenize(e.ja),units=a.exampleUnits(e);let cursor=0;
@@ -69,20 +70,20 @@ function make(e,tokenizer){
   let off=0;const pre=[];for(const p of parts){if(off+p.length<=start)pre.push(p);else if(off<start)pre.push(e.ja.slice(off,start));off+=p.length;}
   expected=[...pre,'に','あこがれている','。'];
  }
- const chosen=expected||parts;
- if(expected){let o=0;for(const p of expected){o+=p.length;if(!edges.has(o))throw Error('gold crosses unsplittable ruby: '+e.ja+' @'+o);}}
+ const audited=auditedOverrides.get(e.ja);const chosen=expected||audited||parts;
+ if(expected||audited){let o=0;for(const p of chosen){o+=p.length;if(!edges.has(o))throw Error('gold crosses unsplittable ruby: '+e.ja+' @'+o);}}
  assert.equal(chosen.join(''),e.ja);
  // Long units (rare) are encoded using 2-digit separated lengths, but current schema
  // deliberately fails closed rather than silently corrupting a sentence.
  assert.ok(chosen.every(s=>s.length>0&&s.length<=35),e.ja);
  const entry=[a.exampleSourceKey(e),chosen.map(s=>s.length.toString(36)).join('')];if(splits.length)entry.push(splits);
  const tokens=a.examplePrecomputedTokens(e,entry);assert.ok(tokens,e.ja);assert.equal(tokens.map(t=>t.units.map(u=>u.s).join('')).join(''),e.ja);
- return {entry,tokens,gold:!!expected,splits:splits.length};
+ return {entry,tokens,gold:!!expected,audited:!!audited,splits:splits.length};
 }
 function stats(tokens){const out={tokens:0,matched:0,ko:0,chars:0,matchedChars:0,koChars:0,longKanaUnknown:0};for(const t of tokens){if(!t.word)continue;const m=a.exampleCandidates(t.surface,t.reading,idx),g=a.exampleGrammar(t.surface,t.reading),ok=!!(m.length||g),ko=!!(g||m.some(x=>x.w.lang!=='en'));out.tokens++;out.chars+=t.surface.length;if(ok){out.matched++;out.matchedChars+=t.surface.length;}if(ko){out.ko++;out.koChars+=t.surface.length;}if(!ok&&/^[ぁ-ゖ]{5,}$/.test(t.surface))out.longKanaUnknown++;}return out;}
 (async()=>{
  const tokenizer=await new Promise((res,rej)=>k.builder({dicPath:path.resolve(dir,'dict')}).build((e,t)=>e?rej(e):res(t)));
- const data={},report={sentences:0,rubySplits:0,gold:[],baseline:{},previous:{},stable:{},unknown:[],changedSentences:0,regressionExamples:[],auditCounts:{unknown:0,longKana:0,shortKana:0,missingKorean:0}},miss=new Map(),audit=[],kanaGroups=new Map();report.byLevel={};report.rejectedRegressions=0;
+ const data={},report={sentences:0,rubySplits:0,gold:[],baseline:{},previous:{},stable:{},unknown:[],changedSentences:0,regressionExamples:[],auditCounts:{unknown:0,longKana:0,shortKana:0,missingKorean:0}},miss=new Map(),audit=[],kanaGroups=new Map();report.byLevel={};report.rejectedRegressions=0;report.auditedOverrides=[];
  const independent=[
  ['このカメラはドイツでつくられた。','つくられた','つくる'],
  ['その少年は死んだものとしてあきらめられた。','あきらめられた','あきらめる'],
@@ -96,13 +97,18 @@ function stats(tokens){const out={tokens:0,matched:0,ko:0,chars:0,matchedChars:0
  ['午前１０時に駅であいましょう。','あいましょう','あう'],
  ['海水が傷にしみて痛いよ。','しみて','しみる'],
  ['彼女はひざまずいて神に祈りをささげた。','ひざまずいて','ひざまずく'],
- ['その船はいま港にある。','いま','いま']
+ ['その船はいま港にある。','いま','いま'],
+ ['あなたの名前はリストからはずされた。','はずされた','はずす'],
+ ['現状では倒産はさけられない。','さけられない','さける'],
+ ['私はハンドバッグをひったくられた。','ひったくられた','ひったくる'],
+ ['パーティーはたのしかったですか。','たのしかった','たのしい']
  ];const checks=new Map(independent.map(x=>[x[0],x.slice(1)]));
  for(const e of unique.values()){
   let r=make(e,tokenizer);const prev=a.examplePrecomputedTokens(e,a.previous[e.id]);assert.ok(prev,e.ja);
   const oldStats=stats(prev),newStats=stats(r.tokens);
-  if(!r.gold&&!checks.has(e.ja)&&(newStats.koChars<oldStats.koChars||newStats.matchedChars<oldStats.matchedChars)){r={...r,entry:a.previous[e.id],tokens:prev,splits:a.previous[e.id][2]?.length||0};report.rejectedRegressions++;}
+  if(!r.gold&&!r.audited&&!checks.has(e.ja)&&(newStats.koChars<oldStats.koChars||newStats.matchedChars<oldStats.matchedChars)){r={...r,entry:a.previous[e.id],tokens:prev,splits:a.previous[e.id][2]?.length||0};report.rejectedRegressions++;}
   data[e.id]=r.entry;report.sentences++;report.rubySplits+=r.splits;
+  if(r.audited)report.auditedOverrides.push({id:e.id,ja:e.ja,tokens:r.tokens.map(t=>t.surface)});
   if(r.gold)report.gold.push({id:e.id,ja:e.ja,tokens:r.tokens.map(t=>t.surface),missing:r.tokens.filter(t=>t.word&&!a.exampleGrammar(t.surface,t.reading)&&!a.exampleCandidates(t.surface,t.reading,idx).some(x=>x.w.lang!=='en')).map(t=>t.surface)});
   if(JSON.stringify(prev.map(t=>t.surface))!==JSON.stringify(r.tokens.map(t=>t.surface)))report.changedSentences++;
   if(checks.has(e.ja)){const [target,base]=checks.get(e.ja),t=r.tokens.find(t=>t.surface===target);const candidates=t?a.exampleCandidates(t.surface,t.reading,idx):[];report.regressionExamples.push({id:e.id,ja:e.ja,target,base,found:!!t,baseFound:candidates.some(x=>x.w.word===base),tokens:r.tokens.map(t=>t.surface)});}
@@ -120,7 +126,7 @@ function stats(tokens){const out={tokens:0,matched:0,ko:0,chars:0,matchedChars:0
   }
  }
  report.kanaGroups=[...kanaGroups].sort((a,b)=>b[1].n-a[1].n);report.unknown=[...miss].sort((a,b)=>b[1].n-a[1].n).slice(0,30);report.bytes=Buffer.byteLength(JSON.stringify(data));report.gzipBytes=zlib.gzipSync(JSON.stringify(data)).length;
- assert.equal(report.sentences,12613);assert.equal(report.gold.length,7);assert.equal(report.regressionExamples.length,13);assert.ok(report.regressionExamples.every(r=>r.found&&r.baseFound),JSON.stringify(report.regressionExamples));assert.ok(report.regressionExamples.find(r=>r.id===228970)?.tokens.includes('いつ'));assert.ok(report.gold.every(x=>x.missing.length===0),JSON.stringify(report.gold));
+ assert.equal(report.sentences,12613);assert.equal(report.gold.length,7);assert.equal(report.regressionExamples.length,17);assert.equal(report.auditedOverrides.length,2);assert.ok(report.regressionExamples.every(r=>r.found&&r.baseFound),JSON.stringify(report.regressionExamples));assert.ok(report.regressionExamples.find(r=>r.id===228970)?.tokens.includes('いつ'));assert.ok(report.gold.every(x=>x.missing.length===0),JSON.stringify(report.gold));
  fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(data));fs.writeFileSync(output+'.report.json',JSON.stringify(report,null,2));fs.writeFileSync(output+'.audit.json',JSON.stringify(audit));
  // Short numbered lines make the generated artifact recoverable without a write-enabled CI token.
  const entries=Object.entries(data);for(let i=0;i<entries.length;i+=100)console.log('SEGMENT_DATA '+(i/100)+' '+JSON.stringify(entries.slice(i,i+100)));
