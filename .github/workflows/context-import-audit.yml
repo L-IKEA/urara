@@ -44,7 +44,11 @@ jobs:
           cp "$RUNNER_TEMP/context-import/example-context.js" app/docs/example-context.js
           cd app
           node --test tests/example-lookup.test.cjs
+          node scripts/example-boundary-eval.cjs
+          node scripts/example-context-eval.cjs
+          node scripts/splash-browser.cjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: context-import-staged
           path: ${{ runner.temp }}/context-import/
