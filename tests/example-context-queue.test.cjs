@@ -11,7 +11,7 @@ test('context queue partitions corpus, protects holdouts and validates staged re
  const batch=makeBatch(report,'N5',25,60);
  assert.ok(batch.sentences.length>0&&batch.sentences.length<=25&&batch.targets>0&&batch.targets<=60);
  assert.deepEqual(batch,makeBatch(report,'N5',25,60));
- assert.ok(batch.sentences.every(r=>r.primary==='N5'));
+ assert.ok(batch.sentences.every(r=>r.primary==='N5'&&r.targets.every(t=>t.tier==='priority')));assert.equal(report.summary.tiers.priority+report.summary.tiers.secondary,s.annotate);
  const result={schema:1,batchId:batch.batchId,decisions:batch.sentences.flatMap(r=>r.targets.map(t=>({id:r.id,key:r.key,start:t.start,surface:t.surface,status:'skip',reason:'테스트 전용 건너뛰기'})))};
  const snapshot=JSON.stringify(db.a.context),ledgerSnapshot=JSON.stringify(db.ledger);
  const staged=validate(db,batch,result);
