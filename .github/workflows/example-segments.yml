@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/example-segments.cjs'
       - 'scripts/example-boundary-eval.cjs'
+      - 'scripts/example-context-eval.cjs'
+      - 'tests/fixtures/example-boundary-holdout.json'
+      - 'tests/fixtures/example-context-holdout.json'
       - 'tests/fixtures/example-boundary-gold.json'
       - '.github/workflows/example-segments.yml'
       - 'docs/app.js'
@@ -22,6 +25,7 @@ jobs:
       - run: npm install --prefix "$RUNNER_TEMP/urara-morph" --no-audit --no-fund --ignore-scripts kuromoji@0.1.2
       - run: node scripts/example-segments.cjs "$RUNNER_TEMP/urara-morph/node_modules/kuromoji" "$RUNNER_TEMP/urara-segments/data.json"
       - run: node scripts/example-boundary-eval.cjs
+      - run: node scripts/example-context-eval.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: example-segments
