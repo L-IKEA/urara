@@ -6,7 +6,7 @@ const k=require(path.resolve(dir));assert.equal(require(path.resolve(dir,'packag
 const read=f=>fs.readFileSync(path.join(docs,f),'utf8'),nodes=new Map(),node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',hidden:true,style:{}});return nodes.get(id)};
 const ctx=vm.createContext({document:{querySelector:node,querySelectorAll:()=>[],addEventListener:()=>{}},window:{addEventListener:()=>{}},navigator:{},location:{protocol:'file:'},localStorage:{getItem:()=>null,setItem:()=>{}},setTimeout:()=>0,clearTimeout:()=>{}});
 for(const m of read('index.html').matchAll(/<script src="([^"]+)"/g))vm.runInContext(read(m[1]),ctx,{filename:m[1]});
-const a=vm.runInContext('({exampleDictionary,exampleUnits,exampleTokenReading,exampleCandidates,exampleGrammar,exampleKana,exampleSourceKey,examplePrecomputedTokens,exampleTokens,examples:URARA_EXAMPLES})',ctx);
+const a=vm.runInContext('({exampleDictionary,exampleUnits,exampleTokenReading,exampleCandidates,exampleGrammar,exampleKana,exampleSourceKey,examplePrecomputedTokens,exampleTokens,previous:typeof URARA_EXAMPLE_SEGMENTS==="undefined"?{}:URARA_EXAMPLE_SEGMENTS,examples:URARA_EXAMPLES})',ctx);
 const idx=a.exampleDictionary(),unique=new Map(),seg=new Intl.Segmenter('ja',{granularity:'word'});
 for(const list of Object.values(a.examples))for(const e of list)if(!unique.has(e.id))unique.set(e.id,e);
 const gold=[
@@ -47,9 +47,15 @@ function make(e,tokenizer){
    const continuation=next.parts.every(t=>t.pos==='助動詞'||(t.pos==='助詞'&&['て','で','たら','ば'].includes(t.surface_form))||((t.pos==='動詞'||t.pos==='形容詞')&&t.pos_detail_1==='非自立')||t.pos_detail_1==='接尾');
    const suru=pos==='名詞'&&chunks[i+1].parts[0].basic_form==='する';
    const grammar=!!a.exampleGrammar(surface,x.reading)&&surface.length>=2&&!/^[０-９0-9]+$/.test(surface);
-   if(pronPlural||grammar||((['動詞','形容詞'].includes(pos)||suru)&&continuation&&matches.some(m=>m.form&&m.form!=='연용형'))||((['動詞','形容詞'].includes(pos)||suru)&&matches.some(m=>m.form&&m.form!=='연용형')&&next.parts.every(t=>t.pos==='助動詞'||t.pos_detail_1==='非自立'||['て','で','なさい','ください','下さい'].includes(t.surface_form)))){end=next.end;best=j;}
+   const lexicalStart=['動詞','形容詞'].includes(pos)||suru;
+   const chain=chunks.slice(i+1,j+1).every(c=>c.parts.every(t=>t.pos==='助動詞'||t.pos_detail_1==='非自立'||t.pos_detail_1==='接尾'||['て','で','なさい','ください','下さい'].includes(t.surface_form)||t.basic_form==='する'));
+   const linkedForm=lexicalStart&&chain&&matches.some(m=>m.form&&m.form!=='연용형');
+   // Conservative explicit lexical repair for common interrogative forms split
+   // by the analyzer. Do not concatenate arbitrary kana based only on a gloss.
+   const commonRepair=['いつ','だれ','どこ','なぜ','どういう','まもなく','さらに','まぬけ','がっかり'].includes(surface)&&matches.some(m=>!m.form)&&(!a.exampleCandidates(get(first.start,first.end).surface,get(first.start,first.end).reading,idx).some(m=>!m.form)||(surface==='いつ'&&first.start===0));
+   if(commonRepair||linkedForm||pronPlural||grammar||((['動詞','形容詞'].includes(pos)||suru)&&continuation&&matches.some(m=>m.form&&m.form!=='연용형'))||((['動詞','形容詞'].includes(pos)||suru)&&matches.some(m=>m.form&&m.form!=='연용형')&&next.parts.every(t=>t.pos==='助動詞'||t.pos_detail_1==='非自立'||['て','で','なさい','ください','下さい'].includes(t.surface_form)))){end=next.end;best=j;}
    // Stop at independent clause / particle boundary unless this exact grammar is recognized.
-   if(!continuation&&!suru&&!pronPlural&&!grammar&&!(j===i+1&&['助詞','助動詞'].includes(pos)&&next.parts.every(t=>['助詞','助動詞','動詞'].includes(t.pos))))break;
+   if(!continuation&&!suru&&!pronPlural&&!grammar&&!linkedForm&&!commonRepair&&!(j===i+1&&['助詞','助動詞'].includes(pos)&&next.parts.every(t=>['助詞','助動詞','動詞'].includes(t.pos))))break;
   }
   parts.push(e.ja.slice(first.start,end));i=best+1;
  }
@@ -73,16 +79,32 @@ function make(e,tokenizer){
 function stats(tokens){const out={tokens:0,matched:0,ko:0,chars:0,matchedChars:0,koChars:0,longKanaUnknown:0};for(const t of tokens){if(!t.word)continue;const m=a.exampleCandidates(t.surface,t.reading,idx),g=a.exampleGrammar(t.surface,t.reading),ok=!!(m.length||g),ko=!!(g||m.some(x=>x.w.lang!=='en'));out.tokens++;out.chars+=t.surface.length;if(ok){out.matched++;out.matchedChars+=t.surface.length;}if(ko){out.ko++;out.koChars+=t.surface.length;}if(!ok&&/^[ぁ-ゖ]{5,}$/.test(t.surface))out.longKanaUnknown++;}return out;}
 (async()=>{
  const tokenizer=await new Promise((res,rej)=>k.builder({dicPath:path.resolve(dir,'dict')}).build((e,t)=>e?rej(e):res(t)));
- const data={},report={sentences:0,rubySplits:0,gold:[],baseline:{},stable:{},unknown:[]},miss=new Map();
+ const data={},report={sentences:0,rubySplits:0,gold:[],baseline:{},previous:{},stable:{},unknown:[],changedSentences:0,regressionExamples:[],auditCounts:{unknown:0,longKana:0,shortKana:0,missingKorean:0}},miss=new Map(),audit=[];
+ const independent=[
+ ['このカメラはドイツでつくられた。','つくられた','つくる'],
+ ['その少年は死んだものとしてあきらめられた。','あきらめられた','あきらめる'],
+ ['この件では名前を出したくない。','出したくない','出す'],
+ ['いつこの車は洗われましたか。','洗われました','洗う'],
+ ['私たちは喫茶店で昼食をとった。','とった','とる'],
+ ['こんな日には外出したくない。','外出','外出'],
+ ['兄はアパートをさがしています。','さがしています','さがす']
+ ];const checks=new Map(independent.map(x=>[x[0],x.slice(1)]));
  for(const e of unique.values()){
   const r=make(e,tokenizer);data[e.id]=r.entry;report.sentences++;report.rubySplits+=r.splits;
   if(r.gold)report.gold.push({id:e.id,ja:e.ja,tokens:r.tokens.map(t=>t.surface),missing:r.tokens.filter(t=>t.word&&!a.exampleGrammar(t.surface,t.reading)&&!a.exampleCandidates(t.surface,t.reading,idx).some(x=>x.w.lang!=='en')).map(t=>t.surface)});
-  for(const [key,toks] of [['baseline',a.exampleTokens(e,idx,seg)],['stable',r.tokens]]){for(const [k,v] of Object.entries(stats(toks)))report[key][k]=(report[key][k]||0)+v;}
-  for(const t of r.tokens)if(t.word&&!a.exampleGrammar(t.surface,t.reading)&&!a.exampleCandidates(t.surface,t.reading,idx).some(x=>x.w.lang!=='en')){const s=miss.get(t.surface)||{n:0,ja:e.ja};s.n++;miss.set(t.surface,s);}
+  const prev=a.examplePrecomputedTokens(e,a.previous[e.id]);assert.ok(prev,e.ja);
+  if(JSON.stringify(prev.map(t=>t.surface))!==JSON.stringify(r.tokens.map(t=>t.surface)))report.changedSentences++;
+  if(checks.has(e.ja)){const [target,base]=checks.get(e.ja),t=r.tokens.find(t=>t.surface===target);const candidates=t?a.exampleCandidates(t.surface,t.reading,idx):[];report.regressionExamples.push({id:e.id,ja:e.ja,target,base,found:!!t,baseFound:candidates.some(x=>x.w.word===base),tokens:r.tokens.map(t=>t.surface)});}
+  for(const [key,toks] of [['baseline',a.exampleTokens(e,idx,seg)],['previous',prev],['stable',r.tokens]]){for(const [k,v] of Object.entries(stats(toks)))report[key][k]=(report[key][k]||0)+v;}
+  let offset=0;for(const t of r.tokens){const start=offset;offset+=t.surface.length;if(!t.word)continue;const candidates=a.exampleCandidates(t.surface,t.reading,idx),grammar=a.exampleGrammar(t.surface,t.reading);if(grammar||candidates.some(x=>x.w.lang!=='en'))continue;
+   const kind=candidates.length?'missingKorean':/^[ぁ-ゖ]{5,}$/.test(t.surface)?'longKana':/^[ぁ-ゖ]{1,2}$/.test(t.surface)?'shortKana':'unknown';
+   report.auditCounts[kind]++;audit.push({id:e.id,start,end:offset,surface:t.surface,reading:t.reading,kind,ja:e.ja,neighbors:r.tokens.map(t=>t.surface)});
+   const s=miss.get(t.surface)||{n:0,ja:e.ja};s.n++;miss.set(t.surface,s);
+  }
  }
  report.unknown=[...miss].sort((a,b)=>b[1].n-a[1].n).slice(0,30);report.bytes=Buffer.byteLength(JSON.stringify(data));report.gzipBytes=zlib.gzipSync(JSON.stringify(data)).length;
- assert.equal(report.sentences,12613);assert.equal(report.gold.length,7);assert.ok(report.gold.every(x=>x.missing.length===0),JSON.stringify(report.gold));
- fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(data));fs.writeFileSync(output+'.report.json',JSON.stringify(report,null,2));
+ assert.equal(report.sentences,12613);assert.equal(report.gold.length,7);assert.equal(report.regressionExamples.length,7);assert.ok(report.regressionExamples.every(r=>r.found&&r.baseFound),JSON.stringify(report.regressionExamples));assert.ok(report.regressionExamples.find(r=>r.id===228970)?.tokens.includes('いつ'));assert.ok(report.gold.every(x=>x.missing.length===0),JSON.stringify(report.gold));
+ fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(data));fs.writeFileSync(output+'.report.json',JSON.stringify(report,null,2));fs.writeFileSync(output+'.audit.json',JSON.stringify(audit));
  // Short numbered lines make the generated artifact recoverable without a write-enabled CI token.
  const entries=Object.entries(data);for(let i=0;i<entries.length;i+=100)console.log('SEGMENT_DATA '+(i/100)+' '+JSON.stringify(entries.slice(i,i+100)));
  console.log('SEGMENT_REPORT '+JSON.stringify(report));
