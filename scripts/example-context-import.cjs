@@ -20,8 +20,11 @@ function build(db,inputDir,resultDir,excludedKeys=new Set()){
     const flags=[];if(!baseMatch)flags.push('lemma-reading-not-in-visible-candidates');
     if(d.note.length>110)flags.push('long-note');
     if(d.gloss===r.ko)flags.push('whole-sentence-gloss');
+    // Quotes are a weak grounding signal: dictionary forms and grammar abstractions can be legitimate.
+    const quotes=[...d.note.matchAll(/[「『]([^」』]+)[」』]/gu)].map(m=>m[1]).filter(q=>/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(q)&&/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々]+$/u.test(q)&&q.length>=3);
+    if(quotes.length&&!quotes.some(q=>r.ja.includes(q)||d.base.includes(q)||q===d.reading||q===d.surface))flags.push('quoted-example-not-in-source');
     const row={...record,flags};audit.push(row);
-    if(excludedKeys.has(k)){foundExclusions.add(k);withheld.push(row);s.withheld++;continue;}
+    if(excludedKeys.has(k)||flags.length){if(excludedKeys.has(k))foundExclusions.add(k);withheld.push(row);s.withheld++;continue;}
     const entry=next[d.id]??=[r.key,[]];assert.equal(entry[0],r.key);assert.ok(!entry[1].some(x=>x[0]===d.start));
     entry[1].push([d.start,d.surface,d.base,d.reading,d.gloss,d.note]);s.imported++;
    }else{
@@ -45,9 +48,10 @@ function build(db,inputDir,resultDir,excludedKeys=new Set()){
  }
  const flags={};for(const x of audit)for(const f of x.flags||[])flags[f]=(flags[f]||0)+1;
  const flagged=audit.filter(x=>x.flags?.length).sort((a,b)=>rank(a).localeCompare(rank(b))).slice(0,15);
+ const cleanSamples=levels.flatMap(level=>audit.filter(x=>x.level===level&&x.status==='gloss'&&!x.flags.length&&!excludedKeys.has(key(x.id,x.start))).sort((a,b)=>digest([a.id,a.start,'clean-v1']).localeCompare(digest([b.id,b.start,'clean-v1']))).slice(0,10));
  const reviewSample=review.slice().sort((a,b)=>rank(a).localeCompare(rank(b))).slice(0,10);
  const summary={manifestId:st.manifestId,sourceResultCommit:'87919d7984ac40ef7057888506170b743ae7242f',counts:st.totals,byLevel:stats,existingPilot:pilot,withheld:withheld.length,totalGlosses:glossCount,contextSentences:Object.keys(next).length,bytes:Buffer.byteLength(compact),gzipBytes:zlib.gzipSync(compact).length,flags,reviewSampleCount:reviewSample.length,sampleCount:samples.length};
- return {compact,ledger,review,withheld,summary,samples,flagged,reviewSample};
+ return {compact,ledger,review,withheld,summary,samples,flagged,reviewSample,cleanSamples};
 }
 function main(){
  const [input,results,out,exclusionFile]=process.argv.slice(2);assert.ok(input&&results&&out);
@@ -55,8 +59,8 @@ function main(){
  fs.mkdirSync(dir,{recursive:true});const real=fs.realpathSync(dir);assert.ok(real!==root&&!real.startsWith(root+path.sep));
  const exclusions=new Set(exclusionFile?read(exclusionFile).map(x=>key(x.id,x.start)):[]);
  const r=build(load(),input,results,exclusions);fs.writeFileSync(path.join(real,'example-context.js'),r.compact);
- for(const [file,value] of Object.entries({'context-decisions.json':r.ledger,'review.json':r.review,'withheld.json':r.withheld,'summary.json':r.summary,'samples.json':r.samples,'flagged.json':r.flagged}))write(path.join(real,file),value);
+ for(const [file,value] of Object.entries({'context-decisions.json':r.ledger,'review.json':r.review,'withheld.json':r.withheld,'summary.json':r.summary,'samples.json':r.samples,'flagged.json':r.flagged,'clean-samples.json':r.cleanSamples}))write(path.join(real,file),value);
  console.log('CONTEXT_IMPORT_SUMMARY '+JSON.stringify(r.summary));
- for(const [kind,rows] of [['SAMPLE',r.samples],['FLAGGED',r.flagged],['REVIEW',r.reviewSample]])for(const row of rows){const {id,start,surface,level,tier,ja,ko,tokenReading,base,reading,gloss,note,status,reason,flags}=row;console.log('CONTEXT_'+kind+' '+JSON.stringify({id,start,surface,level,tier,ja,ko,tokenReading,base,reading,gloss,note,status,reason,flags}));}
+ for(const [kind,rows] of [['SAMPLE',r.samples],['FLAGGED',r.flagged],['REVIEW',r.reviewSample],['CLEAN',r.cleanSamples]])for(const row of rows){const {id,start,surface,level,tier,ja,ko,tokenReading,base,reading,gloss,note,status,reason,flags}=row;console.log('CONTEXT_'+kind+' '+JSON.stringify({id,start,surface,level,tier,ja,ko,tokenReading,base,reading,gloss,note,status,reason,flags}));}
 }
 module.exports={build};if(require.main===module)main();
