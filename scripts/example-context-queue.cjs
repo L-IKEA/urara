@@ -28,7 +28,7 @@ function classify(a,t,idx){
   // Unlinked spans may be malformed. Do not ask annotator to invent a word.
   return {route:'review',reasons:[kana.test(t.surface)&&t.surface.length<=2?'short-kana-unlinked':kana.test(t.surface)&&t.surface.length>=5?'long-kana-unlinked':'unlinked-span'],candidates:[]};
  }
- if(g&&fixedGrammar.has(t.surface)&&!m.length)return {route:'skip',reasons:['basic-grammar'],candidates:[]};
+ if(g&&fixedGrammar.has(t.surface))return {route:'skip',reasons:['basic-grammar'],candidates:[]};
  if(m.length&&!ko.length&&!g)reasons.push('english-only');
  if(bases.size>1)reasons.push('multiple-lemmas');
  if(ko.some(x=>riskBases.has(x.w.word))||riskBases.has(t.surface))reasons.push('context-sensitive-lexeme');
@@ -38,10 +38,10 @@ function classify(a,t,idx){
  if(!reasons.length)return {route:'skip',reasons:['ordinary-candidate'],candidates:[]};
  // A comma or candidate count is only a prioritization heuristic, not ambiguity proof.
  const score=reasons.reduce((n,r)=>n+({'english-only':5,'multiple-lemmas':4,'context-sensitive-lexeme':4,'multiple-gloss-hint':1,'complex-inflection':3,'grammar-lexeme-overlap':3}[r]||0),0);
- return {route:'annotate',score,reasons,candidates:unique.slice(0,8).map(x=>({base:x.w.word,reading:x.w.reading,meaning:x.w.meaning,lang:x.w.lang==='en'?'en':'ko',form:x.form||'',pos:x.w.pos||''})),candidateCount:unique.length,...(g?{grammar:g[1]}:{})};
+ return {route:'annotate',score,tier:score>=3?'priority':'secondary',reasons,candidates:unique.slice(0,8).map(x=>({base:x.w.word,reading:x.w.reading,meaning:x.w.meaning,lang:x.w.lang==='en'?'en':'ko',form:x.form||'',pos:x.w.pos||''})),candidateCount:unique.length,...(g?{grammar:g[1]}:{})};
 }
 function scan(db){
- const {a,examples,levels,excluded,idx,ledger}=db,rows=[],review=[],counts={sentences:0,wordTokens:0,holdoutSentences:0,holdoutTokens:0,existingContext:0,decided:0,ordinary:0,annotate:0,review:0},byLevel={},reasons={};
+ const {a,examples,levels,excluded,idx,ledger}=db,rows=[],review=[],counts={sentences:0,wordTokens:0,holdoutSentences:0,holdoutTokens:0,existingContext:0,decided:0,ordinary:0,annotate:0,review:0},byLevel={},reasons={},tiers={priority:0,secondary:0};
  for(const e of [...examples.values()].sort((a,b)=>a.id-b.id)){
   const tokens=a.exampleDisplayTokens(e,idx,null);assert.ok(tokens,e.id);counts.sentences++;
   const lv=[...(levels.get(e.id)||[])].sort((a,b)=>Number(b[1])-Number(a[1])),primary=lv[0]||'unlinked';
@@ -59,6 +59,7 @@ function scan(db){
    const v=classify(a,t,idx);
    if(v.route==='skip'){counts.ordinary++;stat.ordinary++;continue;}
    counts[v.route]++;stat[v.route]++;for(const r of v.reasons)reasons[r]=(reasons[r]||0)+1;
+   if(v.route==='annotate')tiers[v.tier]++;
    const target={start,end,surface:t.surface,reading:t.reading,...v};
    (v.route==='review'?reviewTargets:targets).push(target);
   }
@@ -67,17 +68,17 @@ function scan(db){
   if(reviewTargets.length)review.push({...sentence,targets:reviewTargets});
  }
  assert.equal(counts.wordTokens,counts.holdoutTokens+counts.existingContext+counts.decided+counts.ordinary+counts.annotate+counts.review);
- return {rows,review,summary:{schema:1,counts,byLevel,reasons,annotationSentences:rows.length,reviewSentences:review.length,method:'heuristic routing; not verified semantic ambiguity or error counts. Primary level = easiest linked JLPT deck; distinct sentences counted once.'}};
+ return {rows,review,summary:{schema:1,counts,byLevel,reasons,tiers,annotationSentences:rows.length,reviewSentences:review.length,method:'heuristic routing; not verified semantic ambiguity or error counts. Primary level = easiest linked JLPT deck; distinct sentences counted once.'}};
 }
 function makeBatch(scan,level,maxSentences,maxTargets){
- const rows=scan.rows.filter(r=>r.primary===level).sort((a,b)=>Math.max(...b.targets.map(t=>t.score))-Math.max(...a.targets.map(t=>t.score))||a.id-b.id);
+ const rows=scan.rows.filter(r=>r.primary===level&&r.targets.some(t=>t.tier==='priority')).map(r=>({...r,targets:r.targets.filter(t=>t.tier==='priority')})).sort((a,b)=>Math.max(...b.targets.map(t=>t.score))-Math.max(...a.targets.map(t=>t.score))||a.id-b.id);
  const sentences=[];let n=0;
  for(const row of rows){
   if(sentences.length>=maxSentences||n>=maxTargets)break;
   const targets=[...row.targets].sort((a,b)=>b.score-a.score||a.start-b.start).slice(0,maxTargets-n).sort((a,b)=>a.start-b.start);
   sentences.push({...row,targets});n+=targets.length;
  }
- const payload={schema:1,level,sentences,targets:n};
+ const payload={schema:1,level,tier:'priority',sentences,targets:n};
  return {...payload,batchId:digest(payload)};
 }
 function validate(db,batch,result){
