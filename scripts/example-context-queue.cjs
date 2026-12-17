@@ -2,17 +2,17 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const root=path.join(__dirname,'..'),docs=path.join(root,'docs'),read=f=>fs.readFileSync(path.join(docs,f),'utf8'),json=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const digest=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
-function load(){
+function load({campaignBaseline=false}={}){
  const nodes=new Map(),node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',hidden:true,style:{}});return nodes.get(id)};
  const ctx=vm.createContext({document:{querySelector:node,querySelectorAll:()=>[],addEventListener:()=>{}},window:{addEventListener:()=>{}},navigator:{},location:{protocol:'file:'},localStorage:{getItem:()=>null,setItem:()=>{}},setTimeout:()=>0,clearTimeout:()=>{}});
- for(const m of read('index.html').matchAll(/<script src="([^"]+)"/g))vm.runInContext(read(m[1]),ctx,{filename:m[1]});
+ for(const m of read('index.html').matchAll(/<script src="([^"]+)"/g))vm.runInContext(campaignBaseline&&m[1]==='example-context.js'&&fs.existsSync(path.join(root,'data/context-queue/pilot-context.js'))?fs.readFileSync(path.join(root,'data/context-queue/pilot-context.js'),'utf8'):read(m[1]),ctx,{filename:m[1]});
  const a=vm.runInContext('({exampleDictionary,exampleDisplayTokens,exampleCandidates,exampleGrammar,exampleSourceKey,exampleContextGloss,exampleKana,examples:URARA_EXAMPLES,translations:URARA_EXAMPLE_KO,context:URARA_EXAMPLE_CONTEXT,words:[...LOCAL_WORDS,...TRANSLATED_WORDS,...UNTRANSLATED_WORDS]})',ctx);
  const examples=new Map(),levels=new Map(),excluded=new Set();
  for(const list of Object.values(a.examples))for(const e of list)if(!examples.has(e.id))examples.set(e.id,e);
  for(const w of a.words){if(!/^N[1-5]$/.test(w.level))continue;for(const e of a.examples[w.sourceId||w.id]||[]){if(!levels.has(e.id))levels.set(e.id,new Set());levels.get(e.id).add(w.level);}}
  for(const name of ['example-boundary-gold','example-boundary-holdout','example-context-holdout'])for(const x of json(path.join(root,'tests/fixtures',name+'.json')).items)excluded.add(x.id);
  const ledgerPath=path.join(root,'data/context-decisions.json');
- const ledger=fs.existsSync(ledgerPath)?json(ledgerPath):{};
+ const ledger=!campaignBaseline&&fs.existsSync(ledgerPath)?json(ledgerPath):{};
  return {a,examples,levels,excluded,idx:a.exampleDictionary(),ledger};
 }
 const targetKey=(id,start)=>id+':'+start;
