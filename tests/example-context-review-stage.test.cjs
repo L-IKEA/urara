@@ -43,3 +43,22 @@ test('duplicate/altered identity causes staging to fail closed',()=>{
   const r=fixture();r.queues.glossUnflagged[1]=r.queues.glossUnflagged[0];assert.throws(()=>stage(r),/duplicate/);
   const s=fixture();s.queues.glossUnflagged[0]={...s.queues.glossUnflagged[0],key:'changed'};assert.throws(()=>stage(s));
 });
+test('064 recovery retains 40 identities and archives the corrupted original unchanged',()=>{
+  const fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
+  const root=path.resolve(__dirname,'..');
+  const archived=fs.readFileSync(path.join(root,'data/context-review-quarantine/review-064.original.json'));
+  assert.equal(crypto.createHash('sha256').update(archived).digest('hex'),'9a51a7ba6dd04e0bbc087aa41de366daee79994e78f850a992998cbcf16eb439');
+  const old=JSON.parse(archived),repaired=JSON.parse(fs.readFileSync(path.join(root,'data/context-review-results/review-064.json'),'utf8'));
+  assert.equal(repaired.batchId,old.batchId);
+  assert.equal(old.decisions.length,40);assert.equal(repaired.decisions.length,40);
+  const original=new Map(old.decisions.map(d=>[d.id+':'+d.start,d]));
+  const all=new Set();
+  for(const d of repaired.decisions){
+    const key=d.id+':'+d.start,prev=original.get(key);assert.ok(prev&&!all.has(key),key);all.add(key);
+    for(const k of ['id','start','key','surface'])assert.equal(d[k],prev[k]);
+    assert.notEqual(d.reason,prev.reason,'old corrupted reason '+key);
+    if(d.status==='gloss')assert.notEqual(d.note,prev.note,'old corrupted note '+key);
+  }
+  const first=repaired.decisions.find(d=>d.id===111708&&d.start===9);
+  assert.equal(first.base,'出す');assert.equal(first.reading,'だす');assert.match(first.gloss,/적자/);
+});
