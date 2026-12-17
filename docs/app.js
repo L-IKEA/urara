@@ -365,6 +365,22 @@ function exampleDisplayTokens(e,index,segmenter){
  return exampleApplyMorphology(e,tokens,index,URARA_MORPH_BOUNDARIES[e.id]);
 }
 
+// Context glosses are optional editorial drafts, never inferred at click time.
+function exampleContextAt(id,key,start,surface){
+ if(typeof URARA_EXAMPLE_CONTEXT==='undefined'||!Number.isInteger(start)||start<0||typeof surface!=='string'||!surface)return null;
+ const entry=URARA_EXAMPLE_CONTEXT[id];
+ if(!Array.isArray(entry)||entry[0]!==key||!Array.isArray(entry[1]))return null;
+ const found=entry[1].filter(x=>Array.isArray(x)&&x.length===6&&x[0]===start&&x[1]===surface&&x.slice(2).every(v=>typeof v==='string'&&v.trim()));
+ if(found.length!==1)return null;
+ const [, ,base,reading,gloss,note]=found[0];return {base,reading,gloss,note};
+}
+function exampleContextGloss(e,t){
+ if(!t.word||!t.units?.length)return null;
+ const start=t.units[0].start;
+ if(e.ja.slice(start,start+t.surface.length)!==t.surface)return null;
+ return exampleContextAt(e.id,exampleSourceKey(e),start,t.surface);
+}
+
 function interactiveSentence(e){
   try{
     if(typeof Intl.Segmenter==='function')exampleSegmenter??=new Intl.Segmenter('ja',{granularity:'word'});
@@ -372,7 +388,9 @@ function interactiveSentence(e){
     if(!tokens)return rubySentence(e);
     return tokens.map(t=>{
       const html=t.units.map(u=>state.exampleFur&&u.r?'<ruby>'+esc(u.s)+'<rt>'+esc(u.r)+'</rt></ruby>':esc(u.s)).join('');
-      return t.word?'<button type="button" class="example-token" data-example-token="'+esc(t.surface)+'" data-example-reading="'+esc(t.reading)+'" aria-pressed="false" aria-label="'+esc(t.surface)+' 뜻 확인">'+html+'</button>':html;
+      const context=exampleContextGloss(e,t);
+      const attrs=context?' data-example-context-id="'+esc(e.id)+'" data-example-context-key="'+esc(exampleSourceKey(e))+'" data-example-context-start="'+t.units[0].start+'"':'';
+      return t.word?'<button type="button" class="example-token" data-example-token="'+esc(t.surface)+'" data-example-reading="'+esc(t.reading)+'"'+attrs+' aria-pressed="false" aria-label="'+esc(t.surface)+' 뜻 확인">'+html+'</button>':html;
     }).join('');
   }catch{return rubySentence(e)}
 }
@@ -387,15 +405,17 @@ function exampleLookupAction(el){
   const surface=el.dataset.exampleToken,reading=el.dataset.exampleReading;
   const matches=exampleCandidates(surface,reading,exampleDictionary());
   const particle=exampleGrammar(surface,reading);
+  const context=el.dataset.exampleContextId!==undefined?exampleContextAt(el.dataset.exampleContextId,el.dataset.exampleContextKey,Number(el.dataset.exampleContextStart),surface):null;
   panel.innerHTML='<div class="row"><div><b lang="ja">'+esc(surface)+'</b>'+(reading&&!particle?'<small lang="ja"> · '+esc(reading)+'</small>':'')+'</div><button type="button" class="alt" data-example-close>닫기</button></div>'+
+    (context?'<section class="example-context-gloss"><small>이 문장에서의 의미 · AI 작성 초안</small><p><b>'+esc(context.gloss)+'</b></p><div><b lang="ja">'+esc(context.base)+'</b> <small lang="ja">'+esc(context.reading)+'</small></div><small>'+esc(context.note)+'</small></section><small class="example-dictionary-label">사전적 의미 후보</small>':'')+
     (particle?'<p><b>문법·조사 용법 후보</b> · '+esc(particle[0])+'<br>'+esc(particle[1])+'</p>':'')+
     matches.slice(0,8).map(x=>'<div class="example-lookup-entry"><b lang="ja">'+esc(x.w.word)+'</b> <small lang="ja">'+esc(x.w.reading)+'</small><p>'+esc(x.w.meaning)+'</p><small>'+esc([x.w.level,posText(x.w.pos),x.form,x.w.lang==='en'?'영어 뜻':x.w.exampleSupplement?'예문 보충 뜻 초안':x.w.translationDraft?'한국어 초안':''].filter(Boolean).join(' · '))+'</small></div>').join('')+
     (matches.length>8?'<small>후보 '+matches.length+'개 중 8개 표시</small>':'')+
-    (!matches.length&&!particle?'<p class="notice">등록된 뜻을 찾지 못했습니다. 분리 또는 활용형 분석이 정확하지 않을 수 있습니다.</p>':'<small>사전적 의미 후보입니다. 문맥상 의미 및 품사는 확정하지 않습니다.</small>');
+    (!matches.length&&!particle?(context?'<small>별도의 사전 후보는 아직 등록되지 않았습니다.</small>':'<p class="notice">등록된 뜻을 찾지 못했습니다. 분리 또는 활용형 분석이 정확하지 않을 수 있습니다.</p>'):'<small>사전적 의미 후보입니다. 문맥상 의미 및 품사는 확정하지 않습니다.</small>');
   panel.hidden=false;return true;
 }
 
-function examplesPanel(w){const list=examplesFor(w);return '<section class="panel example-panel"><div class="row"><h3>예문</h3><small>'+list.length+'개 · Tatoeba</small></div><p class="notice">단어를 누르면 등록된 사전 뜻 후보를 확인할 수 있습니다.</p><div class="example-options">'+btn(state.exampleFur?'후리가나 ON':'후리가나 OFF','exampleFur','alt')+btn(state.exampleMeaning?'해석 ON':'해석 OFF','exampleMeaning','alt')+'</div>'+ (list.length?list.map((e,i)=>'<article class="example-item"><p class="example-ja" lang="ja">'+interactiveSentence(e)+'</p><div class="example-lookup" aria-live="polite" hidden></div>'+(state.exampleMeaning?'<p class="example-meaning">'+esc(e.ko||e.en||'해석 없음')+'</p><small>'+(e.ko?'한국어 번역 초안':'영어 해석 · 한국어 미번역')+'</small>':'')+'<div class="example-actions"><button class="alt" data-example-word="'+esc(w.id)+'" data-example-index="'+i+'">▶ 문장 듣기 (TTS)</button><a href="https://tatoeba.org/sentences/show/'+e.id+'" target="_blank" rel="noopener noreferrer">출처 · 녹음 확인 ↗</a></div></article>').join(''):'<p class="notice">연결된 원본 예문이 아직 없습니다.</p>')+'</section>'}
+function examplesPanel(w){const list=examplesFor(w);return '<section class="panel example-panel"><div class="row"><h3>예문</h3><small>'+list.length+'개 · Tatoeba</small></div><p class="notice">단어를 누르면 사전 뜻 후보를 확인할 수 있습니다. 일부 예문은 문맥에 맞춘 한국어 뜻 초안도 제공합니다.</p><div class="example-options">'+btn(state.exampleFur?'후리가나 ON':'후리가나 OFF','exampleFur','alt')+btn(state.exampleMeaning?'해석 ON':'해석 OFF','exampleMeaning','alt')+'</div>'+ (list.length?list.map((e,i)=>'<article class="example-item"><p class="example-ja" lang="ja">'+interactiveSentence(e)+'</p><div class="example-lookup" aria-live="polite" hidden></div>'+(state.exampleMeaning?'<p class="example-meaning">'+esc(e.ko||e.en||'해석 없음')+'</p><small>'+(e.ko?'한국어 번역 초안':'영어 해석 · 한국어 미번역')+'</small>':'')+'<div class="example-actions"><button class="alt" data-example-word="'+esc(w.id)+'" data-example-index="'+i+'">▶ 문장 듣기 (TTS)</button><a href="https://tatoeba.org/sentences/show/'+e.id+'" target="_blank" rel="noopener noreferrer">출처 · 녹음 확인 ↗</a></div></article>').join(''):'<p class="notice">연결된 원본 예문이 아직 없습니다.</p>')+'</section>'}
 function wordDetail(){const w=all().find(x=>x.id===detailId);if(!w)return '<p>단어를 찾을 수 없습니다.</p>'+btn('단어장','words','alt');return '<div class="row">'+btn('← 단어장','words','alt')+'<small>'+esc(w.level)+' · '+esc(posText(w.pos)||'품사 미확인')+'</small></div><section class="panel flash"><div class="reading" lang="ja">'+esc(w.reading)+'</div><div class="jp" lang="ja">'+esc(w.word)+'</div><div class="meaning">'+esc(w.meaning)+'</div><small>'+(w.lang==='en'?'영어 뜻 · 한국어 미번역':w.translationDraft?'한국어 번역 초안':'한국어 뜻')+'</small>'+(w.reviewNote?'<p class="notice">검수 메모: '+esc(w.reviewNote)+'</p>':'')+(w.meaningEn?'<details><summary>영어 원문 뜻'+(w.reviewNote?' (검수 전 자료)':'')+'</summary><p>'+esc(w.meaningEn)+'</p>'+(w.reviewNote?'<small>원문 품사: '+esc(w.sourcePos||'미확인')+'</small>':'')+'</details>':'')+'<button class="alt" data-speak="'+esc(w.id)+'">▶ 단어 듣기 (TTS)</button></section>'+examplesPanel(w)}
 
 function goto(t){tab=t;render()}
