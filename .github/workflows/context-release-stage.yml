@@ -1,0 +1,76 @@
+name: Stage alpha.135 selected context snapshot
+on:
+  push:
+    branches: [feature/context-selected-release]
+    paths:
+      - '.github/workflows/context-release-stage.yml'
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/feature/context-selected-release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: context-campaign-v1
+          path: inputs
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 87919d7984ac40ef7057888506170b743ae7242f
+          path: results
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate exact selected snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          node app/scripts/example-context-release.cjs inputs/data/context-campaign results/data/context-results "$RUNNER_TEMP/selected-release"
+          cp "$RUNNER_TEMP/selected-release/example-context.js" app/docs/
+          cp "$RUNNER_TEMP/selected-release/"context-*.json app/data/
+      - name: Regression, independent evaluation and browser checks
+        working-directory: app
+        run: |
+          npm test
+          node scripts/example-boundary-eval.cjs
+          node scripts/example-context-eval.cjs
+          node scripts/splash-browser.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: selected-context-release
+          path: ${{ runner.temp }}/selected-release/
+          retention-days: 30
+  commit:
+    needs: stage
+    if: github.ref == 'refs/heads/feature/context-selected-release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: selected-context-release
+          path: ${{ runner.temp }}/selected-release
+      - name: Commit only reviewed generated snapshot to feature branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=feature/context-selected-release
+          test "$(git ls-remote origin refs/heads/$branch | cut -f1)" = "$GITHUB_SHA"
+          test ! -f data/context-release-v1.json
+          cp "$RUNNER_TEMP/selected-release/example-context.js" docs/
+          cp "$RUNNER_TEMP/selected-release/"context-*.json data/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/example-context.js data/context-decisions.json data/context-review-v1.json data/context-release-v1.json
+          git commit -m "Materialize tested alpha.135 selected contextual data"
+          git push origin "HEAD:refs/heads/$branch"
