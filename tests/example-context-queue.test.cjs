@@ -22,7 +22,7 @@ test('context queue partitions corpus, protects holdouts and validates staged re
  const preview=validate(db,batch,glossResult);assert.equal(preview.stats.gloss,1);
  assert.ok(preview.context[d.id][1].some(x=>x[0]===d.start&&x[4]===fixture.gloss));assert.equal(JSON.stringify(db.a.context),snapshot);
  const bad=f=>{const x=JSON.parse(JSON.stringify(result));f(x);assert.throws(()=>validate(db,batch,x));};
- bad(x=>x.decisions.pop());bad(x=>x.decisions[0].surface+='違');bad(x=>x.decisions[0].key='stale');bad(x=>x.decisions[0].start++);bad(x=>x.decisions[0].id=-1);bad(x=>x.decisions[0].reason='English only');bad(x=>x.decisions[0].extra=true);bad(x=>x.batchId='wrong');
+ bad(x=>x.decisions.pop());bad(x=>x.decisions[0].surface+='違');bad(x=>x.decisions[0].key='stale');bad(x=>x.decisions[0].start++);bad(x=>x.decisions[0].start=String(x.decisions[0].start));bad(x=>x.decisions[0].id=String(x.decisions[0].id));bad(x=>x.decisions[0].id=-1);bad(x=>x.decisions[0].reason='English only');bad(x=>x.decisions[0].extra=true);bad(x=>x.batchId='wrong');
  if(result.decisions.length>1)bad(x=>x.decisions[1]=x.decisions[0]);
  assert.throws(()=>validate(db,batch,{...glossResult,decisions:[{...fixture,reading:'ABC'},...result.decisions.slice(1)]}));
  const stale=JSON.parse(JSON.stringify(batch));stale.sentences[0].key='stale';const {batchId,...payload}=stale;stale.batchId=crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex');
