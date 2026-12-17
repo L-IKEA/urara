@@ -87,9 +87,22 @@ async function main(){
   };
   await checkMorph('online');
 
+  const checkStable=async label=>{
+   const result=await ev(`(()=>{const idx=exampleDictionary(),ids=[222600,192885,79333,101169,206358,172419,230690],allExamples=Object.values(URARA_EXAMPLES).flat(),before=JSON.stringify(state.records);const original=Intl.Segmenter;let count=0,closed=true,nowrap=true;
+    try{Intl.Segmenter=undefined;for(const id of ids){const e=allExamples.find(e=>e.id===id);if(!e)return null;const a=document.createElement('article');a.className='example-item';a.style.maxWidth='270px';a.innerHTML='<div class="example-ja">'+interactiveSentence(e)+'</div><div class="example-lookup" hidden></div>';document.body.appendChild(a);
+     try{const tokens=exampleDisplayTokens(e,idx,null),buttons=[...a.querySelectorAll('.example-token')];if(buttons.length!==tokens.filter(t=>t.word).length||tokens.map(t=>t.surface).join('')!==e.ja)return null;for(const b of buttons){b.click();const p=a.querySelector('.example-lookup');if(p.hidden||p.querySelector('.notice'))return null;const close=p.querySelector('[data-example-close]');nowrap=nowrap&&getComputedStyle(close).whiteSpace==='nowrap';close.click();closed=closed&&p.hidden;count++;}}finally{a.remove();}
+    }}finally{Intl.Segmenter=original;}
+    return {count,closed,nowrap,unchanged:before===JSON.stringify(state.records),entries:Object.keys(URARA_EXAMPLE_SEGMENTS).length};
+   })()`);
+   assert.ok(result&&result.count>40&&result.closed&&result.nowrap&&result.unchanged&&result.entries===12613,JSON.stringify(result));
+   console.log('STABLE_SEGMENT_BROWSER PASS '+label+' '+JSON.stringify(result));
+  };
+  await checkStable('online');
+
+
   await until(()=>ev('!!navigator.serviceWorker.controller'),'service worker active');
   await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
-  try{const previous=await ev('performance.timeOrigin');await call('Page.reload');await until(()=>ev('performance.timeOrigin!=='+previous),'new offline navigation');await checkFast('offline cached startup');await checkMorph('offline')}finally{await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})}
+  try{const previous=await ev('performance.timeOrigin');await call('Page.reload');await until(()=>ev('performance.timeOrigin!=='+previous),'new offline navigation');await checkFast('offline cached startup');await checkMorph('offline');await checkStable('offline')}finally{await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})}
   // Missing app.js must not spin forever; real DOM displays retry.
   const id='case9',g={fail:true};gates.set(id,g);await call('Page.navigate',{url:origin+'/'+id+'/'});await until(()=>g.requested&&g.release,'failure gate');g.release();
   await until(()=>ev("!document.querySelector('#urara-splash-error')?.hidden && document.querySelector('#urara-splash-dots')?.hidden"),'startup error UI');
