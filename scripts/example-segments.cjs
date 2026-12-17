@@ -49,15 +49,16 @@ function make(e,tokenizer){
    const continuation=next.parts.every(t=>t.pos==='助動詞'||(t.pos==='助詞'&&['て','で','たら','ば'].includes(t.surface_form))||((t.pos==='動詞'||t.pos==='形容詞')&&t.pos_detail_1==='非自立')||t.pos_detail_1==='接尾');
    const suru=pos==='名詞'&&chunks[i+1].parts[0].basic_form==='する';
    const grammar=!!a.exampleGrammar(surface,x.reading)&&surface.length>=2&&!/^[０-９0-9]+$/.test(surface);
+   const grammarPrefix=['であろう','かもしれません','せざるをえない'].some(g=>g.startsWith(surface)&&g!==surface);
    const lexicalStart=['動詞','形容詞'].includes(pos)||suru;
-   const chain=chunks.slice(i+1,j+1).every(c=>c.parts.every(t=>t.pos==='助動詞'||t.pos_detail_1==='非自立'||t.pos_detail_1==='接尾'||['て','で','なさい','ください','下さい'].includes(t.surface_form)||t.basic_form==='する'));
+   const chain=chunks.slice(i+1,j+1).every(c=>c.parts.every(t=>t.pos==='助動詞'||t.pos_detail_1==='非自立'||t.pos_detail_1==='接尾'||['て','で','なさい','ください','下さい'].includes(t.surface_form)||['する','れる','られる','せる','させる','ちゃう','じゃう'].includes(t.basic_form)));
    const linkedForm=lexicalStart&&chain&&matches.some(m=>m.form&&m.form!=='연용형');
    // Conservative explicit lexical repair for common interrogative forms split
    // by the analyzer. Do not concatenate arbitrary kana based only on a gloss.
    const commonRepair=['いつ','だれ','どこ','なぜ','どういう','まもなく','さらに','まぬけ','がっかり'].includes(surface)&&matches.some(m=>!m.form)&&(!a.exampleCandidates(get(first.start,first.end).surface,get(first.start,first.end).reading,idx).some(m=>!m.form)||(surface==='いつ'&&first.start===0));
    if(commonRepair||linkedForm||pronPlural||grammar||((['動詞','形容詞'].includes(pos)||suru)&&continuation&&matches.some(m=>m.form&&m.form!=='연용형'))||((['動詞','形容詞'].includes(pos)||suru)&&matches.some(m=>m.form&&m.form!=='연용형')&&next.parts.every(t=>t.pos==='助動詞'||t.pos_detail_1==='非自立'||['て','で','なさい','ください','下さい'].includes(t.surface_form)))){end=next.end;best=j;}
    // Stop at independent clause / particle boundary unless this exact grammar is recognized.
-   if(!continuation&&!suru&&!pronPlural&&!grammar&&!linkedForm&&!commonRepair&&!(j===i+1&&['助詞','助動詞'].includes(pos)&&next.parts.every(t=>['助詞','助動詞','動詞'].includes(t.pos))))break;
+   if(!continuation&&!suru&&!pronPlural&&!grammar&&!linkedForm&&!commonRepair&&!grammarPrefix&&!(j===i+1&&['助詞','助動詞'].includes(pos)&&next.parts.every(t=>['助詞','助動詞','動詞'].includes(t.pos))))break;
   }
   parts.push(e.ja.slice(first.start,end));i=best+1;
  }
@@ -89,7 +90,13 @@ function stats(tokens){const out={tokens:0,matched:0,ko:0,chars:0,matchedChars:0
  ['いつこの車は洗われましたか。','洗われました','洗う'],
  ['私たちは喫茶店で昼食をとった。','とった','とる'],
  ['こんな日には外出したくない。','外出','外出'],
- ['兄はアパートをさがしています。','さがしています','さがす']
+ ['兄はアパートをさがしています。','さがしています','さがす'],
+ ['電車でポケットの中にあるものをすられた。','すられた','する'],
+ ['ボートは岸へ打ち上げられた。','打ち上げられた','打ち上げる'],
+ ['午前１０時に駅であいましょう。','あいましょう','あう'],
+ ['海水が傷にしみて痛いよ。','しみて','しみる'],
+ ['彼女はひざまずいて神に祈りをささげた。','ひざまずいて','ひざまずく'],
+ ['その船はいま港にある。','いま','いま']
  ];const checks=new Map(independent.map(x=>[x[0],x.slice(1)]));
  for(const e of unique.values()){
   const r=make(e,tokenizer);data[e.id]=r.entry;report.sentences++;report.rubySplits+=r.splits;
@@ -111,7 +118,7 @@ function stats(tokens){const out={tokens:0,matched:0,ko:0,chars:0,matchedChars:0
   }
  }
  report.kanaGroups=[...kanaGroups].sort((a,b)=>b[1].n-a[1].n);report.unknown=[...miss].sort((a,b)=>b[1].n-a[1].n).slice(0,30);report.bytes=Buffer.byteLength(JSON.stringify(data));report.gzipBytes=zlib.gzipSync(JSON.stringify(data)).length;
- assert.equal(report.sentences,12613);assert.equal(report.gold.length,7);assert.equal(report.regressionExamples.length,7);assert.ok(report.regressionExamples.every(r=>r.found&&r.baseFound),JSON.stringify(report.regressionExamples));assert.ok(report.regressionExamples.find(r=>r.id===228970)?.tokens.includes('いつ'));assert.ok(report.gold.every(x=>x.missing.length===0),JSON.stringify(report.gold));
+ assert.equal(report.sentences,12613);assert.equal(report.gold.length,7);assert.equal(report.regressionExamples.length,13);assert.ok(report.regressionExamples.every(r=>r.found&&r.baseFound),JSON.stringify(report.regressionExamples));assert.ok(report.regressionExamples.find(r=>r.id===228970)?.tokens.includes('いつ'));assert.ok(report.gold.every(x=>x.missing.length===0),JSON.stringify(report.gold));
  fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(data));fs.writeFileSync(output+'.report.json',JSON.stringify(report,null,2));fs.writeFileSync(output+'.audit.json',JSON.stringify(audit));
  // Short numbered lines make the generated artifact recoverable without a write-enabled CI token.
  const entries=Object.entries(data);for(let i=0;i<entries.length;i+=100)console.log('SEGMENT_DATA '+(i/100)+' '+JSON.stringify(entries.slice(i,i+100)));
