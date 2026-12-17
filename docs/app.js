@@ -12,7 +12,7 @@ const LOCAL_WORDS=WORDS.map(w=>({...w,...(OPENJLPT_MATCHES[w.id]||{})}));const T
 function speak(w){if(!('speechSynthesis'in window)){toast('이 브라우저는 음성 재생을 지원하지 않습니다.');return}const u=new SpeechSynthesisUtterance(w.reading);u.lang='ja-JP';u.rate=state.ttsRate;const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('ja'));if(v)u.voice=v;u.onerror=()=>toast('일본어 음성 재생 실패. 기기 TTS 설정을 확인하세요.');speechSynthesis.cancel();speechSynthesis.speak(u)}
 
 function examplesFor(w){return (URARA_EXAMPLES[w.sourceId||w.id]||[]).map(e=>Object.hasOwn(URARA_EXAMPLE_KO,e.id)?{...e,ko:URARA_EXAMPLE_KO[e.id]}:e)}
-const POS_KO={n:'명사','n-suf':'접미 명사','n-pref':'접두 명사','n-t':'시간 명사','n-adv':'부사적 명사','adj-i':'い형용사','adj-na':'な형용사','adj-no':'の형용사','adj-pn':'연체사',adv:'부사','adv-to':'と형 부사',prt:'조사',conj:'접속사',int:'감탄사',exp:'표현',pref:'접두사',suf:'접미사',pron:'대명사',ctr:'조수사',v1:'1단 동사',vs:'する동사','vs-i':'する동사',vk:'くる동사',vi:'자동사',vt:'타동사'};
+const POS_KO={n:'명사','n-suf':'접미 명사','n-pref':'접두 명사','n-t':'시간 명사','n-adv':'부사적 명사','adj-i':'い형용사','adj-na':'な형용사','adj-no':'の형용사','adj-pn':'연체사',adv:'부사','adv-to':'と형 부사',prt:'조사',conj:'접속사',int:'감탄사',exp:'표현',pref:'접두사',suf:'접미사',pron:'대명사',pn:'대명사',ctr:'조수사',v1:'1단 동사',vs:'する동사','vs-i':'する동사',vk:'くる동사',vi:'자동사',vt:'타동사'};
 function posText(pos){return String(pos||'').split(';').map(s=>s.trim()).filter(Boolean).map(s=>POS_KO[s]||(/^v5/.test(s)?'5단 동사':s)).filter((s,i,a)=>a.indexOf(s)===i).join(' · ')}
 function rubySentence(e){if(!state.exampleFur||!e.f)return esc(e.ja);let out='',last=0;const re=/\{([^{}|]+)\|([^{}|]+)\}/g;let m;while((m=re.exec(e.f))){out+=esc(e.f.slice(last,m.index))+'<ruby>'+esc(m[1])+'<rt>'+esc(m[2])+'</rt></ruby>';last=re.lastIndex}return out+esc(e.f.slice(last))}
 
@@ -31,6 +31,7 @@ const EXAMPLE_GRAMMAR={
 // Lookup-only editorial entries. Do not add to the SRS deck or assign JLPT levels.
 // Explicit spelling variants share the same reading; ambiguous readings stay separate.
 const EXAMPLE_SUPPLEMENT=[
+ ['憧れる|あこがれる','あこがれる','동경하다, 선망하다','v1'],['彼ら|かれら','かれら','그들','pn'],['名声','めいせい','명성, 명예','n'],['たくさん|沢山','たくさん','많이, 많은','adv; n'],['嬉しい|うれしい','うれしい','기쁘다','adj-i'],['ここ','ここ','여기','pn'],['がっかり','がっかり','실망하다, 낙담하다','adv; vs'],['ぜひ|是非','ぜひ','꼭, 부디','adv'],['今後','こんご','앞으로, 향후','n; adv'],['旅行','りょこう','여행','n; vs'],['問題','もんだい','문제','n'],['全体','ぜんたい','전체','n'],['際','さい','때, 경우','n'],['当社','とうしゃ','당사, 저희 회사','n'],['検討','けんとう','검토','n; vs'],['検討する','けんとうする','검토하다','vs'],['ご検討','ごけんとう','검토 (공손한 표현)','n'],['ご検討ください','ごけんとうください','검토해 주세요 (정중한 요청)','exp'],['友達|友だち|ともだち','ともだち','친구','n'],['生徒','せいと','학생','n'],['この','この','이, 이곳의','adj-pn'],['よい','よい','좋다','adj-i'],
  ['物|もの','もの','물건, 것; 사람·사물의 일반화','n'],
  ['為|ため','ため','~을 위한 목적, 이유, 때문','n'],
  ['所|ところ','ところ','곳, 부분, 때, 상황','n'],
@@ -291,17 +292,64 @@ function exampleApplyMorphology(e,tokens,index,hints){
  if(result.map(t=>t.units.map(u=>u.s).join('')).join('')!==e.ja)return tokens;
  return result;
 }
+
+function exampleSourceKey(e){
+ let h=2166136261;const s=e.ja+'\0'+(e.f||'');
+ for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}
+ return (h>>>0).toString(36);
+}
+function examplePrecomputedTokens(e,entry){
+ if(!Array.isArray(entry)||entry[0]!==exampleSourceKey(e)||typeof entry[1]!=='string'||!/^[1-9a-z]+$/.test(entry[1]))return null;
+ let units=exampleUnits(e);
+ // A source ruby group may be split only when every original character and
+ // every original reading character is preserved in order.
+ if(entry[2]){
+  if(!Array.isArray(entry[2]))return null;
+  const splitMap=new Map();
+  for(const s of entry[2]){
+   if(!Array.isArray(s)||s.length!==2||!Number.isInteger(s[0])||!Array.isArray(s[1])||splitMap.has(s[0]))return null;
+   splitMap.set(s[0],s[1]);
+  }
+  const next=[];
+  for(const u of units){
+   if(!splitMap.has(u.start)){next.push(u);continue;}
+   const pieces=splitMap.get(u.start);let off=u.start,reading='';
+   if(!u.r||pieces.length<2)return null;
+   for(const p of pieces){
+    if(!Array.isArray(p)||p.length!==2||!Number.isInteger(p[0])||p[0]<=0||typeof p[1]!=='string'||!p[1]||off+p[0]>u.end)return null;
+    next.push({s:e.ja.slice(off,off+p[0]),r:p[1],start:off,end:off+p[0]});off+=p[0];reading+=p[1];
+   }
+   if(off!==u.end||reading!==u.r)return null;
+   splitMap.delete(u.start);
+  }
+  if(splitMap.size)return null;units=next;
+ }
+ const tokens=[];let off=0,i=0;
+ for(const n of entry[1]){
+  const end=off+parseInt(n,36),us=[];
+  while(i<units.length&&units[i].end<=end)us.push(units[i++]);
+  if(!us.length||us[0].start!==off||us.at(-1).end!==end)return null;
+  const surface=e.ja.slice(off,end);
+  tokens.push({surface,reading:exampleTokenReading(us),units:us,word:/[\p{L}\p{N}]/u.test(surface)});off=end;
+ }
+ return off===e.ja.length&&i===units.length?tokens:null;
+}
+
 function exampleDisplayTokens(e,index,segmenter){
+ if(typeof URARA_EXAMPLE_SEGMENTS!=='undefined'){
+  const stable=examplePrecomputedTokens(e,URARA_EXAMPLE_SEGMENTS[e.id]);if(stable)return stable;
+ }
+ if(!segmenter)return null;
  const tokens=exampleTokens(e,index,segmenter);
  if(typeof URARA_MORPH_BOUNDARIES==='undefined')return tokens;
  return exampleApplyMorphology(e,tokens,index,URARA_MORPH_BOUNDARIES[e.id]);
 }
 
 function interactiveSentence(e){
-  if(typeof Intl.Segmenter!=='function')return rubySentence(e);
   try{
-    exampleSegmenter??=new Intl.Segmenter('ja',{granularity:'word'});
+    if(typeof Intl.Segmenter==='function')exampleSegmenter??=new Intl.Segmenter('ja',{granularity:'word'});
     const tokens=exampleDisplayTokens(e,exampleDictionary(),exampleSegmenter);
+    if(!tokens)return rubySentence(e);
     return tokens.map(t=>{
       const html=t.units.map(u=>state.exampleFur&&u.r?'<ruby>'+esc(u.s)+'<rt>'+esc(u.r)+'</rt></ruby>':esc(u.s)).join('');
       return t.word?'<button type="button" class="example-token" data-example-token="'+esc(t.surface)+'" data-example-reading="'+esc(t.reading)+'" aria-pressed="false" aria-label="'+esc(t.surface)+' 뜻 확인">'+html+'</button>':html;
