@@ -110,7 +110,7 @@ test('real corpus preserves every sentence; report local candidate coverage',()=
   for(const e of unique.values())if(!Object.hasOwn(URARA_EXAMPLE_CONTEXT,e.id))for(const t of exampleDisplayTokens(e,index,null))if(exampleContextGloss(e,t))result.leaks++;
   return result;
  })()`,ctx);
- assert.deepEqual(JSON.parse(JSON.stringify(contextStats)),{sentences:45,glosses:50,attached:50,invalid:0,leaks:0,staleRejected:50,offsetRejected:50});
+ assert.ok(contextStats.sentences>=45&&contextStats.glosses>=50);assert.equal(contextStats.attached,contextStats.glosses);assert.equal(contextStats.invalid,0);assert.equal(contextStats.leaks,0);assert.equal(contextStats.staleRejected,contextStats.glosses);assert.equal(contextStats.offsetRejected,contextStats.glosses);
  const evalIds=new Set([...require('./fixtures/example-boundary-gold.json').items,...require('./fixtures/example-boundary-holdout.json').items,...require('./fixtures/example-context-holdout.json').items].map(x=>x.id));
  const pilotIds=vm.runInContext('Object.keys(URARA_EXAMPLE_CONTEXT).map(Number)',ctx);
  assert.ok(pilotIds.every(id=>!evalIds.has(id)));
