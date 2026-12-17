@@ -19,7 +19,7 @@ const exampleLevels=new Map();
  ['今後旅行の際はぜひ当社をご検討ください。',['今後','旅行','の','際','は','ぜひ','当社','を','ご','検討','ください','。']],
  ['その問題全体を検討しなさい。',['その','問題','全体','を','検討しなさい','。']]
 ];
-const auditedOverrides=new Map([['おもちゃをひとまとめにしておきなさい。',['おもちゃ','を','ひとまとめ','に','しておきなさい','。']],['卵を一ダースづつつめなさい。',['卵','を','一','ダース','づつ','つめなさい','。']]]);
+const auditedOverrides=new Map([['おもちゃをひとまとめにしておきなさい。',['おもちゃ','を','ひとまとめ','に','しておきなさい','。']],['卵を一ダースづつつめなさい。',['卵','を','一','ダース','づつ','つめなさい','。']],['検査は全くおざなりなものだった。',['検査','は','全く','おざなり','な','もの','だった','。']],['雨はやむどころかいよいよひどくなった。',['雨','は','やむ','どころか','いよいよ','ひどく','なった','。']],['その家は理想的とはいえないが、まぁさしつかえはない。',['その','家','は','理想','的','と','は','いえない','が','、','まぁ','さしつかえ','は','ない','。']],['私たちはその教授が昔から言っているしゃれにうんざりしている。',['私たち','は','その','教授','が','昔','から','言っている','しゃれ','に','うんざり','している','。']]]);
 const goldMap=new Map(gold),norm=s=>a.exampleKana(s.normalize('NFKC')),lex=s=>/[\p{L}\p{N}]/u.test(s);
 function make(e,tokenizer){
  const morph=tokenizer.tokenize(e.ja),units=a.exampleUnits(e);let cursor=0;
@@ -101,7 +101,11 @@ function stats(tokens){const out={tokens:0,matched:0,ko:0,chars:0,matchedChars:0
  ['あなたの名前はリストからはずされた。','はずされた','はずす'],
  ['現状では倒産はさけられない。','さけられない','さける'],
  ['私はハンドバッグをひったくられた。','ひったくられた','ひったくる'],
- ['パーティーはたのしかったですか。','たのしかった','たのしい']
+ ['パーティーはたのしかったですか。','たのしかった','たのしい'],
+ ['店はたたまれ、それっきりだった。','たたまれ','たたむ'],
+ ['新しい税金がワインにかせられた。','かせられた','かせる'],
+ ['私は法律にたずさわろう。','たずさわろう','たずさわる'],
+ ['魚の骨がのどにひっかかりました。','ひっかかりました','ひっかかる']
  ];const checks=new Map(independent.map(x=>[x[0],x.slice(1)]));
  for(const e of unique.values()){
   let r=make(e,tokenizer);const prev=a.examplePrecomputedTokens(e,a.previous[e.id]);assert.ok(prev,e.ja);
@@ -126,7 +130,7 @@ function stats(tokens){const out={tokens:0,matched:0,ko:0,chars:0,matchedChars:0
   }
  }
  report.kanaGroups=[...kanaGroups].sort((a,b)=>b[1].n-a[1].n);report.unknown=[...miss].sort((a,b)=>b[1].n-a[1].n).slice(0,30);report.bytes=Buffer.byteLength(JSON.stringify(data));report.gzipBytes=zlib.gzipSync(JSON.stringify(data)).length;
- assert.equal(report.sentences,12613);assert.equal(report.gold.length,7);assert.equal(report.regressionExamples.length,17);assert.equal(report.auditedOverrides.length,2);assert.ok(report.regressionExamples.every(r=>r.found&&r.baseFound),JSON.stringify(report.regressionExamples));assert.ok(report.regressionExamples.find(r=>r.id===228970)?.tokens.includes('いつ'));assert.ok(report.gold.every(x=>x.missing.length===0),JSON.stringify(report.gold));
+ assert.equal(report.sentences,12613);assert.equal(report.gold.length,7);assert.equal(report.regressionExamples.length,21);assert.equal(report.auditedOverrides.length,6);assert.ok(report.regressionExamples.every(r=>r.found&&r.baseFound),JSON.stringify(report.regressionExamples));assert.ok(report.regressionExamples.find(r=>r.id===228970)?.tokens.includes('いつ'));assert.ok(report.gold.every(x=>x.missing.length===0),JSON.stringify(report.gold));
  fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(data));fs.writeFileSync(output+'.report.json',JSON.stringify(report,null,2));fs.writeFileSync(output+'.audit.json',JSON.stringify(audit));
  // Short numbered lines make the generated artifact recoverable without a write-enabled CI token.
  const entries=Object.entries(data);for(let i=0;i<entries.length;i+=100)console.log('SEGMENT_DATA '+(i/100)+' '+JSON.stringify(entries.slice(i,i+100)));
