@@ -6,8 +6,8 @@ const queues=['glossCandidate','skipCandidate'];
 const outcomes=['pass','revise','hold_source','hold_boundary','defer'];
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 function counts(rows,field='outcome'){return rows.reduce((o,x)=>(o[x[field]]=(o[x[field]]||0)+1,o),{});}
-function buildOverlay(staged,sampleReport,canonical,sample,priorities,validateBatch){
- for(const r of [staged,sampleReport,sample,...priorities])assert.equal(r.publicationAllowed,false);
+function buildOverlay(staged,sampleReport,canonical,sample,priorities,validateBatch,ordinaryPackets=[]){
+ for(const r of [staged,sampleReport,sample,...priorities,...ordinaryPackets])assert.equal(r.publicationAllowed,false);
  assert.equal(sample.sourceManifest,staged.sourceManifest);
  assert.equal(sampleReport.sourceManifest,staged.sourceManifest);
  assert.equal(canonical.manifest.sourceManifest,staged.sourceManifest);
@@ -60,14 +60,19 @@ function buildOverlay(staged,sampleReport,canonical,sample,priorities,validateBa
  assert.equal(sample.rows.length,50);assert.equal(sample.schema,1);
  for(const row of sample.rows)add(row,sample.campaign,sampleKeys,true);
  assert.equal(seen.size,sampleKeys.size);
- for(const packet of priorities){
+ function addPacket(packet,allowed){
   assert.equal(packet.schema,1);assert.equal(packet.sourceManifest,staged.sourceManifest);
   assert.equal(packet.canonicalManifest,canonical.manifest.manifestId);
   assert.ok(typeof packet.campaign==='string'&&packet.campaign.length&&!campaigns.has(packet.campaign));
   campaigns.add(packet.campaign);
   assert.ok(packet.rows.length>0&&packet.rows.length<=100);assert.deepEqual(counts(packet.rows),packet.counts);
-  for(const row of packet.rows)add(row,packet.campaign,priority);
+  for(const row of packet.rows)add(row,packet.campaign,allowed);
  }
+ for(const packet of priorities)addPacket(packet,priority);
+ const priorityReviewedCount=seen.size-sampleKeys.size;
+ if(ordinaryPackets.length)assert.equal(priorityReviewedCount,priority.size,'finish priority review before ordinary review');
+ for(const packet of ordinaryPackets)addPacket(packet,ordinary);
+ const ordinaryReviewedCount=seen.size-sampleKeys.size-priorityReviewedCount;
  // Validate full canonical batches with replacements inserted, but never write them back.
  for(const [file,ps] of replacements)validateBatch(file,batches.get(file),ps);
  const remainingPriority=sampleReport.prioritized.filter(r=>!seen.has(identity(r)));
@@ -77,7 +82,7 @@ function buildOverlay(staged,sampleReport,canonical,sample,priorities,validateBa
  assert.equal(ready.length+held.length+remainingPriority.length+remainingOrdinary.length,candidates.size);
  return {schema:1,sourceManifest:staged.sourceManifest,canonicalManifest:canonical.manifest.manifestId,publicationAllowed:false,
    candidateCount:candidates.size,reviewedCount:entries.length,reviewCounts:counts(entries),readyCount:ready.length,readyByStatus:counts(ready.map(r=>r.effective),'status'),heldCount:held.length,heldByStatus:counts(held.map(r=>r.effective),'status'),remainingPriorityCount:remainingPriority.length,remainingOrdinaryCount:remainingOrdinary.length,
-   priorityReviewedCount:entries.length-sampleKeys.size,packets:priorities.map(p=>({campaign:p.campaign,count:p.rows.length,counts:p.counts})),
+   priorityReviewedCount,ordinaryReviewedCount,packets:[...priorities,...ordinaryPackets].map(p=>({campaign:p.campaign,count:p.rows.length,counts:p.counts})),
    limitations:'AI review overlay only, no runtime publication and no source text/token changes. Holds require a later boundary/source review. Unsampled and unreviewed rows are not approved.',
    ready,held,remainingPriority,remainingOrdinary};
 }
@@ -89,13 +94,14 @@ if(require.main===module){
  const db=load(),canonical=plan(db,read(path.join(root,'data/context-review-v1.json')));
  const paths=fs.readdirSync(priorityDir).filter(f=>/^priority-\d+\.json$/.test(f)).sort();
  assert.ok(paths.length,'no priority packets');
+ const ordinaryPaths=fs.readdirSync(priorityDir).filter(f=>/^ordinary-\d+\.json$/.test(f)).sort();
  const result=buildOverlay(read(stageFile),read(sampleReportFile),canonical,read(sampleFile),paths.map(f=>read(path.join(priorityDir,f))),(file,batch,ps)=>{
    const r=read(path.join(root,'data/context-review-results',file)),map=new Map(ps.map(p=>[identity(p),p]));
    assert.equal(map.size,ps.length);
    const decisions=r.decisions.map(d=>map.get(identity(d))||d);
    assert.equal(decisions.filter(d=>map.has(identity(d))).length,ps.length);
    validate(db,batch,{...r,decisions});
- });
+ },ordinaryPaths.map(f=>read(path.join(priorityDir,f))));
  fs.mkdirSync(path.dirname(path.resolve(out)),{recursive:true});fs.writeFileSync(out,JSON.stringify(result,null,2)+'\n');
  const {ready,held,remainingPriority,remainingOrdinary,...summary}=result;
  console.log('CONTEXT_OVERLAY '+JSON.stringify(summary));
