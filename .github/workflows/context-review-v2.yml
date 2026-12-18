@@ -24,8 +24,8 @@ jobs:
       - run: node --test tests/example-context-review.test.cjs
       - id: campaign
         run: |
-          echo "version=$(node -p \'require(\"./package.json\").version\')" >> "$GITHUB_OUTPUT"
-      - if: steps.campaign.outputs.version == \'0.3.8-alpha.135\'
+          echo "version=$(node -p 'require("./package.json").version')" >> "$GITHUB_OUTPUT"
+      - if: steps.campaign.outputs.version == '0.3.8-alpha.135'
         run: node scripts/example-context-review.cjs generate "$RUNNER_TEMP/context-review-v2"
       - name: Validate submitted review decisions
         if: steps.campaign.outputs.version == '0.3.8-alpha.135'
