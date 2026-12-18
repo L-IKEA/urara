@@ -1,0 +1,47 @@
+name: Urara full contextual review audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/example-context-review-audit.cjs'
+      - 'tests/example-context-review-audit.test.cjs'
+      - 'scripts/example-context-review-stage.cjs'
+      - 'tests/example-context-review-stage.test.cjs'
+      - 'scripts/example-context-review-sample.cjs'
+      - 'tests/example-context-review-sample.test.cjs'
+      - 'data/context-review-samples/**'
+      - 'data/context-review-priority/**'
+      - 'scripts/example-context-review-overlay.cjs'
+      - 'tests/example-context-review-overlay.test.cjs'
+      - '.github/workflows/context-review-audit.yml'
+      - 'data/context-review-results/**'
+      - 'data/context-review-quarantine/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/example-context-review-audit.test.cjs tests/example-context-review-stage.test.cjs tests/example-context-review-sample.test.cjs tests/example-context-review-overlay.test.cjs
+      - name: Audit complete canonical queue
+        run: node scripts/example-context-review-audit.cjs data/context-review-results "$RUNNER_TEMP/context-audit/report.json"
+      - name: Stage review candidates and quarantine suspected batches
+        run: node scripts/example-context-review-stage.cjs "$RUNNER_TEMP/context-audit/report.json" "$RUNNER_TEMP/context-audit/staged.json"
+      - name: Validate semantic sample and draft corrections
+        run: node scripts/example-context-review-sample.cjs "$RUNNER_TEMP/context-audit/staged.json" data/context-review-samples/sample-001.json "$RUNNER_TEMP/context-audit/sample-review.json"
+      - name: Validate reviewed decisions and build nonpublication overlay
+        run: node scripts/example-context-review-overlay.cjs "$RUNNER_TEMP/context-audit/staged.json" "$RUNNER_TEMP/context-audit/sample-review.json" data/context-review-samples/sample-001.json data/context-review-priority "$RUNNER_TEMP/context-audit/overlay.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: context-review-v2-audit
+          path: |
+            ${{ runner.temp }}/context-audit/report.json
+            ${{ runner.temp }}/context-audit/staged.json
+            ${{ runner.temp }}/context-audit/sample-review.json
+            ${{ runner.temp }}/context-audit/overlay.json
+          retention-days: 30
