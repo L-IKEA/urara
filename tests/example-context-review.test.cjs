@@ -1,6 +1,6 @@
-const test=require('node:test'),assert=require('node:assert/strict'),{load}=require('../scripts/example-context-queue.cjs'),{plan,validate}=require('../scripts/example-context-review.cjs'),q=require('../data/context-review-v1.json');
-test('second-pass review partitions all unresolved cases, protects source and rejects bad decisions',()=>{
- const db=load(),p=plan(db,q);assert.equal(p.manifest.totalTargets,3405);assert.equal(p.manifest.groups['confirmed-cross-context'].total,3);
+const test=require('node:test'),assert=require('node:assert/strict'), {historicalAlpha135}=require('./helpers/context-alpha135.cjs'),{plan,validate}=require('../scripts/example-context-review.cjs'),q=require('../data/context-review-v1.json');
+test('archived second-pass review partitions all unresolved cases, protects source and rejects bad decisions',()=>{
+ const {db}=historicalAlpha135(),p=plan(db,q);assert.equal(p.manifest.totalTargets,3405);assert.equal(p.manifest.groups['confirmed-cross-context'].total,3);
  assert.equal(new Set(p.batches.flatMap(b=>b.batch.items.map(x=>x.id+':'+x.start))).size,3405);assert.ok(p.batches.every(b=>b.batch.items.length<=40));
  assert.equal(plan(db,q).manifest.manifestId,p.manifest.manifestId);
  const b=p.batches[0].batch,r={schema:1,batchId:b.batchId,decisions:b.items.map(x=>({id:x.id,start:x.start,key:x.key,surface:x.surface,status:'defer',reason:'테스트용 보류'}))};
