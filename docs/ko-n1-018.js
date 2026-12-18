@@ -28,7 +28,7 @@ Object.assign(URARA_KO,{
   "openjlpt-18e91a1d53": "질식, 숨이 막힘",
   "openjlpt-3d4be6166f": "지적, 지식이나 지성과 관련됨",
   "openjlpt-63928faaaf": "차임, 종이나 알림을 울리는 소리, 초인종",
-  "openjlpt-fd6d1d2bef": "~벌(옷을 세는 단위); 도착, 도착이나 순위를 세는 말",
+  "openjlpt-fd6d1d2bef": "~벌(옷의 수); ~착(경기 도착 순위); ~ 도착(시각·장소 뒤)",
   "openjlpt-f31c4cf8e7": "착수, 일을 시작함",
   "openjlpt-61c73272dd": "착색, 빛깔을 입히거나 빛깔이 생김",
   "openjlpt-691a8e48a0": "착석, 자리에 앉음",

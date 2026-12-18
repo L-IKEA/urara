@@ -25,7 +25,7 @@ Object.assign(URARA_KO,{
   "openjlpt-7586c985b1": "과로, 지나친 일로 쌓인 피로",
   "openjlpt-68a47d4c28": "간신히, 가까스로",
   "openjlpt-ddb35e549d": "~쪽, 측, 편, 면",
-  "openjlpt-b966033b0e": "서로 주고받다, 약속이나 말을 나누다, 서로 엇걸다",
+  "openjlpt-b966033b0e": "말이나 약속 등을 서로 주고받다; 서로 엇갈리게 맞대다, 교차시키다",
   "openjlpt-2a2e56c75e": "번갈아, 차례차례 교대로",
   "openjlpt-8ac22c99b5": "관, 도관, 파이프",
   "openjlpt-e36dea4beb": "관점, 관념, ~관; 겉모습이나 볼 만한 경관",

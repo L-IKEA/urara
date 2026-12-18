@@ -6,7 +6,7 @@ Object.assign(URARA_KO,{
   "openjlpt-1dd6d7ea55": "우두머리, 장, 수장",
   "openjlpt-019aed3e0a": "어지러운 일이 가라앉다, 안정을 되찾다, 통치되다",
   "openjlpt-6ebf36ca63": "제자리에 들어가다, 범위 안에 들다, 일이 마무리되다",
-  "openjlpt-ade60dd5fd": "제자리에 들어가다, 납부되다, 정해진 자리에 자리 잡다",
+  "openjlpt-ade60dd5fd": "정해진 곳에 들어가다, 자리에 들어맞다; 납부되다, 납품되다",
   "openjlpt-20d2bde23d": "출산, 해산, 아이를 낳는 일",
   "openjlpt-f9d8a00b70": "가르침, 교훈, 교리",
   "openjlpt-9cc36de6c5": "밀어 넣다, 억지로 들이밀다, 밀고 들어가다",

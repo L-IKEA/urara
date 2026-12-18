@@ -11,7 +11,7 @@ Object.assign(URARA_KO,{
   "openjlpt-ecec76a53b": "토목, 도로·교량 등 사회 기반 시설을 건설하는 일",
   "openjlpt-3c21ade525": "부, 재산, 풍요로움",
   "openjlpt-aa3dae369b": "부유하다, 풍부하다, 무엇을 많이 지니다",
-  "openjlpt-3f741eec1a": "모두, 둘 다, 함께; ~을 포함하여",
+  "openjlpt-3f741eec1a": "~ 모두, ~ 다; ~까지 포함하여; (부정 표현에서) 어느 쪽도 ~ 않다",
   "openjlpt-b6b8baaa21": "맞벌이, 부부 등이 함께 일해 생활비를 벌음",
   "openjlpt-9db5fc5943": "등불, 불빛, 희미한 빛",
   "openjlpt-5c95d2786a": "맞벌이, 부부가 모두 직업을 가짐",

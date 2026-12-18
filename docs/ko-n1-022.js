@@ -71,7 +71,7 @@ Object.assign(URARA_KO,{
   "openjlpt-f4567b25f5": "빼앗아 차지하다, 권한이나 조직을 장악하다",
   "openjlpt-7b38fa3613": "한가롭다, 고요하고 평온하다",
   "openjlpt-6cbe3e8ae9": "욕하다, 폭언하다, 심하게 헐뜯다",
-  "openjlpt-ee708f5bbd": "연인원 등의 누계, 겹쳐 합산한 총수",
+  "openjlpt-ee708f5bbd": "연인원 같은 누계, 겹쳐서 합산한 총수; 기한을 늦춤; (상거래) 결제를 뒤로 미루는 거래",
   "openjlpt-10a1ffe4df": "삼키다, 집어삼키다; 요점을 이해하거나 상황을 납득하다",
   "openjlpt-115e6f8702": "차량이나 배에 올라타다; 어떤 곳에 직접 들어가다",
   "openjlpt-661d1ef651": "날, 칼날",

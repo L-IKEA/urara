@@ -83,7 +83,7 @@ Object.assign(URARA_KO,{
   "openjlpt-fefc750558": "제약, 범위나 행동에 제한을 둠, 제약 조건",
   "openjlpt-9d947bdc2b": "생리, 몸의 기능과 작용; 월경의 일상적 표현",
   "openjlpt-4831341731": "세력, 영향력, 조직의 힘이나 세가 미치는 범위",
-  "openjlpt-747fdb8e2c": "정렬, 줄이나 순서에 맞춰 배열함",
+  "openjlpt-747fdb8e2c": "정렬, 줄을 맞춤; 줄을 맞춰 늘어서다",
   "openjlpt-5fe5d25c22": "세일, 할인 판매",
   "openjlpt-c6f82893d4": "재촉하다, 서두르게 하다",
   "openjlpt-02d1463696": "아들, 자기 아들을 낮추어 이르는 구어적 말",

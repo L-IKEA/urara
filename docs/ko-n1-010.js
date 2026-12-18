@@ -61,7 +61,7 @@ Object.assign(URARA_KO,{
   "openjlpt-63898c1dc6": "잔돈, 동전",
   "openjlpt-edf6cae070": "고체, 고정된 부피와 형태를 가진 물질",
   "openjlpt-d99e36feff": "고대, 아주 먼 옛 시대",
-  "openjlpt-708be70d5e": "견디다, 참다, 감당할 만하다(こたえる)",
+  "openjlpt-708be70d5e": "견디다, 참아 내다(こたえる)",
   "openjlpt-e642ca265e": "고타쓰, 이불을 덮고 아래를 데우는 일본식 탁자",
   "openjlpt-c2b11f0429": "사소한 일에 얽매이다; 세심히 따지고 고집하다, 특정 취향을 중시하다",
   "openjlpt-7878bde6a2": "과장, 사실보다 크게 표현함",

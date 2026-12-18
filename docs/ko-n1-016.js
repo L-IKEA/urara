@@ -17,7 +17,7 @@ Object.assign(URARA_KO,{
   "openjlpt-d71e349b66": "선교, 종교의 가르침을 전함",
   "openjlpt-e3d5b8418e": "선언, 뜻이나 입장을 공식적으로 밝힘",
   "openjlpt-3da3d2a5a8": "선행, 먼저 이루어짐, 앞서 감",
-  "openjlpt-7b6ecce00c": "선고(選考), 지원자나 후보를 심사하여 선발함",
+  "openjlpt-7b6ecce00c": "심사·선발, 지원자나 후보를 심사하여 뽑음",
   "openjlpt-d5fbb02fb2": "전재, 전쟁 때문에 입은 피해",
   "openjlpt-2115059dfe": "전수(専修), 특정 분야를 전문으로 배움",
   "openjlpt-e2849f24af": "전술, 싸움이나 경쟁에 대응하는 방법",
