@@ -29,7 +29,7 @@ function fixture(){
   priorities:[{...base,campaign:'priority',rows:priorityRows,counts:{revise:1,hold_boundary:1}}]
  };
 }
-const run=(f,cb=()=>{})=>buildOverlay(f.staged,f.sampleReport,f.canonical,f.sample,f.priorities,cb);
+const run=(f,cb=()=>{})=>buildOverlay(f.staged,f.sampleReport,f.canonical,f.sample,f.priorities,cb,f.ordinaryPackets);
 test('overlay accepts validated edits and routes source/boundary holds without mutating staged input',()=>{
  const f=fixture(),before=digest(f.staged),r=run(f,(file,batch,ps)=>{assert.equal(file,'test.json');assert.equal(ps.length,4);});
  assert.equal(r.reviewedCount,52);assert.equal(r.readyCount,50);assert.equal(r.heldCount,2);
@@ -47,4 +47,32 @@ test('a duplicate, stale source, altered row, or unreviewed identity fails close
 });
 test('priority edits must have matching disposition and proposed status',()=>{
  const f=fixture();f.priorities[0].rows[1].proposed.status='gloss';assert.throws(()=>run(f));
+});
+
+function packetRow(f,s){
+ const x=f.canonical.batches[0].batch.items.find(x=>x.id===s.id);
+ return {file:s.file,batchId:'batch',queue:s.queue,level:s.level,id:s.id,start:s.start,key:s.key,surface:s.surface,
+  sourceDigest:sourceDigest(x),originalDecisionDigest:digest(s.decision),outcome:'pass',issue:'dictionary_sufficient',assessment:'문맥과 기존 판단이 일치한다.'};
+}
+function ordinaryFixture(){
+ const f=fixture(),p=f.priorities[0];
+ p.rows.push(packetRow(f,f.sampleReport.prioritized[2]));p.counts.pass=1;
+ f.ordinaryPackets=[{schema:1,sourceManifest:'source',canonicalManifest:'manifest',publicationAllowed:false,campaign:'ordinary-test',counts:{pass:1},
+  rows:[packetRow(f,f.sampleReport.otherRemaining[0])]}];
+ return f;
+}
+test('ordinary reviews use the same anchors after priority is complete',()=>{
+ const f=ordinaryFixture(),before=digest(f.staged),r=run(f);
+ assert.equal(r.reviewedCount,54);assert.equal(r.priorityReviewedCount,3);assert.equal(r.ordinaryReviewedCount,1);
+ assert.equal(r.remainingPriorityCount,0);assert.equal(r.remainingOrdinaryCount,0);assert.equal(r.publicationAllowed,false);assert.equal(digest(f.staged),before);
+});
+test('ordinary routing rejects early, duplicate, wrong queue, stale, and publishable packets',()=>{
+ for(const change of [
+  f=>{f.priorities[0].rows.pop();delete f.priorities[0].counts.pass;},
+  f=>f.ordinaryPackets.push({...f.ordinaryPackets[0],campaign:'other-campaign'}),
+  f=>{f.ordinaryPackets[0].rows[0].queue='glossCandidate';},
+  f=>{f.ordinaryPackets[0].rows[0].sourceDigest='stale';},
+  f=>{f.ordinaryPackets[0].rows[0].originalDecisionDigest='stale';},
+  f=>{f.ordinaryPackets[0].publicationAllowed=true;}
+ ]){const f=ordinaryFixture();change(f);assert.throws(()=>run(f));}
 });
