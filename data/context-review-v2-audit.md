@@ -88,3 +88,9 @@ skip 판단이 문맥상 맞더라도 사전 후보에 잘못된 독음/원형�
 검수 자료: data/context-review-priority/priority-001.json, priority-002.json. scripts/example-context-review-overlay.cjs는 표본 및 우선 검수 packet의 ID, 범위, 원본 판단과 canonical 입력 digest, 중복 여부를 확인하고 교체 판단이 포함된 배치 전체를 기존 validator로 검증한다. artifact의 overlay.json에는 검수 판단 및 effective decision이 별도로 저장된다. 원본과 앱 코드, main은 수정하지 않는다.
 
 누적 250개 중 238개(문맥 뜻 188, 기존 사전 유지 50)는 AI 검수 반영 초안, 12개는 보류(경계 10, 원문 2)이다. 미검수 우선 후보 609개, 기타 후보 1,211개가 남아 있다. 별도의 793개 기존 경고 및 542개 boundary/defer 큐도 여전히 남는다. publicationAllowed=false 유지. AI 검수 결과이므로 배포 승인으로 간주하지 않는다.
+
+### 5단계 추가 배치 003
+
+앞선 250개 감사 통과 후 곧바로 다음 gloss 우선 후보 100개를 검수했다. data/context-review-priority/priority-003.json에 유지 97개 및 수정 3개를 기록했다. 수정 사례는 気をつけなければ의 부정 조건 범위, どれくらいよく의 정도와 빈도 분리, 発生をみた의 문어적 발생 의미이다. 사전 후보 표기가 없더라도 실제 문맥과 원형·활용형이 올바른 경우에는 유지했다.
+
+누적 검수 350개(이전 표본 50 + 우선 300), 유지 261, 수정 77, 경계 보류 10, 원문 보류 2. overlay 반영 초안은 338개(gloss 288, skip 50), 보류 12개. 미검수 우선 후보 509개, 기타 후보 1,211개. 기존 경고 793개 및 기존 boundary/defer 542개는 별도 검수 대상이다. publicationAllowed=false를 유지한다.
