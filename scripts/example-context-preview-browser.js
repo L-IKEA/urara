@@ -38,8 +38,8 @@
     if(r.status==='gloss'){
      check(section,'missing context section '+key);
      check(section.querySelector('p b')?.textContent===r.gloss,'rendered Korean meaning '+key);
-     check(section.querySelector('div b')?.textContent===r.base,'rendered lemma '+key);
-     check(section.querySelector('div small')?.textContent===r.reading,'rendered reading '+key);
+     check(section.querySelector(':scope > div > b')?.textContent===r.base,'rendered lemma '+key);
+     check(section.querySelector(':scope > div > small')?.textContent===r.reading,'rendered reading '+key);
      check([...section.querySelectorAll('small')].at(-1)?.textContent===r.note,'rendered explanation '+key);
      check(panel.querySelector('.example-dictionary-label'),'dictionary section label '+key);
     }else{
