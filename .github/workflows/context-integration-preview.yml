@@ -1,0 +1,48 @@
+name: Urara contextual integration preview
+on:
+  pull_request:
+    paths:
+      - 'scripts/example-context-preview*'
+      - 'tests/example-context-preview.test.cjs'
+      - 'data/context-review-integration-preview.md'
+      - 'data/context-review-priority/**'
+      - 'data/context-review-samples/**'
+      - '.github/workflows/context-integration-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit tests
+        run: node --test tests/example-context-preview.test.cjs tests/example-context-review-audit.test.cjs tests/example-context-review-stage.test.cjs tests/example-context-review-sample.test.cjs tests/example-context-review-overlay.test.cjs
+      - name: Audit and stage existing review
+        run: |
+          node scripts/example-context-review-audit.cjs data/context-review-results "$RUNNER_TEMP/context-integration/report.json"
+          node scripts/example-context-review-stage.cjs "$RUNNER_TEMP/context-integration/report.json" "$RUNNER_TEMP/context-integration/staged.json"
+          node scripts/example-context-review-sample.cjs "$RUNNER_TEMP/context-integration/staged.json" data/context-review-samples/sample-001.json "$RUNNER_TEMP/context-integration/sample-review.json"
+          node scripts/example-context-review-overlay.cjs "$RUNNER_TEMP/context-integration/staged.json" "$RUNNER_TEMP/context-integration/sample-review.json" data/context-review-samples/sample-001.json data/context-review-priority "$RUNNER_TEMP/context-integration/overlay.json"
+      - name: Create disposable preview
+        run: node scripts/example-context-preview.cjs "$RUNNER_TEMP/context-integration/staged.json" "$RUNNER_TEMP/context-integration/overlay.json" "$RUNNER_TEMP/urara-context-preview"
+      - name: Verify actual token clicks in Chromium
+        shell: bash
+        run: |
+          BROWSER=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          timeout 120 "$BROWSER" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-background-networking --no-first-run --user-data-dir="$RUNNER_TEMP/context-preview-profile" --dump-dom "file://$RUNNER_TEMP/urara-context-preview/docs/context-preview-check.html" > "$RUNNER_TEMP/urara-context-preview/browser-check.html"
+          if ! grep -o 'data-preview-check="pass"' "$RUNNER_TEMP/urara-context-preview/browser-check.html"; then
+            grep -o 'CONTEXT_BROWSER_FAIL [^<]*' "$RUNNER_TEMP/urara-context-preview/browser-check.html" || true
+            exit 1
+          fi
+          grep -o 'CONTEXT_BROWSER {[^<]*}' "$RUNNER_TEMP/urara-context-preview/browser-check.html"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: urara-context-integration-preview
+          path: ${{ runner.temp }}/urara-context-preview
+          retention-days: 14
