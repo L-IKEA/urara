@@ -154,3 +154,6 @@ Build-time tool: Kuromoji.js 0.1.2, Apache-2.0, https://github.com/takuyaa/kurom
 
 ## Selected contextual gloss expansion (alpha.135)
 The existing 50 pilot drafts and 9,570 selected AI-authored Korean contextual gloss drafts (6,713 example sentences) are distributed in `docs/example-context.js`, CC BY-SA 4.0, derived from the existing OpenJLPT/Tatoeba examples. Original attribution and source IDs remain unchanged. Automated source attachment checks and AI sample review are not independent linguistic review; 2,597 flagged drafts and 808 original review requests remain excluded. Development-only decisions and review files outside `docs/` are not shipped by the PWA.
+
+## Second-pass reviewed contextual gloss expansion (alpha.136)
+The existing 9,620 contextual gloss drafts remain unchanged and 1,662 additional independently AI-reviewed drafts are added (11,282 contextual glosses across 7,537 sentences). Of 2,070 candidates, 329 retain dictionary fallback and 79 remain on hold. A further 1,335 flagged or boundary/source-deferred decisions remain outside the runtime dataset. The review is AI-based, not independent human linguistic review. Derived from the existing attributed OpenJLPT/Tatoeba corpus; CC BY-SA 4.0 and original Tatoeba attributions apply. Review provenance: PR #27, integration preview PR #28 and Actions run 50219637131.

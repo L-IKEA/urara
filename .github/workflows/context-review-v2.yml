@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/example-context-review.cjs'
       - 'tests/example-context-review.test.cjs'
+      - 'tests/helpers/context-alpha135.cjs'
+      - 'data/context-decisions.json'
+      - 'data/context-release-alpha136.json'
       - '.github/workflows/context-review-v2.yml'
       - 'data/context-review-results/**'
   workflow_dispatch:
@@ -19,8 +22,13 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/example-context-review.test.cjs
-      - run: node scripts/example-context-review.cjs generate "$RUNNER_TEMP/context-review-v2"
+      - id: campaign
+        run: |
+          echo "version=$(node -p 'require("./package.json").version')" >> "$GITHUB_OUTPUT"
+      - if: steps.campaign.outputs.version == '0.3.8-alpha.135'
+        run: node scripts/example-context-review.cjs generate "$RUNNER_TEMP/context-review-v2"
       - name: Validate submitted review decisions
+        if: steps.campaign.outputs.version == '0.3.8-alpha.135'
         shell: bash
         run: |
           set -euo pipefail
@@ -28,6 +36,24 @@ jobs:
           for file in data/context-review-results/review-*.json; do
             node scripts/example-context-review.cjs validate "$RUNNER_TEMP/context-review-v2/batches/$(basename "$file")" "$file"
           done
+      - name: Verify archived campaign and export only unresolved live decisions
+        if: steps.campaign.outputs.version != '0.3.8-alpha.135'
+        run: |
+          node - "$RUNNER_TEMP/context-review-v2" <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+          const {historicalAlpha135}=require('./tests/helpers/context-alpha135.cjs'),{load}=require('./scripts/example-context-queue.cjs'),{plan,validate}=require('./scripts/example-context-review.cjs');
+          const q=require('./data/context-review-v1.json'),m=require('./data/context-release-alpha136.json'),version=require('./package.json').version;
+          const {db:archived,stats}=historicalAlpha135(),p=plan(archived,q),byFile=new Map(p.batches.map(b=>[b.file,b.batch]));
+          for(const f of fs.readdirSync('data/context-review-results').filter(f=>/^review-\d+\.json$/.test(f))){
+            assert.ok(byFile.has(f));validate(archived,byFile.get(f),JSON.parse(fs.readFileSync(path.join('data/context-review-results',f),'utf8')));
+          }
+          const live=load(),items=q.items.filter(x=>live.ledger[x.id+':'+x.start]?.status==='review');
+          for(const x of items){const old=live.ledger[x.id+':'+x.start];assert.equal(old.key,x.key);assert.equal(old.surface,x.surface);assert.ok(!live.a.context[x.id]?.[1].some(r=>r[0]===x.start));}
+          assert.equal(items.length,stats.review);
+          if(version===m.version)assert.equal(items.length,m.counts.held+m.counts.previouslyFlaggedOrDeferred);
+          const out=process.argv[2];fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'remaining-unresolved.json'),JSON.stringify({schema:1,publicationAllowed:false,sourceRelease:version,archivedManifest:p.manifest.manifestId,count:items.length,items},null,2)+'\n');
+          console.log('UNRESOLVED_LIVE '+items.length);
+          NODE
       - uses: actions/upload-artifact@v4
         with:
           name: context-review-v2
