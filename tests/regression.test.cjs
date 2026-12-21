@@ -102,7 +102,7 @@ test('targeted review overlays preserve original IDs, source glosses and example
     assert.equal(run('examplesFor(all().find(w=>w.id==='+JSON.stringify(id)+')).length'),run('examplesFor(OPENJLPT_WORDS.find(w=>w.id==='+JSON.stringify(id)+')).length'));
   }
   assert.equal(run('all().find(w=>w.word==="せめて").pos'),'adv');
-  assert.equal(run('all().length'),4972);
+  assert.equal(run('all().length'),json('data/korean-coverage.json').korean);
   run('detailId="openjlpt-5b1670aea6"');
   assert.ok(run('wordDetail()').includes('검수 메모'));
 });
@@ -123,4 +123,22 @@ test('Urara icon assets match declared dimensions and all active icon references
   const manifest=JSON.parse(read('manifest.webmanifest'));assert.deepEqual(manifest.icons.map(x=>x.sizes),['192x192','512x512']);
   for(const icon of manifest.icons){const b=fs.readFileSync(path.join(docs,icon.src));assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,16),'WEBPVP8 ');assert.equal(b.readUInt32LE(4)+8,b.length);assert.equal(b.toString('hex',23,26),'9d012a');const w=b.readUInt16LE(26)&0x3fff,h=b.readUInt16LE(28)&0x3fff;assert.equal(w+'x'+h,icon.sizes);assert.equal(icon.type,'image/webp');assert.equal(icon.purpose,'any');}
   assert.match(read('index.html'),/rel="icon" type="image\/webp" href="urara-icon-192\.webp"/);assert.match(read('index.html'),/rel="apple-touch-icon" href="urara-icon-192\.webp"/);assert.match(read('app.js'),/src="urara-icon-192\.webp"/);assert.equal(manifest.id,'./');assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');
+});
+
+test('N1 Korean integration keeps a previous English card learning record and excludes held guesses by default',()=>{
+  const id='openjlpt-23f01f9d4e',key=id+'|kanji',held=["openjlpt-4ec7fe1166","openjlpt-02e6ac02bf"];
+  const old={version:1,level:'N1',goal:20,english:false,records:{[key]:{due:123,interval:4,count:5,good:4,last:100}},daily:{'2026-01-01':5}};
+  const {run,value,storage}=boot({'urara-v1':JSON.stringify(old)});
+  const card=value('all().find(w=>w.id==='+JSON.stringify(id)+')');
+  assert.equal(card.lang,'ko');assert.equal(card.translationDraft,true);assert.equal(card.meaning,"의지할 대상, 기대할 곳; 목표나 목적; 기대, 짐작");
+  assert.equal(card.meaningEn,run('OPENJLPT_WORDS.find(w=>w.id==='+JSON.stringify(id)+').meaning'));
+  assert.deepEqual(value('state.records['+JSON.stringify(key)+']'),old.records[key]);
+  assert.equal(run('all().filter(w=>w.level==="N1").length'),3077);
+  for(const h of held) assert.equal(run('all().some(w=>w.id==='+JSON.stringify(h)+')'),false);
+  run('state.english=true');
+  for(const h of held) assert.equal(run('all().find(w=>w.id==='+JSON.stringify(h)+').lang'),'en');
+  run("state.english=false;begin('N1','quiz','new',10)");
+  assert.equal(run('study.deck.length'),10);
+  assert.ok(value('study.choices').every(c=>/[가-힣]/.test(c)));
+  assert.equal(run('save()'),true);assert.deepEqual(JSON.parse(storage.get('urara-v1')).records[key],old.records[key]);
 });

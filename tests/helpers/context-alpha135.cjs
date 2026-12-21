@@ -6,7 +6,7 @@ const queue=require('../../data/context-review-v1.json'),oldManifest=require('..
 const {load,scan}=require('../../scripts/example-context-queue.cjs');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 function historicalAlpha135(){
- const db=load(),stats={gloss:0,skip:0,review:0};
+ const db=load({historicalVocabulary:true}),stats={gloss:0,skip:0,review:0};
  const ids=new Set();
  for(const x of queue.items){
   const k=x.id+':'+x.start;

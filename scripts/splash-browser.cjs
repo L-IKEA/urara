@@ -117,12 +117,23 @@ async function main(){
    console.log('CONTEXT_PILOT_BROWSER PASS '+label+' '+JSON.stringify(result));
   };
   await checkContext('online');
+  const checkN1=async label=>{
+   const result=await ev(`(()=>{const before=JSON.stringify(state.records),w=all().find(w=>w.id==='openjlpt-23f01f9d4e');if(!w)return null;
+    detailId=w.id;goto('detail');const shown=document.querySelector('.meaning')?.textContent;
+    const english=document.querySelector('details')?.textContent.includes(w.meaningEn);const draft=document.querySelector('#main').textContent.includes('한국어 번역 초안');
+    begin('N1','quiz','new',10);const choices=study.choices||[];return {shown,english,draft,count:all().filter(w=>w.level==='N1').length,quiz:choices.length===4&&choices.every(c=>/[가-힣]/.test(c)),held:UNTRANSLATED_WORDS.length,unchanged:before===JSON.stringify(state.records)};
+   })()`);
+   assert.ok(result?.shown==="의지할 대상, 기대할 곳; 목표나 목적; 기대, 짐작"&&result.english&&result.draft&&result.count===3077&&result.quiz&&result.held===2&&result.unchanged,JSON.stringify(result));
+   console.log('N1_BROWSER PASS '+label+' '+JSON.stringify(result));
+  };
+  await checkN1('online');
+
 
 
 
   await until(()=>ev('!!navigator.serviceWorker.controller'),'service worker active');
   await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
-  try{const previous=await ev('performance.timeOrigin');await call('Page.reload');await until(()=>ev('performance.timeOrigin!=='+previous),'new offline navigation');await checkFast('offline cached startup');await checkMorph('offline');await checkStable('offline');await checkContext('offline')}finally{await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})}
+  try{const previous=await ev('performance.timeOrigin');await call('Page.reload');await until(()=>ev('performance.timeOrigin!=='+previous),'new offline navigation');await checkFast('offline cached startup');await checkMorph('offline');await checkStable('offline');await checkContext('offline');await checkN1('offline')}finally{await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})}
   // Missing app.js must not spin forever; real DOM displays retry.
   const id='case9',g={fail:true};gates.set(id,g);await call('Page.navigate',{url:origin+'/'+id+'/'});await until(()=>g.requested&&g.release,'failure gate');g.release();
   await until(()=>ev("!document.querySelector('#urara-splash-error')?.hidden && document.querySelector('#urara-splash-dots')?.hidden"),'startup error UI');
