@@ -1,0 +1,857 @@
+{
+  "baseline": "faa901556f2114ee51c166c43f3d850a36ec69f4",
+  "method": "Each batch: exclude v2-reviewed IDs, rank by missing POS (+8), duplicate reading across source deck (+4), >=4 semicolon-delimited glosses (+5), arch/obs/rare/slang/colloq in English (+2), POS starting adj/adv/exp/int/pref/suf (+2), then ID ascending; top 3. AI editorial reading/word/POS vs English and Korean draft; not independent professional dictionary review.",
+  "totals": {
+    "sampled": 90,
+    "keep": 82,
+    "revise": 8,
+    "heldFromV2": 2,
+    "uniqueReviewed": 356,
+    "unreviewed": 2597,
+    "integrated": 2951
+  },
+  "holds": [
+    {
+      "id": "openjlpt-4ec7fe1166",
+      "word": "何々",
+      "reading": "どれどれ",
+      "reason": "何何(どれどれ)는 실제 문헌에 옛 대명사와 감탄사 모두 기록되어 있다. 품사 공란·영어 which만으로 원 데이터가 가리킨 뜻을 확정할 수 없어 초안을 두고 보류한다.",
+      "decision": "preserve draft outside runtime; original English optional"
+    },
+    {
+      "id": "openjlpt-02e6ac02bf",
+      "word": "ハンガー",
+      "reading": "ハンガー",
+      "reason": "옷걸이는 확실하고 ハンガーストライキ는 결합어다. 원 자료가 격납고 뜻까지 의도했는지는 항공 분야의 출전 없이 확정하지 않는다.",
+      "decision": "preserve draft outside runtime; original English optional"
+    }
+  ],
+  "records": [
+    {
+      "id": "openjlpt-23f01f9d4e",
+      "batch": "001",
+      "word": "当て",
+      "reading": "あて",
+      "pos": "n",
+      "status": "revise",
+      "before": "기대할 곳, 의지할 대상, 목표나 짐작",
+      "after": "의지할 대상, 기대할 곳; 목표나 목적; 기대, 짐작",
+      "reason": "목표·기대를 분리하여 当てにする(기대다)와 목적의 용례를 이해하기 쉽게 정리."
+    },
+    {
+      "id": "openjlpt-568d94afad",
+      "batch": "001",
+      "word": "仰ぐ",
+      "reading": "あおぐ",
+      "pos": "v5g; vt",
+      "status": "keep",
+      "before": "우러러보다, 존경하다, 의지하다, 도움이나 지시를 청하다, 들이켜다"
+    },
+    {
+      "id": "openjlpt-e7ce133582",
+      "batch": "001",
+      "word": "当たり",
+      "reading": "あたり",
+      "pos": "n",
+      "status": "keep",
+      "before": "명중, 성공, 당첨, ~당, 주변"
+    },
+    {
+      "id": "openjlpt-d19fa15a3f",
+      "batch": "002",
+      "word": "粋",
+      "reading": "いき",
+      "pos": "adj-na; n",
+      "status": "keep",
+      "before": "멋지고 세련됨, 멋, 정수"
+    },
+    {
+      "id": "openjlpt-0d79c7283f",
+      "batch": "002",
+      "word": "入る",
+      "reading": "いる",
+      "pos": "v5r; vi",
+      "status": "keep",
+      "before": "들어가다, 들어오다, (해가) 지다, (좋지 않은 상태에) 빠지다(いる, 주로 문어·관용)"
+    },
+    {
+      "id": "openjlpt-579a1fd344",
+      "batch": "002",
+      "word": "印",
+      "reading": "いん",
+      "pos": "n",
+      "status": "keep",
+      "before": "인장, 도장, 표시나 표식"
+    },
+    {
+      "id": "openjlpt-be5ed48bcd",
+      "batch": "003",
+      "word": "衛生",
+      "reading": "えいせい",
+      "pos": "n",
+      "status": "keep",
+      "before": "위생, 청결과 보건 관리"
+    },
+    {
+      "id": "openjlpt-f11ad5d8d2",
+      "batch": "003",
+      "word": "縁",
+      "reading": "えん",
+      "pos": "n",
+      "status": "keep",
+      "before": "인연, 연줄, 관계, 계기"
+    },
+    {
+      "id": "openjlpt-f20fe91a98",
+      "batch": "003",
+      "word": "犯す",
+      "reading": "おかす",
+      "pos": "v5s; vt",
+      "status": "keep",
+      "before": "저지르다, 법이나 규범을 어기다; 성폭행하다"
+    },
+    {
+      "id": "openjlpt-06f4ced5f8",
+      "batch": "004",
+      "word": "階層",
+      "reading": "かいそう",
+      "pos": "n",
+      "status": "keep",
+      "before": "계층, 층위, 단계적 구조"
+    },
+    {
+      "id": "openjlpt-6ebf36ca63",
+      "batch": "004",
+      "word": "収まる",
+      "reading": "おさまる",
+      "pos": "v5r; vi",
+      "status": "revise",
+      "before": "제자리에 들어가다, 범위 안에 들다, 일이 마무리되다",
+      "after": "제자리에 들어가다, 범위 안에 들다; 일이 수습되다, 진정되다",
+      "reason": "騒ぎが収まる의 의미를 자연스러운 자동사 표현으로 보충."
+    },
+    {
+      "id": "openjlpt-061df73f89",
+      "batch": "004",
+      "word": "趣",
+      "reading": "おもむき",
+      "pos": "n",
+      "status": "keep",
+      "before": "취지나 요지; 정취, 운치, 풍취"
+    },
+    {
+      "id": "openjlpt-09ed6cd566",
+      "batch": "005",
+      "word": "偏る",
+      "reading": "かたよる",
+      "pos": "v5r; vi",
+      "status": "keep",
+      "before": "한쪽에 치우치다, 편중되다, 편향되다"
+    },
+    {
+      "id": "openjlpt-4641b96f3b",
+      "batch": "005",
+      "word": "箇所",
+      "reading": "かしょ",
+      "pos": "n",
+      "status": "keep",
+      "before": "곳, 부분, 지점"
+    },
+    {
+      "id": "openjlpt-939c8fef9e",
+      "batch": "005",
+      "word": "欠く",
+      "reading": "かく",
+      "pos": "v5k; vt",
+      "status": "revise",
+      "before": "부족하다, 결여하다; 이지러뜨리다, 일부를 깨뜨리다",
+      "after": "(필요한 것이) 부족하다, 결여하다; 일부를 깨뜨리다, 이지러지게 하다",
+      "reason": "타동사 용법을 결여하다와 깨뜨리다로 분리."
+    },
+    {
+      "id": "openjlpt-982393851b",
+      "batch": "006",
+      "word": "館",
+      "reading": "かん",
+      "pos": "n; n-suf",
+      "status": "keep",
+      "before": "관, 건물, 회관, 여관 등을 나타내는 말"
+    },
+    {
+      "id": "openjlpt-f1134267ba",
+      "batch": "006",
+      "word": "生",
+      "reading": "き",
+      "pos": "n; pref",
+      "status": "keep",
+      "before": "날것, 익히거나 희석하지 않은 상태, 순수한 상태(き)"
+    },
+    {
+      "id": "openjlpt-2d92e8aee6",
+      "batch": "006",
+      "word": "監視",
+      "reading": "かんし",
+      "pos": "n; vs; vt",
+      "status": "keep",
+      "before": "감시, 지켜보며 이상이 없는지 살핌"
+    },
+    {
+      "id": "openjlpt-5287564058",
+      "batch": "007",
+      "word": "享受",
+      "reading": "きょうじゅ",
+      "pos": "n; vs; vt",
+      "status": "revise",
+      "before": "향유, 바라던 혜택이나 즐거움을 누림",
+      "after": "향유, 혜택이나 권리·즐거움을 누림",
+      "reason": "바라던이라는 불필요한 의도 조건을 제거."
+    },
+    {
+      "id": "openjlpt-8aa1c32c13",
+      "batch": "007",
+      "word": "協議",
+      "reading": "きょうぎ",
+      "pos": "n; vs; vt",
+      "status": "keep",
+      "before": "협의, 서로 의논하고 조율함"
+    },
+    {
+      "id": "openjlpt-844fe531a0",
+      "batch": "007",
+      "word": "窮屈",
+      "reading": "きゅうくつ",
+      "pos": "adj-na; n",
+      "status": "keep",
+      "before": "비좁다, 답답하다, 자유가 없고 옹색하다"
+    },
+    {
+      "id": "openjlpt-5eb3025a5c",
+      "batch": "008",
+      "word": "軽快",
+      "reading": "けいかい",
+      "pos": "adj-na; n",
+      "status": "keep",
+      "before": "경쾌하다, 가볍고 산뜻하다, 움직임이나 리듬이 가뿐하다"
+    },
+    {
+      "id": "openjlpt-a8ba7d61d2",
+      "batch": "008",
+      "word": "切り",
+      "reading": "きり",
+      "pos": "n",
+      "status": "keep",
+      "before": "한도, 끝, 매듭을 짓는 지점; ~뿐, ~한 뒤로 계속(～きり)"
+    },
+    {
+      "id": "openjlpt-0500973033",
+      "batch": "008",
+      "word": "煌びやか",
+      "reading": "きらびやか",
+      "pos": "adj-na",
+      "status": "keep",
+      "before": "눈부시게 화려하다, 찬란하다"
+    },
+    {
+      "id": "openjlpt-e6156e0e0d",
+      "batch": "009",
+      "word": "高尚",
+      "reading": "こうしょう",
+      "pos": "adj-na; n",
+      "status": "keep",
+      "before": "고상하다, 품위나 수준이 높다"
+    },
+    {
+      "id": "openjlpt-0fafecee52",
+      "batch": "009",
+      "word": "工作",
+      "reading": "こうさく",
+      "pos": "n; vs; vt",
+      "status": "keep",
+      "before": "공작, 물건을 가공해 만듦; 목적을 위해 물밑에서 꾸미는 활동"
+    },
+    {
+      "id": "openjlpt-e6a8a40d3e",
+      "batch": "009",
+      "word": "構想",
+      "reading": "こうそう",
+      "pos": "n; vs; vt",
+      "status": "keep",
+      "before": "구상, 일의 얼개나 실행 방향을 생각함"
+    },
+    {
+      "id": "openjlpt-c11852e9f0",
+      "batch": "010",
+      "word": "好調",
+      "reading": "こうちょう",
+      "pos": "adj-na; adj-no; n",
+      "status": "keep",
+      "before": "호조, 순조로움, 상태나 흐름이 좋음"
+    },
+    {
+      "id": "openjlpt-0fe2f2817d",
+      "batch": "010",
+      "word": "滑稽",
+      "reading": "こっけい",
+      "pos": "adj-na; n",
+      "status": "keep",
+      "before": "우스꽝스럽다, 어처구니없어 웃음이 난다"
+    },
+    {
+      "id": "openjlpt-8f0629d530",
+      "batch": "010",
+      "word": "心細い",
+      "reading": "こころぼそい",
+      "pos": "adj-i",
+      "status": "keep",
+      "before": "마음이 불안하고 의지할 데 없다, 외롭고 막막하다, 형편이 빠듯하다"
+    },
+    {
+      "id": "openjlpt-5e5c2e2c1c",
+      "batch": "011",
+      "word": "障る",
+      "reading": "さわる",
+      "pos": "v5r; vi",
+      "status": "keep",
+      "before": "지장이 되다, 해롭다, 기분이나 신경에 거슬리다"
+    },
+    {
+      "id": "openjlpt-2e94c5f285",
+      "batch": "011",
+      "word": "様",
+      "reading": "さま",
+      "pos": "suf",
+      "status": "keep",
+      "before": "~님(높임 접미사); 모양, 상태, 방식(さま)"
+    },
+    {
+      "id": "openjlpt-eff14d6855",
+      "batch": "011",
+      "word": "先に",
+      "reading": "さきに",
+      "pos": "adv",
+      "status": "keep",
+      "before": "먼저, 앞서, 이전에; 앞쪽에"
+    },
+    {
+      "id": "openjlpt-192cd7a066",
+      "batch": "012",
+      "word": "嫋か",
+      "reading": "しなやか",
+      "pos": "",
+      "status": "keep",
+      "before": "유연하다, 부드럽고 탄력 있다"
+    },
+    {
+      "id": "openjlpt-dec3fc2f2a",
+      "batch": "012",
+      "word": "渋い",
+      "reading": "しぶい",
+      "pos": "adj-i",
+      "status": "keep",
+      "before": "떫다, 씁쓰레하다; 멋이 차분하고 중후하다; 표정이 탐탁지 않다"
+    },
+    {
+      "id": "openjlpt-0c73fbec8d",
+      "batch": "012",
+      "word": "仕掛ける",
+      "reading": "しかける",
+      "pos": "v1; vt",
+      "status": "keep",
+      "before": "장치하거나 설치하다, 일을 걸어 시작하다, 싸움이나 승부를 걸다"
+    },
+    {
+      "id": "openjlpt-0f1bb19bcf",
+      "batch": "013",
+      "word": "修業",
+      "reading": "しゅうぎょう",
+      "pos": "n; vs; vt; vi",
+      "status": "revise",
+      "before": "수업, 학문이나 기술을 닦음, 수련·수행",
+      "after": "학문이나 기술을 닦음, 수련·수행",
+      "reason": "한국어 수업(授業)과 혼동되지 않도록 훈련 의미를 앞세움."
+    },
+    {
+      "id": "openjlpt-5f947c1f81",
+      "batch": "013",
+      "word": "周",
+      "reading": "しゅう",
+      "pos": "ctr",
+      "status": "keep",
+      "before": "주, 둘레 또는 한 바퀴를 세는 단위; 중국의 주나라"
+    },
+    {
+      "id": "openjlpt-ed2023474e",
+      "batch": "013",
+      "word": "仕様",
+      "reading": "しよう",
+      "pos": "n",
+      "status": "keep",
+      "before": "사양, 규격이나 명세; 방식, 달리 손쓸 방법"
+    },
+    {
+      "id": "openjlpt-810ee5534d",
+      "batch": "014",
+      "word": "申告",
+      "reading": "しんこく",
+      "pos": "n; vs; vt",
+      "status": "keep",
+      "before": "신고, 정해진 사항을 관청 등에 알리거나 신고서를 냄"
+    },
+    {
+      "id": "openjlpt-bd1e5daff0",
+      "batch": "014",
+      "word": "迅速",
+      "reading": "じんそく",
+      "pos": "adj-na; n",
+      "status": "keep",
+      "before": "신속하다, 처리가 빠르다"
+    },
+    {
+      "id": "openjlpt-927fd85192",
+      "batch": "014",
+      "word": "新",
+      "reading": "しん",
+      "pos": "pref",
+      "status": "keep",
+      "before": "신-, 새로운 것임을 나타내는 접두사"
+    },
+    {
+      "id": "openjlpt-115b63e0d0",
+      "batch": "015",
+      "word": "正規",
+      "reading": "せいき",
+      "pos": "adj-no; adj-na; n",
+      "status": "keep",
+      "before": "정규, 정식 규정이나 자격에 따름"
+    },
+    {
+      "id": "openjlpt-94171ec6a4",
+      "batch": "015",
+      "word": "正当",
+      "reading": "せいとう",
+      "pos": "adj-na; n",
+      "status": "keep",
+      "before": "정당하다, 도리나 법에 맞고 타당하다"
+    },
+    {
+      "id": "openjlpt-534cb7e2f0",
+      "batch": "015",
+      "word": "制",
+      "reading": "せい",
+      "pos": "n; n-suf",
+      "status": "keep",
+      "before": "제도, 법령, 통제, 체제나 규정의 ~제"
+    },
+    {
+      "id": "openjlpt-b2fea90627",
+      "batch": "016",
+      "word": "其れ共",
+      "reading": "それとも",
+      "pos": "",
+      "status": "keep",
+      "before": "또는, 아니면(두 선택지를 묻는 말)"
+    },
+    {
+      "id": "openjlpt-b450645f7e",
+      "batch": "016",
+      "word": "他意",
+      "reading": "たい",
+      "pos": "n",
+      "status": "keep",
+      "before": "다른 뜻, 속뜻, 나쁜 의도"
+    },
+    {
+      "id": "openjlpt-ddd21016f5",
+      "batch": "016",
+      "word": "像",
+      "reading": "ぞう",
+      "pos": "n; n-suf",
+      "status": "keep",
+      "before": "상, 조각상, 그림이나 거울에 비친 모습, 이미지"
+    },
+    {
+      "id": "openjlpt-589a614801",
+      "batch": "017",
+      "word": "尊い",
+      "reading": "たっとい",
+      "pos": "adj-i",
+      "status": "keep",
+      "before": "존귀하다, 매우 소중하다, 신성하다(たっとい)"
+    },
+    {
+      "id": "openjlpt-cb1e6d49fa",
+      "batch": "017",
+      "word": "仮令",
+      "reading": "たとえ",
+      "pos": "adv",
+      "status": "keep",
+      "before": "설령, 비록 ~하더라도"
+    },
+    {
+      "id": "openjlpt-effb9aa394",
+      "batch": "017",
+      "word": "貴い",
+      "reading": "たっとい",
+      "pos": "adj-i",
+      "status": "keep",
+      "before": "귀하다, 값지다, 고귀하다(たっとい)"
+    },
+    {
+      "id": "openjlpt-5680067b6b",
+      "batch": "018",
+      "word": "付き",
+      "reading": "つき",
+      "pos": "n; n-suf",
+      "status": "keep",
+      "before": "붙음, 부속이나 조건을 갖춤; 붙는 모양이나 인상"
+    },
+    {
+      "id": "openjlpt-50fc16df17",
+      "batch": "018",
+      "word": "単独",
+      "reading": "たんどく",
+      "pos": "adj-no; adj-na",
+      "status": "keep",
+      "before": "단독, 다른 사람이나 단체와 함께하지 않음"
+    },
+    {
+      "id": "openjlpt-9246139579",
+      "batch": "018",
+      "word": "ちょくちょく",
+      "reading": "ちょくちょく",
+      "pos": "adv",
+      "status": "keep",
+      "before": "종종, 자주, 이따금"
+    },
+    {
+      "id": "openjlpt-21fc5b6373",
+      "batch": "019",
+      "word": "出合う",
+      "reading": "であう",
+      "pos": "v5u; vi",
+      "status": "keep",
+      "before": "우연히 마주치다, 길에서 만나다"
+    },
+    {
+      "id": "openjlpt-2e6b817c6f",
+      "batch": "019",
+      "word": "接ぐ",
+      "reading": "つぐ",
+      "pos": "v5g; vt",
+      "status": "revise",
+      "before": "잇다, 붙여 연결하다, 식물에 접붙이다",
+      "after": "잇다, 붙여 연결하다; 부러진 뼈를 맞추다, 식물에 접붙이다",
+      "reason": "원문에 있는 뼈 연결 용례를 추가."
+    },
+    {
+      "id": "openjlpt-6686f635d7",
+      "batch": "019",
+      "word": "造る",
+      "reading": "つくる",
+      "pos": "v5r; vt",
+      "status": "keep",
+      "before": "만들다, 대규모로 건조하다, 양조하다, 구축하다"
+    },
+    {
+      "id": "openjlpt-1aae8e7f19",
+      "batch": "020",
+      "word": "説く",
+      "reading": "とく",
+      "pos": "v5k; vt",
+      "status": "keep",
+      "before": "풀어 설명하다, 가르침이나 주장을 펴다, 설득하다"
+    },
+    {
+      "id": "openjlpt-5b7ec81584",
+      "batch": "020",
+      "word": "問う",
+      "reading": "とう",
+      "pos": "v5u-s; vt",
+      "status": "keep",
+      "before": "묻다, 따지다, 법적 책임을 묻다; ~을 불문하다(問わず)"
+    },
+    {
+      "id": "openjlpt-9844a165bc",
+      "batch": "020",
+      "word": "動揺",
+      "reading": "どうよう",
+      "pos": "n; vs; vi",
+      "status": "keep",
+      "before": "동요, 흔들림, 마음이 불안정해짐, 사회가 술렁임"
+    },
+    {
+      "id": "openjlpt-d39ee7b933",
+      "batch": "021",
+      "word": "並み",
+      "reading": "なみ",
+      "pos": "adj-no; n",
+      "status": "keep",
+      "before": "보통 수준, 평균 정도, 일반적인 등급"
+    },
+    {
+      "id": "openjlpt-9a7c2e79ba",
+      "batch": "021",
+      "word": "とんだ",
+      "reading": "とんだ",
+      "pos": "adj-pn",
+      "status": "keep",
+      "before": "뜻밖의, 엉뚱한, 터무니없는, 심각한"
+    },
+    {
+      "id": "openjlpt-c4f8f62a17",
+      "batch": "021",
+      "word": "和やか",
+      "reading": "なごやか",
+      "pos": "adj-na",
+      "status": "keep",
+      "before": "온화하다, 평온하다, 화기애애하다"
+    },
+    {
+      "id": "openjlpt-29b10e360f",
+      "batch": "022",
+      "word": "背景",
+      "reading": "はいけい",
+      "pos": "n",
+      "status": "keep",
+      "before": "배경, 뒤에 보이는 풍경, 사건이 생긴 사정"
+    },
+    {
+      "id": "openjlpt-6772563bb9",
+      "batch": "022",
+      "word": "臨む",
+      "reading": "のぞむ",
+      "pos": "v5m; vi",
+      "status": "keep",
+      "before": "임하다, 마주하다, 현장이나 행사에 나아가다, 바다 등에 접하다"
+    },
+    {
+      "id": "openjlpt-59c95b5d68",
+      "batch": "022",
+      "word": "はかない",
+      "reading": "はかない",
+      "pos": "adj-i",
+      "status": "keep",
+      "before": "덧없다, 오래가지 못하다, 허망하다"
+    },
+    {
+      "id": "openjlpt-6c1de07dfd",
+      "batch": "023",
+      "word": "判",
+      "reading": "はん",
+      "pos": "n",
+      "status": "keep",
+      "before": "도장, 인장; 판단이나 판정"
+    },
+    {
+      "id": "openjlpt-a8376ded3d",
+      "batch": "023",
+      "word": "図る",
+      "reading": "はかる",
+      "pos": "v5r; vt",
+      "status": "keep",
+      "before": "꾀하다, 도모하다, 실현을 계획하다"
+    },
+    {
+      "id": "openjlpt-398c83bac1",
+      "batch": "023",
+      "word": "遥か",
+      "reading": "はるか",
+      "pos": "adj-na; adv",
+      "status": "keep",
+      "before": "아득히, 멀리, 훨씬"
+    },
+    {
+      "id": "openjlpt-de4f14f8da",
+      "batch": "024",
+      "word": "票",
+      "reading": "ひょう",
+      "pos": "n-suf; n",
+      "status": "keep",
+      "before": "표, 투표용지나 표 수; 표찰, 꼬리표"
+    },
+    {
+      "id": "openjlpt-0de8e592e2",
+      "batch": "024",
+      "word": "人柄",
+      "reading": "ひとがら",
+      "pos": "adj-na; n",
+      "status": "keep",
+      "before": "인품, 사람의 됨됨이, 품성"
+    },
+    {
+      "id": "openjlpt-3e0f9f6085",
+      "batch": "024",
+      "word": "敏感",
+      "reading": "びんかん",
+      "pos": "adj-na; n",
+      "status": "keep",
+      "before": "민감, 자극에 예민하거나 알아차림이 빠름"
+    },
+    {
+      "id": "openjlpt-13b937a41a",
+      "batch": "025",
+      "word": "平行",
+      "reading": "へいこう",
+      "pos": "n; vs; vi; adj-no",
+      "status": "keep",
+      "before": "평행, 두 선이 나란하여 만나지 않음; 일이 동시에 나란히 진행됨"
+    },
+    {
+      "id": "openjlpt-4302df1674",
+      "batch": "025",
+      "word": "不明",
+      "reading": "ふめい",
+      "pos": "adj-na; n",
+      "status": "revise",
+      "before": "불명, 분명하지 않거나 알 수 없음",
+      "after": "불명, 알 수 없음, 분명하지 않음; (행방이나 신원이) 확인되지 않음",
+      "reason": "행방·신원 불명의 흔한 용례를 명시."
+    },
+    {
+      "id": "openjlpt-6f8b6b1121",
+      "batch": "025",
+      "word": "付属",
+      "reading": "ふぞく",
+      "pos": "n; vs; vi; adj-no",
+      "status": "keep",
+      "before": "부속, 어떤 기관이나 물건에 딸려 있음"
+    },
+    {
+      "id": "openjlpt-1635a19afd",
+      "batch": "026",
+      "word": "紛らわしい",
+      "reading": "まぎらわしい",
+      "pos": "adj-i",
+      "status": "keep",
+      "before": "헷갈리기 쉽다, 혼동을 일으키다, 틀리게 알아듣기 쉽다"
+    },
+    {
+      "id": "openjlpt-f196c171b6",
+      "batch": "026",
+      "word": "ぼつぼつ",
+      "reading": "ぼつぼつ",
+      "pos": "adv; adv-to",
+      "status": "keep",
+      "before": "슬슬, 조금씩, 드문드문; 점이나 돌기가 돋은 모양"
+    },
+    {
+      "id": "openjlpt-40373b9997",
+      "batch": "026",
+      "word": "保管",
+      "reading": "ほかん",
+      "pos": "n; vs; vt",
+      "status": "keep",
+      "before": "보관, 맡거나 간수하여 잃거나 상하지 않게 둠"
+    },
+    {
+      "id": "openjlpt-1534662816",
+      "batch": "027",
+      "word": "未熟",
+      "reading": "みじゅく",
+      "pos": "adj-na; n",
+      "status": "keep",
+      "before": "미숙하다, 덜 익다, 기술이나 판단이 충분히 발달하지 않다"
+    },
+    {
+      "id": "openjlpt-24cf50fa20",
+      "batch": "027",
+      "word": "まちまち",
+      "reading": "まちまち",
+      "pos": "adj-no; adj-na; n",
+      "status": "keep",
+      "before": "제각각이다, 서로 다르다, 다양하다"
+    },
+    {
+      "id": "openjlpt-5a1c5f8bb5",
+      "batch": "027",
+      "word": "無茶",
+      "reading": "むちゃ",
+      "pos": "adj-na; n",
+      "status": "keep",
+      "before": "무리, 이치에 맞지 않음, 무모하거나 지나침"
+    },
+    {
+      "id": "openjlpt-bd3e76856f",
+      "batch": "028",
+      "word": "矢鱈に",
+      "reading": "やたらに",
+      "pos": "",
+      "status": "revise",
+      "before": "무턱대고, 함부로, 아무렇게나",
+      "after": "무턱대고, 함부로, 아무렇게나; 지나치게, 유난히",
+      "reason": "やたらに多い 등 정도가 과한 용법을 추가."
+    },
+    {
+      "id": "openjlpt-fc348186ae",
+      "batch": "028",
+      "word": "持ち",
+      "reading": "もち",
+      "pos": "n; n-suf",
+      "status": "keep",
+      "before": "소지, 담당이나 부담; 오래 감, 내구성"
+    },
+    {
+      "id": "openjlpt-0a4e418b78",
+      "batch": "028",
+      "word": "以て",
+      "reading": "もって",
+      "pos": "exp",
+      "status": "keep",
+      "before": "~로써, ~을 수단이나 근거로 삼아; ~을 기점으로"
+    },
+    {
+      "id": "openjlpt-16f829442e",
+      "batch": "029",
+      "word": "要請",
+      "reading": "ようせい",
+      "pos": "n; vs; vt; vi",
+      "status": "keep",
+      "before": "요청, 필요하다고 하여 공식적으로 부탁하거나 요구함"
+    },
+    {
+      "id": "openjlpt-8c9facae6d",
+      "batch": "029",
+      "word": "了解",
+      "reading": "りょうかい",
+      "pos": "n; vs; vt",
+      "status": "keep",
+      "before": "이해함, 동의함, 알겠음"
+    },
+    {
+      "id": "openjlpt-a434acf5bd",
+      "batch": "029",
+      "word": "料",
+      "reading": "りょう",
+      "pos": "n-suf; n",
+      "status": "keep",
+      "before": "재료, 요금이나 비용을 나타내는 ~료"
+    },
+    {
+      "id": "openjlpt-c98b46666a",
+      "batch": "030",
+      "word": "露骨",
+      "reading": "ろこつ",
+      "pos": "adj-na; n",
+      "status": "keep",
+      "before": "노골적, 숨기거나 완곡하게 말하지 않고 그대로 드러냄"
+    },
+    {
+      "id": "openjlpt-d6a5ec1c0b",
+      "batch": "030",
+      "word": "冷酷",
+      "reading": "れいこく",
+      "pos": "adj-na; n",
+      "status": "keep",
+      "before": "냉혹하다, 차갑고 가차 없다"
+    },
+    {
+      "id": "openjlpt-0bc587dbfe",
+      "batch": "030",
+      "word": "悪者",
+      "reading": "わるもの",
+      "pos": "n",
+      "status": "keep",
+      "before": "악인, 못된 사람, 나쁜 짓을 하는 자"
+    }
+  ]
+}

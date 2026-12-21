@@ -2,10 +2,10 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const root=path.join(__dirname,'..'),docs=path.join(root,'docs'),read=f=>fs.readFileSync(path.join(docs,f),'utf8'),json=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const digest=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
-function load({campaignBaseline=false}={}){
+function load({campaignBaseline=false,historicalVocabulary=campaignBaseline}={}){
  const nodes=new Map(),node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',hidden:true,style:{}});return nodes.get(id)};
  const ctx=vm.createContext({document:{querySelector:node,querySelectorAll:()=>[],addEventListener:()=>{}},window:{addEventListener:()=>{}},navigator:{},location:{protocol:'file:'},localStorage:{getItem:()=>null,setItem:()=>{}},setTimeout:()=>0,clearTimeout:()=>{}});
- for(const m of read('index.html').matchAll(/<script src="([^"]+)"/g))vm.runInContext(campaignBaseline&&m[1]==='example-context.js'&&fs.existsSync(path.join(root,'data/context-queue/pilot-context.js'))?fs.readFileSync(path.join(root,'data/context-queue/pilot-context.js'),'utf8'):read(m[1]),ctx,{filename:m[1]});
+ for(const m of read('index.html').matchAll(/<script src="([^"]+)"/g)){if(historicalVocabulary&&m[1]==='ko-n1-runtime.js')continue;vm.runInContext(campaignBaseline&&m[1]==='example-context.js'&&fs.existsSync(path.join(root,'data/context-queue/pilot-context.js'))?fs.readFileSync(path.join(root,'data/context-queue/pilot-context.js'),'utf8'):read(m[1]),ctx,{filename:m[1]});}
  const a=vm.runInContext('({exampleDictionary,exampleDisplayTokens,exampleCandidates,exampleGrammar,exampleSourceKey,exampleContextGloss,exampleKana,examples:URARA_EXAMPLES,translations:URARA_EXAMPLE_KO,context:URARA_EXAMPLE_CONTEXT,words:[...LOCAL_WORDS,...TRANSLATED_WORDS,...UNTRANSLATED_WORDS]})',ctx);
  const examples=new Map(),levels=new Map(),excluded=new Set();
  for(const list of Object.values(a.examples))for(const e of list)if(!examples.has(e.id))examples.set(e.id,e);
