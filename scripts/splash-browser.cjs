@@ -128,12 +128,23 @@ async function main(){
   };
   await checkN1('online');
 
+  const checkReported=async label=>{
+   const result=await ev(`(()=>{const before=JSON.stringify(state.records),es=Object.values(URARA_EXAMPLES).flat(),results=[];
+    for(const [id,surface,gloss] of [[185153,'小節','마디'],[90764,'ふけった','잠기다']]){const e=es.find(e=>e.id===id),a=document.createElement('article');a.className='example-item';a.innerHTML='<p class="example-ja">'+interactiveSentence(e)+'</p><div class="example-lookup" hidden></div>';document.body.appendChild(a);
+     try{const b=[...a.querySelectorAll('[data-example-token]')].find(b=>b.dataset.exampleToken===surface);if(!b)return null;b.click();const p=a.querySelector('.example-lookup');results.push({id,shown:!p.hidden&&p.textContent.includes(gloss)&&!p.querySelector('.notice'),furigana:b.textContent.length>0});p.querySelector('[data-example-close]').click();if(!p.hidden)return null;}finally{a.remove();}}
+    return {results,unchanged:before===JSON.stringify(state.records)};})()`);
+   assert.ok(result?.results.length===2&&result.results.every(x=>x.shown&&x.furigana)&&result.unchanged,JSON.stringify(result));
+   console.log('REPORTED_LOOKUP_BROWSER PASS '+label+' '+JSON.stringify(result));
+  };
+  await checkReported('online');
+
+
 
 
 
   await until(()=>ev('!!navigator.serviceWorker.controller'),'service worker active');
   await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
-  try{const previous=await ev('performance.timeOrigin');await call('Page.reload');await until(()=>ev('performance.timeOrigin!=='+previous),'new offline navigation');await checkFast('offline cached startup');await checkMorph('offline');await checkStable('offline');await checkContext('offline');await checkN1('offline')}finally{await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})}
+  try{const previous=await ev('performance.timeOrigin');await call('Page.reload');await until(()=>ev('performance.timeOrigin!=='+previous),'new offline navigation');await checkFast('offline cached startup');await checkMorph('offline');await checkStable('offline');await checkContext('offline');await checkN1('offline');await checkReported('offline')}finally{await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})}
   // Missing app.js must not spin forever; real DOM displays retry.
   const id='case9',g={fail:true};gates.set(id,g);await call('Page.navigate',{url:origin+'/'+id+'/'});await until(()=>g.requested&&g.release,'failure gate');g.release();
   await until(()=>ev("!document.querySelector('#urara-splash-error')?.hidden && document.querySelector('#urara-splash-dots')?.hidden"),'startup error UI');

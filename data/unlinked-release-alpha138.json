@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "version": "0.3.8-alpha.138",
+  "review": {
+    "pullRequest": 32,
+    "head": "1fa062b5dd25139f87e013a89fd3be710034480d"
+  },
+  "preview": {
+    "pullRequest": 33,
+    "head": "65f58313501d6717c468e2949a2c0c8a901f3537",
+    "workflowRun": 50978736391,
+    "artifactId": 17512324655,
+    "artifactSha256": "50b6b5b164f61547da69de37881f592acd7c0b7db96ba6567c5e3ce85444760d",
+    "candidateSha256": "8a66399b4872e90c6c0ee3780a7a707acd208bb72968762d944d06de9bad79cb"
+  },
+  "report": {
+    "baseline": "85552f485f4f2eac6ee953ea91714cb90bc7a498",
+    "manifestId": "c0f955bf8edb533fcbc5470cfe6a71459b14fa6bbfd8204234978feb77950bb9",
+    "review": {
+      "complete": 145,
+      "batches": 145,
+      "groups": 5047,
+      "totalGroups": 5047,
+      "next": null,
+      "totals": {
+        "propose": 4619,
+        "hold": 26,
+        "skip": 402,
+        "lexicon": 20,
+        "boundary": 1422,
+        "context": 3710,
+        "reading": 23
+      },
+      "invalid": [],
+      "foreign": []
+    },
+    "dispositions": {
+      "lexicon": {
+        "accepted": 19,
+        "deferred": 1
+      },
+      "boundary": {
+        "accepted": 61,
+        "deferred": 1361
+      },
+      "context": {
+        "accepted": 2122,
+        "deferred": 1588
+      },
+      "reading": {
+        "accepted": 0,
+        "deferred": 23
+      }
+    },
+    "before": {
+      "sentences": 12613,
+      "wordTokens": 101910,
+      "dictionaryOrGrammar": 94301,
+      "contextOnly": 5,
+      "noLookup": 7604,
+      "noLookupChars": 21518
+    },
+    "after": {
+      "sentences": 12613,
+      "wordTokens": 101872,
+      "dictionaryOrGrammar": 94375,
+      "contextOnly": 2127,
+      "noLookup": 5370,
+      "noLookupChars": 14877
+    },
+    "protectedCount": {
+      "sentences": 200
+    },
+    "changedSentences": 61,
+    "contextSentences": 1906,
+    "supplementEntries": 19,
+    "reportedExamples": "passed",
+    "semanticStatus": "AI drafts; source/reading and linkage checked, not independent full linguistic verification"
+  },
+  "hashes": {
+    "baseContext": "1a4683533ca2a700ef513e9a9077105972bcc0af6a35ed4b2f60f5556a691374",
+    "baseSegments": "2ae86b75f9e03455973a88bfa6d9daeb1452b3f11cf0f4aca11bdc9b5b40b9bf",
+    "runtime": "b9af59da07c61275b49d35732cf293decbbfd171fcd38c885452a229e3c79aed"
+  }
+}
