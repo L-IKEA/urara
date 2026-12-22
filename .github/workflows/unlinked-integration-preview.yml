@@ -1,0 +1,36 @@
+name: Urara unlinked integration preview
+on:
+  pull_request:
+    paths:
+      - 'scripts/unlinked-integration-preview.cjs'
+      - 'scripts/unlinked-preview-browser.cjs'
+      - 'data/unlinked-integration/**'
+      - '.github/workflows/unlinked-integration-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate and build isolated runtime preview
+        run: node scripts/unlinked-integration-preview.cjs "$RUNNER_TEMP/urara-unlinked-preview"
+      - name: Existing and reported-case Chromium tests (online and offline)
+        run: node scripts/unlinked-preview-browser.cjs "$RUNNER_TEMP/urara-unlinked-preview"
+      - name: Prove published data and app unchanged
+        run: git diff --exit-code -- docs data/context-decisions.json data/unlinked-queue data/unlinked-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: urara-unlinked-integration-preview
+          path: |
+            ${{ runner.temp }}/urara-unlinked-preview/report.json
+            ${{ runner.temp }}/urara-unlinked-preview/decisions.json
+            ${{ runner.temp }}/urara-unlinked-preview/candidate.json
+            ${{ runner.temp }}/urara-unlinked-preview/docs/
+          retention-days: 30
