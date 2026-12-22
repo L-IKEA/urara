@@ -1,0 +1,899 @@
+{
+  "schema": 1,
+  "baseline": "85552f485f4f2eac6ee953ea91714cb90bc7a498",
+  "inputDigest": "1271a94e13464d6419259326c5269b397c05b7aa7c32ec8677970d738b947cf4",
+  "groupLimit": 35,
+  "stats": {
+    "sentences": 12613,
+    "wordTokens": 101910,
+    "linked": 94301,
+    "unlinked": 7609,
+    "contextOnly": 5,
+    "protectedUnlinked": 95,
+    "protectedContextOverlap": 0,
+    "actionable": 7509,
+    "corrupted": 0
+  },
+  "byHint": {
+    "katakana-name-or-lexeme": 1362,
+    "lexeme-or-boundary": 5034,
+    "number-counter": 62,
+    "reading-mismatch": 264,
+    "boundary-or-inflection": 745,
+    "long-kana-or-compound": 42
+  },
+  "groups": 5047,
+  "batches": [
+    {
+      "file": "batch-001.json",
+      "batchId": "bd05dbb2dbff94c8e64acb4424b1d2414db7dce95b99ff9fcf49a0e205a9c76e",
+      "groups": 35,
+      "occurrences": 465
+    },
+    {
+      "file": "batch-002.json",
+      "batchId": "312ffe129a2a8446648c1baae29ca701892e7f7b6f2b32eb5abc165acd1496d6",
+      "groups": 35,
+      "occurrences": 242
+    },
+    {
+      "file": "batch-003.json",
+      "batchId": "c80324df95b5911c86dc7190a382b451f97fb0b236d7ce902d7b78b3f158e873",
+      "groups": 35,
+      "occurrences": 198
+    },
+    {
+      "file": "batch-004.json",
+      "batchId": "fbe59f431f48efbe8318cd73c057f5f6766b9c05874e27e6c02cdfc4892f315e",
+      "groups": 35,
+      "occurrences": 175
+    },
+    {
+      "file": "batch-005.json",
+      "batchId": "3cb8bd8f94687d2079cccc6220154508fcbdfb0bf8e5874fe3d76ecaf69f25a0",
+      "groups": 35,
+      "occurrences": 153
+    },
+    {
+      "file": "batch-006.json",
+      "batchId": "a9bd68eb8d231e58400a55fc63dd3fc0c36bd8a8f0ef3a47f06035edd6329528",
+      "groups": 35,
+      "occurrences": 140
+    },
+    {
+      "file": "batch-007.json",
+      "batchId": "89d16cdc003f92c20303f8e6ad26d51fbe20e46102926d5ecd28b3aa406751e4",
+      "groups": 35,
+      "occurrences": 140
+    },
+    {
+      "file": "batch-008.json",
+      "batchId": "50e178806fdf803c3221fda2837c263ab2b9669d549297faff37d8138da1cdaa",
+      "groups": 35,
+      "occurrences": 123
+    },
+    {
+      "file": "batch-009.json",
+      "batchId": "5a259bf37014d9c19f3bbcfa050717531c759abb352b6eb650165059d897d676",
+      "groups": 35,
+      "occurrences": 105
+    },
+    {
+      "file": "batch-010.json",
+      "batchId": "2acf3b8cc669d87e0310538a05aa47c6e7d65b886335537ca1199078af4a21f3",
+      "groups": 35,
+      "occurrences": 105
+    },
+    {
+      "file": "batch-011.json",
+      "batchId": "1990e84ba4e77d81545bb4dad50a8bcd5f25180ea38ac3f45a7dea0aef0e97fe",
+      "groups": 35,
+      "occurrences": 105
+    },
+    {
+      "file": "batch-012.json",
+      "batchId": "06a2fc3d490017ec07e0b18dffebe0e78ca9a4733ed408458cf2514f2cf52d3c",
+      "groups": 35,
+      "occurrences": 105
+    },
+    {
+      "file": "batch-013.json",
+      "batchId": "6accb82fda69a5269b03f83399002100697824803d41b236fe5b56e5d641ca74",
+      "groups": 35,
+      "occurrences": 105
+    },
+    {
+      "file": "batch-014.json",
+      "batchId": "95f28d8461e14304d80d2032c44bf10ce85e6c353134ff99aa7f770d4d340f67",
+      "groups": 35,
+      "occurrences": 87
+    },
+    {
+      "file": "batch-015.json",
+      "batchId": "46f4db56434708a0bd841ca2ee1fe0d48534fa22c693cf6a53c2c77889884a2a",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-016.json",
+      "batchId": "cf60a86dafbc0ad713ca86b1183045eaf31d954ed38cf98f62b0258ca79c4c13",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-017.json",
+      "batchId": "6599816cb83e314a1b80c9ad17df4e4ad93aa73fda64d58eb4ffe14f555c8085",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-018.json",
+      "batchId": "7734f969efede6da18b914c76fcd35ae912a90c6abfa5833f3f51a8294d317d1",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-019.json",
+      "batchId": "ca0ebc169bef038d16a63dd96550fe76e9bf001972bc4e86fc66c6082812e350",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-020.json",
+      "batchId": "496e342e82e9ec8d8a1e0f5e4e4ce56a057460d5a8e190463efd5ce91f8df54e",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-021.json",
+      "batchId": "8ae097d89fc5b3e23a498812401792e685617d10e21c364af5a3876ff9d4967c",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-022.json",
+      "batchId": "af997093ac9c25e607c090a176c8bed7342f8d1cb0fc9f47e84ad7fc0fa94913",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-023.json",
+      "batchId": "7b15291a147383a24cf8d7f7bd6f9e612712028018a2ddb806556a87297c474e",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-024.json",
+      "batchId": "1f00c838a8f57dfb321acee117608b6eae437032fd5955d011197aab387619c7",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-025.json",
+      "batchId": "e4ba07ef30d4486c5f6e11d34d7cb7da9293e2916214ffc4460a8544fa785b53",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-026.json",
+      "batchId": "6b4476a6757b29c0e831f90dcb5200a375b4429a460b08d8252f208ae3b323f3",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-027.json",
+      "batchId": "60699657b56163cea7f65fba02e2960f71e50b337f15c7b53ede4861ad95fe08",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-028.json",
+      "batchId": "6b45b63f2abfcb6ce23a513a2d1b246fd94dbad60d9077a2d4f49fac0fd68a87",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-029.json",
+      "batchId": "4a6f465fe2b524b22fd6f4fcec8dbffbc40aecc6ef0f08761466a0406f825d0c",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-030.json",
+      "batchId": "d09bcd3f23a7e730b342f9091b3884b65e61bd09f81724286128720200e791a3",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-031.json",
+      "batchId": "1c25f8a942966f97aa5de0ceb134e72ba2b535c14ea1a38e6b5ac6ae37418b50",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-032.json",
+      "batchId": "8a2da348c53874c602716b9c431f6894eb6756771a8f3493292094c8cbf2315b",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-033.json",
+      "batchId": "b57ec7a0091f0b186ee9c5f26ec374cebbf01d71bbe6c3d7d53de770d35e3b17",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-034.json",
+      "batchId": "3852db65a19bd5724ecf2a7463cfe3aade6316f6cd301b199bfc065faf99f8cd",
+      "groups": 35,
+      "occurrences": 70
+    },
+    {
+      "file": "batch-035.json",
+      "batchId": "507f9b9c97995f9b6e44518050ed2016ef3f08c01e5207d487f48d9f4f7f61f8",
+      "groups": 35,
+      "occurrences": 39
+    },
+    {
+      "file": "batch-036.json",
+      "batchId": "1cda3c3f1b186f239209cd953f8bc3bcbc2013728229f0e8624516f9cf49b570",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-037.json",
+      "batchId": "aa20e6a9c0ce6580ea86836adaa52fe2bdaf96ae28f80bbc085e13470a1c1a33",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-038.json",
+      "batchId": "c737a128feecf61c8ab7eb379e70b1401a283423ce3db14a4a41ad9f9ee91e0a",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-039.json",
+      "batchId": "d0e8410677ea1e60b003dcd4bde7336e38466dcbdb78fecc3a3c733d7a28b9ba",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-040.json",
+      "batchId": "02bb63c853c4ba628fdc90b7b6317044dc977281be3e7a9440bea2ca81d12700",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-041.json",
+      "batchId": "40c0517461fbf3712a5bf442755dfe1ca412427bb959c2ad5b28075eae1481de",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-042.json",
+      "batchId": "47a8b70a06444f378adefe3309b525d1d84168fc92d3b8859c4e5ef4b8fe72f4",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-043.json",
+      "batchId": "8470d27410656d4b0f3ff534e6bef9e4ad9fcdbf7bbb5f434f4e4157d0ff6448",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-044.json",
+      "batchId": "1008d90e3eaf4cddbbd239ed6d4046c38815305fbbe30624ad63019eeeb4783f",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-045.json",
+      "batchId": "2200a46a652dfac17fbdc3410d9f871c973c810106724e1f6c1cabda38a5a78a",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-046.json",
+      "batchId": "d3daf1a1d3174097af94d6059f1e1f6eb1c3ccc9931bf9eaadb2607da0f74fc8",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-047.json",
+      "batchId": "50e3ab7fa7230f21b5d330cfa7f9ba93e89508007a8dba0345ca1c2decb7350a",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-048.json",
+      "batchId": "f53a1d77d10bb47d683baf67a7705fa3f132aa61d12a635274918b11ed8b7537",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-049.json",
+      "batchId": "f03e1972633f11243dd2a2a38b24dc7072ff5fb7bf82ee77c85069c2337a2aa5",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-050.json",
+      "batchId": "59c2c7a23731270825145e11d7106d51013df0737b84465ce890c9a935778e75",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-051.json",
+      "batchId": "8f16194872283578e41e6549baee6e266109ccbc1a4d341e48ba61f82142a436",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-052.json",
+      "batchId": "e9c4b59bf66a26d88ddd4bc1d1b9e8b36e6320bd73fd2430e5401c4b575686d2",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-053.json",
+      "batchId": "ea6dfbce7780fce68c715fa3ca44a0dc22046ac9daffaba96f4f54a1377a833b",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-054.json",
+      "batchId": "20f8902677e19f8367970b5c5be94a9b7426142c626deeeb53c09798169c157a",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-055.json",
+      "batchId": "aee1775867da73b82cc3bff907b3cd4091489e1e1cd13cbef951b119fbe62873",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-056.json",
+      "batchId": "0aee35d08543f8e056a7a7ac4226cc38ef3c425e71d7657afffbacb8da2e1a0e",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-057.json",
+      "batchId": "7dd909330ba0e638774c58a3dac29d3ac13fa4d951e8ae98a898b6659c561997",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-058.json",
+      "batchId": "7c303955f094a79cf3e1d6dca972d3e430fcb69e4a5400388722ddbfd40435dd",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-059.json",
+      "batchId": "3c2adceaffed01b5d1088c22225b6f5fcc6f8875abc450defa0795f89c053709",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-060.json",
+      "batchId": "40e6d68e80ac8450ede64081dc6634cc577701938f8c3cca943dc20364af1b58",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-061.json",
+      "batchId": "b190ecb02d6807beb92b99edcd014ac0469b26129952e5ab20ace31a492d3853",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-062.json",
+      "batchId": "a41f898b1ea34258ddbf85fd2c1903c6b8a547d5fff0c7f3618c087799e218b7",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-063.json",
+      "batchId": "cdf0075aee02cc7401eefce6f88af402650fa736dd77d34ad482eef42a6f7c9b",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-064.json",
+      "batchId": "7f7e59075685c21c59abffa97f565908264c8482193b56ca769a06801e1e3bee",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-065.json",
+      "batchId": "36399dbc6a9f2f27afa83e6e6603f070548c1c3a638b71ef1fab445f8f4c0b11",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-066.json",
+      "batchId": "4324c989436300b4202d61631b4cf92d9b92e7c5924b677bb5c4f6d9101c0df7",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-067.json",
+      "batchId": "3f98f56bbb4a01e56ecff694daddb6248c2bf221fb378dc706e20efe5c754128",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-068.json",
+      "batchId": "8b2a57dee88963a0b065aa21928bb8a4418957ef4bd9dd2ca4414c7c7c868aa2",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-069.json",
+      "batchId": "f744271b865395fcbf04241d2d87a71658c7e7ae609b5dc43b353c6bee52b5db",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-070.json",
+      "batchId": "4c7977182f3a1d6aff6bc0ca0c104aea654eb46281c76d15ec3f098af5c6cb67",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-071.json",
+      "batchId": "f13c3c49182f53718f27deb67861d78a910be02194d444879fdc07bddb653a2f",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-072.json",
+      "batchId": "a91de2dfa9914d43204e356aacd52fda74115a76abde63ca2133ecc07e6acce9",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-073.json",
+      "batchId": "1de99cfa1ffa459d223cf3bf1f9551fe26170c1a15185058781501baf72fd2eb",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-074.json",
+      "batchId": "032e4d0b5ab0e328062e1989d68e26bb47bcdbee3c1ca03be8fffa146efdc426",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-075.json",
+      "batchId": "58ade0dab2a57a50bbc6aee0697ec983d6a5d04444bfcbbab015ff1a0251ba0b",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-076.json",
+      "batchId": "98f502849cb0f7db9c507a3fcb542ea7da7fe872f06dad15683367b1cac90c85",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-077.json",
+      "batchId": "57c407379f6ceae28372480562a95fa9aecb253c33c8c26e03f3b6ec0936e982",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-078.json",
+      "batchId": "3092bcb7f3b9c162eee90a7b46cae929faef44a5a7f6b83c1e45160993cf403f",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-079.json",
+      "batchId": "d8f5272ddf75ae1a9f6a97c9523820486303560bbcb14e1c51da6915a68c66a4",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-080.json",
+      "batchId": "283707bd42ff12885b81d736db2320410089beb3fcd87c8460681cba48ea31fb",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-081.json",
+      "batchId": "eb3c78c66fac5609cf1d6bbc99967f9291a75923fb04b8a052ff1a7372ef72b8",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-082.json",
+      "batchId": "2ab0bd7cb4a16720b8a7fcfaf094000cd71e86b48d6471009c4b0c6fec611650",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-083.json",
+      "batchId": "03ff2a22d11b2f6f2baf69f33491dceac2c870137b418e2a59fa5ef05720565e",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-084.json",
+      "batchId": "23c3331ecc38d101ad62cd1f402a9b13bd7189d8de5a0d2719be45923b8d2022",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-085.json",
+      "batchId": "ce575e8ffcdebafc92674f8f83a755b02b811a58c11ec6704114d176a003aae3",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-086.json",
+      "batchId": "c3fe50c00de5e9c325cc31ba4a6906deec4033aba571d08741132f87b062442a",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-087.json",
+      "batchId": "2f6804debb3bb7d3117b8fda0e9ac49e10bd425331f052d61a78b9db9bc060d5",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-088.json",
+      "batchId": "1268515f131ec6c9b95e087811c48b93956caa1ccbb8a4b55ffe8e2a14223cd1",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-089.json",
+      "batchId": "da25df879cc8c82c406f757c0af158c7b148c8ed25e5afd9586175df9685444b",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-090.json",
+      "batchId": "1eeeccb476dfe9811513f187878ef5fd6da3fa167489ca6dbc8d0d6b54e3b16b",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-091.json",
+      "batchId": "2658cff28f2643620ab7303b505912fb07d1a2b5d0de5f4a103026ef81c9292b",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-092.json",
+      "batchId": "78a75356de0c0cf65cc9f2f9f688f946455840e11bcdb708df61b3cc65e2062c",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-093.json",
+      "batchId": "3be678bbf159dfdd177a04dbd81b74c6be06344821b49e3409fd17a27d8bdb8a",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-094.json",
+      "batchId": "df3b11f84fb4b5af2f6759e74094f86b1712ecbeda62683bc74ef8936daabc72",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-095.json",
+      "batchId": "b263092531ef39fa276c6a0ec85993acb520f2ed987ae9d776bcceacb0f32833",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-096.json",
+      "batchId": "cac0952a3ee4c8c30e6df48f54159175c558a5342e5b5cb5f19b6b88f2712f1c",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-097.json",
+      "batchId": "471054b937d3bb686c840ddefc7c8c6e4ad0e531b1155dad2383d13e3a8ff976",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-098.json",
+      "batchId": "8f52d13f1038e5b711ee1d0f560b5e34a1c029928599ab097654d7bd70147825",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-099.json",
+      "batchId": "a931faf6de908cdaa00d95627e5ce25f431d10445aec16afa943bba0485df840",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-100.json",
+      "batchId": "6a458a733fc2e7774f99bfc4c44227a0f9df2297ecd3cbdb7161375a2b57cb52",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-101.json",
+      "batchId": "10f1b9d4c98c0fd319b93cdbc1bbfd6bc45c7697ffcd7a90ee970e25eee8adc3",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-102.json",
+      "batchId": "c5ad0f1c085bd2223f25964f95ddc7fa9773f90586d82b2a01312620eb4c80d8",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-103.json",
+      "batchId": "6b3da2ac5409d2800e90c7bdcaaa5ccc3d02f435fe382ba3786ac1343f09e9fe",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-104.json",
+      "batchId": "8fc33e76c0689ee55e51e9935d72cc30b71c78ad655e8ace460f0a36b33d7e24",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-105.json",
+      "batchId": "a1ab51add2c8711d6b843a349e57b604d26128b80cf4ee2fd4748a2a6de9b650",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-106.json",
+      "batchId": "5416d4b19e8b5b2b912d4f0f985da9176bc4f8593293bf7e1b30a5def670357a",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-107.json",
+      "batchId": "c4524c9fb48f863b5b07eab27961cb4ac600bb5263eb9da106aaaf75a554ccf0",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-108.json",
+      "batchId": "72fad450d4d9fd4b7b860c0a20446346de738856a1af2aab531fc898040002e0",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-109.json",
+      "batchId": "98f6231b8fb28ace584d78076063530896c5167e7372f3a5439c1adc193a2feb",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-110.json",
+      "batchId": "5c3d118732aaa86a5de1608e92de93806a0b87028603a4cc0425ecac26019e22",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-111.json",
+      "batchId": "bedc27f575ae98928ff85d85bedfc46529a2ed7979bb3828765d0e784f9d9f32",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-112.json",
+      "batchId": "a044fe101c42a5c688978ed8023c6e7683e729936a1cb1dac8855058ff02c303",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-113.json",
+      "batchId": "d3f149cf38ca0df800722b6c611e5e05725e191164db0cf948f5bb1fa213095e",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-114.json",
+      "batchId": "1e7ab007b82cb6ab63e7c89c39e7d51800835dd7dc1feadb64059eabf0f1d3ab",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-115.json",
+      "batchId": "b31107dddca685f884eaba8cb709d4a99d54f785c94240d5138cd816b63ef764",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-116.json",
+      "batchId": "900da2a0a3fb803bf7ec41a7e9e9432d3bdb936dcefd5a1bfeb8df7341a114a7",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-117.json",
+      "batchId": "404a40728ffec6465aba59289922e803a4e5a284bb72096b5b5e9c50e1f2cae7",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-118.json",
+      "batchId": "9032996a54f97a41ae93380d9bf83a50010d2f3ac0734d6b78090b0cdfd3ca3c",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-119.json",
+      "batchId": "1bd78c1172c0a637e9f5b93872d7511ddb2bbabdca63f931b9b8748572f945a5",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-120.json",
+      "batchId": "e5eb783cd118bb1d9031a363d2a55b80e0800254b355bac921a786959686b52b",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-121.json",
+      "batchId": "fc8ca5c4118dc853a7f841ccf864d5ddadd1840da6586375798c475c791fc6fc",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-122.json",
+      "batchId": "d8471c72b4bfebd362963b24d85e513b0983796f0cf5fb8c8bf0bf5113adc414",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-123.json",
+      "batchId": "c1b3a8e77a5de5de4de460ba3458d3d83148cee9c7fe976395020f40b2e7d7bf",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-124.json",
+      "batchId": "c41cf58614897b2ee39f40d9afe4e0c829f87c0bcbc3ceb58747eb31bebc6fa5",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-125.json",
+      "batchId": "4cc84896269fa73733c5fd162038c92ff4804c384ffd1a5038a8b5375dd29f4a",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-126.json",
+      "batchId": "a90902dd1011277a30f35a36e11f1a08910cc00b45b71a967680eccf8e19ba31",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-127.json",
+      "batchId": "0c18f31b18f2c6bf9eb53e99711e8c86b233c5368e6b8a8c7acec57424e596a9",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-128.json",
+      "batchId": "4622ae8b844a2c2170c34ec7c54c7e89ef688ece8e7d255164195ea60cf239d1",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-129.json",
+      "batchId": "7ea1087541a3aba5804af242492f1c702028d3d143470bdbad16d6837fcd272c",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-130.json",
+      "batchId": "0f8376cb77498a88923895ec2ef0f061fbf13d0a171c4399d1ec2e407c9bb18d",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-131.json",
+      "batchId": "fda18d311522c008f40857a913ad878265a103be8f7e348914b90fc73ee39a28",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-132.json",
+      "batchId": "bd794f8a6f71d8f11a0f2d60907851f0f0773240a073d62db02ac03670e0e501",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-133.json",
+      "batchId": "8545f135b1cfa82d9bded1b30a51da1d68728f34509aa523cf74838c5882ac08",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-134.json",
+      "batchId": "db90e0fea453ee3ecccf5ff61b81db158375c68f8a42d4e53801536c9d8200c3",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-135.json",
+      "batchId": "6de5bca03c58fe69fc669016c98a5350260ebd499d9d1fdf0751c0b4b01ed35d",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-136.json",
+      "batchId": "ac070992a4f1b716582c36b92afd22a97c8deb8754427936e2b7cc5846c58897",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-137.json",
+      "batchId": "db9220a17b441758e0c61484d922b76a5a951f96dcf640579d6bafaa6aefe4e4",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-138.json",
+      "batchId": "50a16356c37a87da023e3abf457ed4601c2026011cba05058b2a18761093c2cf",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-139.json",
+      "batchId": "9997a5d985217a4083b94aeaea3db1e02433a7ed828fd4e31d1d84c40d1cd91a",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-140.json",
+      "batchId": "276ebf73b766670f8cd705970485f9a91a355caa7339345a2a106e08d10fa980",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-141.json",
+      "batchId": "3a464ab6495e1ad75b7494f4da04d3546abf7873ef7c5879241a60eecf694401",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-142.json",
+      "batchId": "9ea7c784c4f5f0c385285e3f479ea0c43494c87af9495cef7cdb257d61aa956f",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-143.json",
+      "batchId": "c80f9333a09bab431fc9818255770d5bf56ef160520ab35a8345f870cbabf941",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-144.json",
+      "batchId": "5077630a110bb7483908c44ce778370b8690efc3c8b173540293fb4b681fb3bd",
+      "groups": 35,
+      "occurrences": 35
+    },
+    {
+      "file": "batch-145.json",
+      "batchId": "c33ae38ded0ebea3867c395e485fa21209b08fbb9721ef5316efc3330003a49b",
+      "groups": 7,
+      "occurrences": 7
+    }
+  ],
+  "manifestId": "c0f955bf8edb533fcbc5470cfe6a71459b14fa6bbfd8204234978feb77950bb9"
+}
