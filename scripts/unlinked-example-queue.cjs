@@ -130,7 +130,7 @@ function validate(batch,result,c=collect(),p=plan(c)){
     assert.ok(ts.length&&ts[0].units[0].start===q.from&&ts.at(-1).units.at(-1).end===q.to,'range must align with original token boundaries');
     assert.ok(Array.isArray(q.pieces)&&q.pieces.length>0&&q.pieces.length<=20);q.pieces.forEach(x=>str(x,40));
     assert.equal(q.pieces.join(''),o.e.ja.slice(q.from,q.to),'source text changed');
-    assert.notDeepEqual(q.pieces,ts.map(t=>t.surface),'no boundary change');
+    assert.notDeepEqual(q.pieces,Array.from(ts,t=>t.surface),'no boundary change');
     const cuts=new Set(ts.flatMap(t=>t.units.map(u=>u.end)));let end=q.from;for(const piece of q.pieces){end+=piece.length;assert.ok(cuts.has(end),'cannot split original ruby unit');}
    }else if(q.type==='context'){
     exactKeys(q,['type','ref','base','reading','gloss','note']);reference(q.ref,group,c);jp(q.base);reading(q.reading);ko(q.gloss);ko(q.note);
