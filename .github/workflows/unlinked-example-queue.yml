@@ -1,0 +1,47 @@
+name: Urara unlinked example audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/unlinked-example-queue.cjs'
+      - 'tests/unlinked-example-queue.test.cjs'
+      - 'data/unlinked-queue/**'
+      - 'data/unlinked-results/**'
+      - '.github/workflows/unlinked-example-queue.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/unlinked-example-queue.test.cjs
+      - name: Generate deterministic queue
+        run: node scripts/unlinked-example-queue.cjs export "$RUNNER_TEMP/unlinked-queue"
+      - name: Verify committed queue and review proposals
+        shell: bash
+        run: |
+          if [ -f data/unlinked-queue/manifest.json ]; then
+            diff -r "$RUNNER_TEMP/unlinked-queue" data/unlinked-queue
+            node scripts/unlinked-example-queue.cjs status data/unlinked-queue data/unlinked-results
+          fi
+      - name: Export queue archive for review branch
+        if: ${{ hashFiles('data/unlinked-queue/manifest.json') == '' }}
+        shell: bash
+        run: |
+          tar -C "$RUNNER_TEMP/unlinked-queue" -czf "$RUNNER_TEMP/urara-queue.tgz" .
+          node - "$RUNNER_TEMP/urara-queue.tgz" <<'NODE'
+          const fs=require('node:fs'),crypto=require('node:crypto'),buf=fs.readFileSync(process.argv[2]),b64=buf.toString('base64');
+          console.log('QUEUE_SHA256 '+crypto.createHash('sha256').update(buf).digest('hex'));
+          for(let i=0;i<b64.length;i+=8000)console.log('QUEUE_CHUNK '+String(i/8000).padStart(5,'0')+' '+b64.slice(i,i+8000));
+          console.log('QUEUE_CHUNKS '+Math.ceil(b64.length/8000));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unlinked-example-queue
+          path: ${{ runner.temp }}/unlinked-queue/
+          retention-days: 30

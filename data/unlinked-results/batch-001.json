@@ -1,0 +1,760 @@
+{
+  "schema": 1,
+  "batchId": "bd05dbb2dbff94c8e64acb4424b1d2414db7dce95b99ff9fcf49a0e205a9c76e",
+  "decisions": [
+    {
+      "groupId": "8db8512635421c80b07365c2",
+      "status": "propose",
+      "reason": "두 문장 모두 추억이나 공상에 잠긴다는 뜻의 耽る 활용이다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 90764,
+            "key": "n058p0",
+            "start": 11
+          },
+          "from": 11,
+          "to": 15,
+          "pieces": [
+            "ふけった"
+          ],
+          "reason": "촉음 연용형과 과거 조각을 이어 과거형을 회복한다."
+        },
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 114565,
+            "key": "1gsnff6",
+            "start": 8
+          },
+          "from": 8,
+          "to": 14,
+          "pieces": [
+            "ふけって",
+            "いる"
+          ],
+          "reason": "촉음 연용형과 연결형을 묶고 보조 동사는 분리한다."
+        },
+        {
+          "type": "lexicon",
+          "base": "耽る",
+          "reading": "ふける",
+          "pos": "v5r",
+          "gloss": "빠지다, 몰두하다, 잠기다",
+          "evidence": [
+            {
+              "id": 90764,
+              "key": "n058p0",
+              "start": 11
+            },
+            {
+              "id": 114565,
+              "key": "1gsnff6",
+              "start": 8
+            }
+          ],
+          "note": "추억과 공상을 대상으로 하며 늙는다는 老ける와 다르다.",
+          "aliases": [
+            "ふける"
+          ]
+        }
+      ]
+    },
+    {
+      "groupId": "682e89d6fbd1dd15c547ce29",
+      "status": "propose",
+      "reason": "음악의 박자 구획을 세며 한자 소설과는 동음이다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 185153,
+            "key": "d4pbfg",
+            "start": 6
+          },
+          "base": "小節",
+          "reading": "しょうせつ",
+          "gloss": "(음악의) 마디",
+          "note": "앞의 숫자는 블루스의 마디 수를 나타낸다."
+        }
+      ]
+    },
+    {
+      "groupId": "0adc423aff31bffd761f801a",
+      "status": "propose",
+      "reason": "앞·이전·수량 뒤의 경과 시점을 나타내는 기존 어휘가 있으나 기록된 독음이 식별자 모양이다. 수량 결합 등도 있어 표제 추가 대신 독음을 확인한다.",
+      "proposals": [
+        {
+          "type": "reading",
+          "ref": {
+            "id": 75492,
+            "key": "14kqvvm",
+            "start": 2
+          },
+          "reason": "숫자 식별자 형태는 읽기가 아니다. 이 위치는 문맥상 まえ로 읽으며 기존 후보와 대조가 필요하다."
+        },
+        {
+          "type": "reading",
+          "ref": {
+            "id": 76513,
+            "key": "1p8sx0r",
+            "start": 22
+          },
+          "reason": "숫자 식별자 형태는 읽기가 아니다. 이 위치는 문맥상 まえ로 읽으며 기존 후보와 대조가 필요하다."
+        },
+        {
+          "type": "reading",
+          "ref": {
+            "id": 78931,
+            "key": "1sgtrwr",
+            "start": 3
+          },
+          "reason": "숫자 식별자 형태는 읽기가 아니다. 이 위치는 문맥상 まえ로 읽으며 기존 후보와 대조가 필요하다."
+        }
+      ]
+    },
+    {
+      "groupId": "be83d6f01e46c201113a18e3",
+      "status": "hold",
+      "reason": "대부분 수동 활용의 조각이지만 いれもの와 구어 가능형 止めれない·寝れない도 같은 그룹이다. 조각에 단일 의미를 붙이지 않고 위치별 활용·경계를 보류한다."
+    },
+    {
+      "groupId": "1ef0821615d3f80bb15fe805",
+      "status": "hold",
+      "reason": "来られなかった의 가능, 罰せられた의 수동, 点検させられた의 사역수동 및 구어 축약이 섞여 있다. 원형별 결합 검토 전에는 단일 처리하지 않는다."
+    },
+    {
+      "groupId": "22209c38e9d3a8a3a470b966",
+      "status": "hold",
+      "reason": "의지·정중 권유·추량에 붙는 조각과 むこう·うがい 내부 조각이 섞여 있어 일괄 해석하지 않는다."
+    },
+    {
+      "groupId": "a81f1a576585ad3a9b53fa21",
+      "status": "hold",
+      "reason": "없음을 나타내는 なかった와 동사 뒤 부정 활용이 섞여 있다. 후속 た·たら 등의 범위를 위치별로 확인하기 전에는 독립 어휘를 추가하지 않는다."
+    },
+    {
+      "groupId": "88e14f61f98ee1bba1b4f9bf",
+      "status": "hold",
+      "reason": "전달하게 하는 사역과 せざるを得ない·せねば의 する 형태가 함께 들어 있어 개별 경계만 따로 판단해야 한다."
+    },
+    {
+      "groupId": "27a79c8078fe36185fce7732",
+      "status": "propose",
+      "reason": "모든 출현에서 배우자 아내를 뜻하는 기존 妻이나 독음 자리에 숫자 식별자가 나온다.",
+      "proposals": [
+        {
+          "type": "reading",
+          "ref": {
+            "id": 101583,
+            "key": "1gq4lki",
+            "start": 12
+          },
+          "reason": "부부 관계에서 妻는 つま로 읽는다. 기록된 숫자 식별자형 독음을 확인해야 한다."
+        },
+        {
+          "type": "reading",
+          "ref": {
+            "id": 102473,
+            "key": "1hp4rgr",
+            "start": 5
+          },
+          "reason": "부부 관계에서 妻는 つま로 읽는다. 기록된 숫자 식별자형 독음을 확인해야 한다."
+        },
+        {
+          "type": "reading",
+          "ref": {
+            "id": 106888,
+            "key": "1k87eyd",
+            "start": 2
+          },
+          "reason": "부부 관계에서 妻는 つま로 읽는다. 기록된 숫자 식별자형 독음을 확인해야 한다."
+        }
+      ]
+    },
+    {
+      "groupId": "15830946ae61d8e97efa1961",
+      "status": "skip",
+      "reason": "숫자와 개수를 세는 접미 요소의 투명한 결합이며 별도의 어휘 뜻은 필요 없다."
+    },
+    {
+      "groupId": "3662f193c1da54090b4b6fd6",
+      "status": "propose",
+      "reason": "귀금속 독립어와 장학금·보조금 같은 합성어 조각을 나누었다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 92123,
+            "key": "1d6yy19",
+            "start": 7
+          },
+          "base": "金",
+          "reading": "きん",
+          "gloss": "금, 황금",
+          "note": "스푼의 재료를 나타내며 돈이라는 뜻의 かね가 아니다."
+        },
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 147105,
+            "key": "ok43s4",
+            "start": 2
+          },
+          "from": 0,
+          "to": 3,
+          "pieces": [
+            "奨学金"
+          ],
+          "reason": "장학금이라는 명사 전체가 대상이다."
+        },
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 148320,
+            "key": "n3fati",
+            "start": 6
+          },
+          "from": 4,
+          "to": 7,
+          "pieces": [
+            "補助金"
+          ],
+          "reason": "교부되는 보조금이라는 명사 전체가 대상이다."
+        }
+      ]
+    },
+    {
+      "groupId": "e253a60317d8701fbd9506e8",
+      "status": "propose",
+      "reason": "의문이나 망설임을 완곡하게 나타내는 종조사다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 75572,
+            "key": "2q57w6",
+            "start": 20
+          },
+          "base": "かしら",
+          "reading": "かしら",
+          "gloss": "~일까, ~해야 할까",
+          "note": "스스로 상황을 어떻게 받아들일지 묻는다."
+        },
+        {
+          "type": "context",
+          "ref": {
+            "id": 76824,
+            "key": "ve4jfb",
+            "start": 15
+          },
+          "base": "かしら",
+          "reading": "かしら",
+          "gloss": "~해도 될까요",
+          "note": "질문을 완곡하게 하는 문장 끝 표현이다."
+        }
+      ]
+    },
+    {
+      "groupId": "330b972e87ae03dc914e8ae3",
+      "status": "propose",
+      "reason": "사물을 가리키는 それ에 복수를 나타내는 ら가 붙은 경계가 정상이다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 141556,
+            "key": "1c2fp75",
+            "start": 8
+          },
+          "base": "それら",
+          "reading": "それら",
+          "gloss": "그것들, 그 여러 개",
+          "note": "뒤에 の가 붙고 앞서 언급된 여러 단어를 가리킨다."
+        }
+      ]
+    },
+    {
+      "groupId": "cd51835a7ea02372ee7a5120",
+      "status": "skip",
+      "reason": "사람 이름 케이트의 음역으로, 독립 어휘 뜻이 필요하지 않다."
+    },
+    {
+      "groupId": "e49baf13f62c5fc4fd41bbb5",
+      "status": "skip",
+      "reason": "문장의 인물 제인을 가리키는 음역이며 일반 어휘 의미가 없다."
+    },
+    {
+      "groupId": "09d4129ea9b628d6d70c5718",
+      "status": "skip",
+      "reason": "씨나 님에 해당하는 호칭과 쓰이는 성씨 스미스이며 일반 뜻을 붙일 대상이 아니다."
+    },
+    {
+      "groupId": "bd05c9e6784b8c23f5c07a14",
+      "status": "propose",
+      "reason": "독음과 앞뒤 경계가 일정한 일반 직업 명사이고 기존 연결 후보가 없다.",
+      "proposals": [
+        {
+          "type": "lexicon",
+          "base": "弁護士",
+          "reading": "べんごし",
+          "pos": "n",
+          "gloss": "변호사",
+          "evidence": [
+            {
+              "id": 83267,
+              "key": "1efrzls",
+              "start": 0
+            },
+            {
+              "id": 83275,
+              "key": "1hfg9ib",
+              "start": 0
+            },
+            {
+              "id": 83276,
+              "key": "1k72zaf",
+              "start": 0
+            }
+          ],
+          "note": "사건에서 증거를 제출하거나 의뢰를 받는 직업이다."
+        }
+      ]
+    },
+    {
+      "groupId": "4cdf0625c98af02979e309ab",
+      "status": "propose",
+      "reason": "긍정문에서 정도가 높고 부정문에서 쉽게 되지 않는 뜻을 나눈다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 75642,
+            "key": "1dvk0qn",
+            "start": 2
+          },
+          "base": "なかなか",
+          "reading": "なかなか",
+          "gloss": "꽤, 상당히",
+          "note": "지리를 잘 안다는 긍정적인 정도를 강조한다."
+        },
+        {
+          "type": "context",
+          "ref": {
+            "id": 101641,
+            "key": "1wfjs8q",
+            "start": 5
+          },
+          "base": "なかなか",
+          "reading": "なかなか",
+          "gloss": "좀처럼, 쉽게는",
+          "note": "뒤의 부정형과 함께 쉽게 친해지지 않는다는 뜻이다."
+        }
+      ]
+    },
+    {
+      "groupId": "c923c11beeca70e1213e7924",
+      "status": "propose",
+      "reason": "정상으로 묶인 격 표현에 분야 또는 상황을 나타내는 뜻이 필요하다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 93694,
+            "key": "c1i8u4",
+            "start": 10
+          },
+          "base": "において",
+          "reading": "において",
+          "gloss": "~에서, ~에 있어서",
+          "note": "수학이라는 비교의 분야를 나타낸다."
+        },
+        {
+          "type": "context",
+          "ref": {
+            "id": 139892,
+            "key": "nlbts8",
+            "start": 2
+          },
+          "base": "において",
+          "reading": "において",
+          "gloss": "~할 때, ~하는 상황에서",
+          "note": "측정 과정에서 정확함이 필요하다는 범위를 지정한다."
+        }
+      ]
+    },
+    {
+      "groupId": "691bceceeb8e229cc960c9e2",
+      "status": "propose",
+      "reason": "비교 기준보다 차이가 상당히 크다는 부사적 용례다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 74594,
+            "key": "1virmza",
+            "start": 17
+          },
+          "base": "遥か",
+          "reading": "はるか",
+          "gloss": "훨씬, 월등히",
+          "note": "청각이 비교 기준보다 훨씬 뛰어나다는 정도를 나타낸다."
+        }
+      ]
+    },
+    {
+      "groupId": "15d1949d1c1e5c971b3cd1f7",
+      "status": "propose",
+      "reason": "호칭 조각이 아니라 아기를 가리키는 독립 명사다.",
+      "proposals": [
+        {
+          "type": "lexicon",
+          "base": "赤ちゃん",
+          "reading": "あかちゃん",
+          "pos": "n",
+          "gloss": "아기, 갓난아기",
+          "evidence": [
+            {
+              "id": 142232,
+              "key": "ezi7qs",
+              "start": 0
+            },
+            {
+              "id": 142237,
+              "key": "95negd",
+              "start": 0
+            },
+            {
+              "id": 142258,
+              "key": "1ylaxod",
+              "start": 0
+            }
+          ],
+          "note": "예문의 아이를 애정 어린 일반 호칭으로 부른다."
+        }
+      ]
+    },
+    {
+      "groupId": "30b183a30f78cc4d063e6332",
+      "status": "propose",
+      "reason": "검증된 소문 문맥에 한해 한자 噂의 가나 표기를 확인한다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 95162,
+            "key": "fdh0fn",
+            "start": 15
+          },
+          "base": "噂",
+          "reading": "うわさ",
+          "gloss": "소문",
+          "note": "프랑스에 간다는 확인되지 않은 이야기를 가리킨다."
+        }
+      ]
+    },
+    {
+      "groupId": "62cf329d91f3546b5a6d2029",
+      "status": "propose",
+      "reason": "보통 의문, 명령 투의 종결, 동사 かいた의 조각이 섞여 있으므로 온전한 의문 용례에만 문맥 뜻을 제안한다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 75922,
+            "key": "1fbyxo2",
+            "start": 7
+          },
+          "base": "かい",
+          "reading": "かい",
+          "gloss": "~니?, ~냐?",
+          "note": "친근한 말투의 예·아니오 질문을 만드는 종조사다."
+        }
+      ]
+    },
+    {
+      "groupId": "9ef5f869e1a935cae95a0003",
+      "status": "skip",
+      "reason": "모든 출현이 짐이라는 인물 이름이며 운동 시설 ジム 뜻을 붙이지 않는다."
+    },
+    {
+      "groupId": "b7b8661453a6c0fd182442fa",
+      "status": "propose",
+      "reason": "확인·심사와 완료 표시를 하는 용례를 나눈다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 75885,
+            "key": "r4befc",
+            "start": 17
+          },
+          "base": "チェック",
+          "reading": "チェック",
+          "gloss": "확인, 점검",
+          "note": "단어가 늘어나므로 자주 확인해 달라는 뜻이다."
+        },
+        {
+          "type": "context",
+          "ref": {
+            "id": 156620,
+            "key": "1mf9o2l",
+            "start": 19
+          },
+          "base": "チェック",
+          "reading": "チェック",
+          "gloss": "체크 표시를 함",
+          "note": "완료 항목을 목록에 표시하는 용례다."
+        }
+      ]
+    },
+    {
+      "groupId": "3f0ddc9506320520b41e4a55",
+      "status": "skip",
+      "reason": "프랑스 도시 파리의 지명으로 일반 어휘 뜻을 추가할 필요가 없다."
+    },
+    {
+      "groupId": "1f89902482da25a5343a3927",
+      "status": "propose",
+      "reason": "숫자 뒤 조사까지 붙은 조각이 아니라 기간을 나타내는 결합 단위다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 109997,
+            "key": "1dmvx34",
+            "start": 2
+          },
+          "base": "一週間",
+          "reading": "いっしゅうかん",
+          "gloss": "일주일 동안",
+          "note": "외출을 금지한 기간이다."
+        }
+      ]
+    },
+    {
+      "groupId": "e751de54ee54795e81bb0c51",
+      "status": "propose",
+      "reason": "뒤에 부정이 오는 재발 금지·부정 부사의 용례가 분명하다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 101521,
+            "key": "yn3wqi",
+            "start": 2
+          },
+          "base": "二度と",
+          "reading": "にどと",
+          "gloss": "다시는, 두 번 다시",
+          "note": "뒤의 늦지 않겠다는 부정을 강화한다."
+        }
+      ]
+    },
+    {
+      "groupId": "313f21f808d97db812b7afc1",
+      "status": "propose",
+      "reason": "대표 예문에서는 독립 品의 しな가 아니라 합성어의 ひん 접미 요소다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 143099,
+            "key": "xkmadu",
+            "start": 5
+          },
+          "from": 3,
+          "to": 6,
+          "pieces": [
+            "国産品"
+          ],
+          "reason": "국산품이라는 명사 전체를 결합한다."
+        },
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 168354,
+            "key": "1gbo899",
+            "start": 7
+          },
+          "from": 5,
+          "to": 8,
+          "pieces": [
+            "輸入品"
+          ],
+          "reason": "수입품이라는 명사 전체를 결합한다."
+        },
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 172948,
+            "key": "ryb11k",
+            "start": 2
+          },
+          "from": 0,
+          "to": 3,
+          "pieces": [
+            "骨董品"
+          ],
+          "reason": "골동품이라는 명사 전체를 결합한다."
+        }
+      ]
+    },
+    {
+      "groupId": "7a292632af3892e82b89d427",
+      "status": "propose",
+      "reason": "비유나 바꿔 말하기를 도입하는 부사로 경계가 정상이다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 93195,
+            "key": "4b3pay",
+            "start": 3
+          },
+          "base": "言わば",
+          "reading": "いわば",
+          "gloss": "말하자면, 이를테면",
+          "note": "사람을 걸어 다니는 스피커에 비유하는 표현이다."
+        }
+      ]
+    },
+    {
+      "groupId": "35e646f7604569f6f30376d2",
+      "status": "propose",
+      "reason": "가나 きのう는 날짜를 나타내며 기존 昨日の 표기 변이다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 225950,
+            "key": "evemhk",
+            "start": 0
+          },
+          "base": "昨日",
+          "reading": "きのう",
+          "gloss": "어제",
+          "note": "시험에 관한 말을 한 날짜를 나타내고 今日와 대비된다."
+        }
+      ]
+    },
+    {
+      "groupId": "e83ec858cf03b868fadb188b",
+      "status": "propose",
+      "reason": "일상적인 사과 표현을 감탄사로 쓰는 자리다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 137945,
+            "key": "1fou5wb",
+            "start": 4
+          },
+          "base": "御免",
+          "reading": "ごめん",
+          "gloss": "미안해",
+          "note": "상대를 기다리게 한 데 대한 친근한 사과다."
+        }
+      ]
+    },
+    {
+      "groupId": "2cc888f4efbdd54e96ad4e8b",
+      "status": "propose",
+      "reason": "수량 접미사와 おつ·こつ·つわもの의 조각이 섞여 있어 한 뜻을 등록할 수 없다. 확인된 위치만 수정 제안한다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 74127,
+            "key": "n7kyoh",
+            "start": 1
+          },
+          "from": 0,
+          "to": 2,
+          "pieces": [
+            "4つ"
+          ],
+          "reason": "숫자와 단위가 네 개라는 한 수량 표현이다."
+        },
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 75758,
+            "key": "wu1dri",
+            "start": 15
+          },
+          "from": 13,
+          "to": 16,
+          "pieces": [
+            "は",
+            "おつ"
+          ],
+          "reason": "주제 조사와 운치 있다는 뜻의 おつ를 분리한다."
+        }
+      ]
+    },
+    {
+      "groupId": "dd6bc857c5d4944d11b68fe4",
+      "status": "propose",
+      "reason": "감탄부사와 何と言おうと의 인용 조사 결합이 섞인다. 확실한 감탄 용례만 표시한다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 198806,
+            "key": "x46j2d",
+            "start": 0
+          },
+          "base": "何と",
+          "reading": "なんと",
+          "gloss": "얼마나, 어쩌면 이렇게",
+          "note": "일출의 아름다움을 감탄하는 말이다."
+        },
+        {
+          "type": "context",
+          "ref": {
+            "id": 198845,
+            "key": "2jnu8e",
+            "start": 0
+          },
+          "base": "何と",
+          "reading": "なんと",
+          "gloss": "놀랍게도, 뜻밖에도",
+          "note": "검의 사은품이었다는 뜻밖의 사실을 강조한다."
+        }
+      ]
+    },
+    {
+      "groupId": "60c32f97ad92679d0e94e9cd",
+      "status": "propose",
+      "reason": "격 표현이 정상으로 묶여 있으나 수단과 원인을 분리해 풀이한다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 74168,
+            "key": "1w7qhuu",
+            "start": 21
+          },
+          "base": "により",
+          "reading": "により",
+          "gloss": "~을 통해, ~에 의해",
+          "note": "공개에 이용된 배급 경로를 나타낸다."
+        },
+        {
+          "type": "context",
+          "ref": {
+            "id": 75257,
+            "key": "187tl8q",
+            "start": 7
+          },
+          "base": "により",
+          "reading": "により",
+          "gloss": "~로 인해, ~을 통해",
+          "note": "고압수 분사가 막힘을 없애는 수단 또는 직접 원인이다."
+        }
+      ]
+    }
+  ]
+}
