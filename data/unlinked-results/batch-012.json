@@ -1,0 +1,737 @@
+{
+  "schema": 1,
+  "batchId": "06a2fc3d490017ec07e0b18dffebe0e78ca9a4733ed408458cf2514f2cf52d3c",
+  "decisions": [
+    {
+      "groupId": "3bd252a2a71c3822975b4b0b",
+      "status": "propose",
+      "reason": "말을 할 수 있는지 설명하는 언어다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 225344,
+            "key": "ebjiph",
+            "start": 4
+          },
+          "base": "中国語",
+          "reading": "ちゅうごくご",
+          "gloss": "중국어",
+          "note": "말을 할 수 있는지 설명하는 언어다."
+        }
+      ]
+    },
+    {
+      "groupId": "9e5df6e2b9d57964b45ff436",
+      "status": "propose",
+      "reason": "탑승해 일하는 승무원이라는 사람 명사를 복원한다. 객실 승무원이라는 직업 명칭을 묶는다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 141117,
+            "key": "7u43j5",
+            "start": 2
+          },
+          "from": 2,
+          "to": 5,
+          "pieces": [
+            "乗務員"
+          ],
+          "reason": "탑승해 일하는 승무원이라는 사람 명사를 복원한다."
+        },
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 211461,
+            "key": "rv2j3m",
+            "start": 4
+          },
+          "from": 2,
+          "to": 7,
+          "pieces": [
+            "客室乗務員"
+          ],
+          "reason": "객실 승무원이라는 직업 명칭을 묶는다."
+        }
+      ]
+    },
+    {
+      "groupId": "5fab73d271e5f5584eebe6cc",
+      "status": "skip",
+      "reason": "교토라는 지명이며 일반 풀이가 필요하지 않다."
+    },
+    {
+      "groupId": "94a577a233c22edc64c1d7a4",
+      "status": "propose",
+      "reason": "지하실을 개조해 일을 하는 데 쓴다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 127020,
+            "key": "s65dxq",
+            "start": 4
+          },
+          "base": "仕事場",
+          "reading": "しごとば",
+          "gloss": "일터, 작업 공간",
+          "note": "지하실을 개조해 일을 하는 데 쓴다."
+        }
+      ]
+    },
+    {
+      "groupId": "9f80eb2d5c1e494ab09ac615",
+      "status": "propose",
+      "reason": "얼마 지나지 않아 사이가 좋아졌다는 말이다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 166318,
+            "key": "1esdb3p",
+            "start": 8
+          },
+          "base": "仲良い",
+          "reading": "なかよい",
+          "gloss": "사이가 좋다, 친해지다",
+          "note": "얼마 지나지 않아 사이가 좋아졌다는 말이다."
+        }
+      ]
+    },
+    {
+      "groupId": "0944a07a24ba679e7d939ccb",
+      "status": "propose",
+      "reason": "캠핑을 간 쉬는 날이다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 165931,
+            "key": "mkvdqa",
+            "start": 4
+          },
+          "base": "休日",
+          "reading": "きゅうじつ",
+          "gloss": "휴일, 쉬는 날",
+          "note": "캠핑을 간 쉬는 날이다."
+        }
+      ]
+    },
+    {
+      "groupId": "f0d96952faca8465f37f49c3",
+      "status": "propose",
+      "reason": "저울로 잰 몸의 무게다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 78760,
+            "key": "e3j62d",
+            "start": 5
+          },
+          "base": "体重",
+          "reading": "たいじゅう",
+          "gloss": "체중, 몸무게",
+          "note": "저울로 잰 몸의 무게다."
+        }
+      ]
+    },
+    {
+      "groupId": "4ce36fe1d829f660e8a536a1",
+      "status": "propose",
+      "reason": "약국이 언제 닫는지 시각을 묻는다. いつ로 읽는 경우와 구별한다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 79467,
+            "key": "jyuxa",
+            "start": 3
+          },
+          "base": "何時",
+          "reading": "なんじ",
+          "gloss": "몇 시",
+          "note": "약국이 언제 닫는지 시각을 묻는다. いつ로 읽는 경우와 구별한다."
+        }
+      ]
+    },
+    {
+      "groupId": "d8ad8046650e0c47dc9bd4b2",
+      "status": "propose",
+      "reason": "컴퓨터를 다루는 방법을 말한다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 198030,
+            "key": "sbputh",
+            "start": 5
+          },
+          "base": "使い方",
+          "reading": "つかいかた",
+          "gloss": "사용법, 쓰는 방법",
+          "note": "컴퓨터를 다루는 방법을 말한다."
+        }
+      ]
+    },
+    {
+      "groupId": "30d96216c7c09a156a830a83",
+      "status": "propose",
+      "reason": "남성이 흔히 쓰는 僕의 복수형이다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 81705,
+            "key": "jzp5hg",
+            "start": 0
+          },
+          "base": "僕ら",
+          "reading": "ぼくら",
+          "gloss": "우리, 우리들",
+          "note": "남성이 흔히 쓰는 僕의 복수형이다."
+        }
+      ]
+    },
+    {
+      "groupId": "92a346b12c0b495bd1748720",
+      "status": "propose",
+      "reason": "형 또는 오빠를 높여 말하는 호칭이며 앞의 お를 접두 조각으로 고립시키지 않는다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 161718,
+            "key": "16jfwnq",
+            "start": 7
+          },
+          "from": 6,
+          "to": 10,
+          "pieces": [
+            "お兄さん"
+          ],
+          "reason": "형 또는 오빠를 높여 말하는 호칭이며 앞의 お를 접두 조각으로 고립시키지 않는다."
+        }
+      ]
+    },
+    {
+      "groupId": "6103bfc211a2aceaff89b21e",
+      "status": "propose",
+      "reason": "화재로 집들이 완전히 탔다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 225970,
+            "key": "p14s9w",
+            "start": 12
+          },
+          "base": "全焼",
+          "reading": "ぜんしょう",
+          "gloss": "전소, 전부 불탐",
+          "note": "화재로 집들이 완전히 탔다."
+        }
+      ]
+    },
+    {
+      "groupId": "71c6fba4046b756c2c3b91e7",
+      "status": "propose",
+      "reason": "마찰을 줄이는 물질이라는 합성어를 복원한다. 접착에 쓰는 물질이라는 합성어를 복원한다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 170170,
+            "key": "2q5733",
+            "start": 11
+          },
+          "from": 9,
+          "to": 12,
+          "pieces": [
+            "潤滑剤"
+          ],
+          "reason": "마찰을 줄이는 물질이라는 합성어를 복원한다."
+        },
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 219203,
+            "key": "12vs3q5",
+            "start": 8
+          },
+          "from": 6,
+          "to": 9,
+          "pieces": [
+            "接着剤"
+          ],
+          "reason": "접착에 쓰는 물질이라는 합성어를 복원한다."
+        }
+      ]
+    },
+    {
+      "groupId": "1a2f90a0b5feb0f3b64a4be5",
+      "status": "propose",
+      "reason": "회의에서 표결에 부친 제안이다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 207449,
+            "key": "zur7mh",
+            "start": 5
+          },
+          "base": "動議",
+          "reading": "どうぎ",
+          "gloss": "동의, 회의의 정식 제안",
+          "note": "회의에서 표결에 부친 제안이다."
+        }
+      ]
+    },
+    {
+      "groupId": "7a61d676c1a440bb464202b9",
+      "status": "propose",
+      "reason": "근거 없이 자기 마음대로 상상하지 말라는 말이다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 147179,
+            "key": "1ovh3ry",
+            "start": 0
+          },
+          "base": "勝手",
+          "reading": "かって",
+          "gloss": "제멋대로, 함부로",
+          "note": "근거 없이 자기 마음대로 상상하지 말라는 말이다."
+        }
+      ]
+    },
+    {
+      "groupId": "633d0971ab1710b5e075ce96",
+      "status": "propose",
+      "reason": "은행 고객이 몰려 예금을 인출하는 상황이다. 벽에 표지를 부착했다는 과거형이며 금융 용례와 다르다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 83485,
+            "key": "4uzzc",
+            "start": 12
+          },
+          "base": "取り付け",
+          "reading": "とりつけ",
+          "gloss": "예금 인출 쇄도, 뱅크런",
+          "note": "은행 고객이 몰려 예금을 인출하는 상황이다."
+        },
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 97859,
+            "key": "1wwqjhl",
+            "start": 10
+          },
+          "from": 10,
+          "to": 15,
+          "pieces": [
+            "取り付けた"
+          ],
+          "reason": "벽에 표지를 부착했다는 과거형이며 금융 용례와 다르다."
+        }
+      ]
+    },
+    {
+      "groupId": "83504964a0d38057cf344da9",
+      "status": "propose",
+      "reason": "돈을 입금한 곳이다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 113215,
+            "key": "lsu9kq",
+            "start": 7
+          },
+          "base": "口座",
+          "reading": "こうざ",
+          "gloss": "계좌",
+          "note": "돈을 입금한 곳이다."
+        }
+      ]
+    },
+    {
+      "groupId": "e69d9755f4829564b5462929",
+      "status": "propose",
+      "reason": "펴지 못하는 신체 부위다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 189888,
+            "key": "az41jl",
+            "start": 0
+          },
+          "base": "右腕",
+          "reading": "みぎうで",
+          "gloss": "오른팔",
+          "note": "펴지 못하는 신체 부위다."
+        }
+      ]
+    },
+    {
+      "groupId": "b0430ddb8c590432389ee25f",
+      "status": "propose",
+      "reason": "물이 뿜어져 나왔다는 과거형이다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 143823,
+            "key": "9bitd9",
+            "start": 9
+          },
+          "from": 9,
+          "to": 14,
+          "pieces": [
+            "吹き出した"
+          ],
+          "reason": "물이 뿜어져 나왔다는 과거형이다."
+        }
+      ]
+    },
+    {
+      "groupId": "15681d81c665768c09cbe884",
+      "status": "propose",
+      "reason": "식물이 물기를 얻는 흙이다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 145987,
+            "key": "1nzqaie",
+            "start": 3
+          },
+          "base": "土壌",
+          "reading": "どじょう",
+          "gloss": "토양, 흙",
+          "note": "식물이 물기를 얻는 흙이다."
+        }
+      ]
+    },
+    {
+      "groupId": "9d99baa6f359bb1cdd39605d",
+      "status": "propose",
+      "reason": "가다랑어로 만든 식품 명사이며 뒤쪽의 짜다는 뜻과 다르다. 형용사의 어간과 정도 표현을 묶어 너무 짜다는 형태를 복원한다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 223902,
+            "key": "uvpgnt",
+            "start": 6
+          },
+          "base": "塩辛",
+          "reading": "しおから",
+          "gloss": "시오카라, 짭짤한 젓갈",
+          "note": "가다랑어로 만든 식품 명사이며 뒤쪽의 짜다는 뜻과 다르다."
+        },
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 223902,
+            "key": "uvpgnt",
+            "start": 9
+          },
+          "from": 9,
+          "to": 14,
+          "pieces": [
+            "塩辛すぎる"
+          ],
+          "reason": "형용사의 어간과 정도 표현을 묶어 너무 짜다는 형태를 복원한다."
+        }
+      ]
+    },
+    {
+      "groupId": "9f91929ee109eaaa9c3a2ab5",
+      "status": "propose",
+      "reason": "외무 담당 장관이라는 직책 이름을 통째로 묶는다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 140303,
+            "key": "ccqcmk",
+            "start": 7
+          },
+          "from": 7,
+          "to": 11,
+          "pieces": [
+            "外務大臣"
+          ],
+          "reason": "외무 담당 장관이라는 직책 이름을 통째로 묶는다."
+        }
+      ]
+    },
+    {
+      "groupId": "f91262432e4ef470b15ec96d",
+      "status": "propose",
+      "reason": "토요일 저녁을 집 밖에서 먹는다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 110385,
+            "key": "1mzo27p",
+            "start": 9
+          },
+          "base": "外食",
+          "reading": "がいしょく",
+          "gloss": "외식하다, 밖에서 식사하다",
+          "note": "토요일 저녁을 집 밖에서 먹는다."
+        }
+      ]
+    },
+    {
+      "groupId": "5dc8ac101c80ff2ff2db4712",
+      "status": "propose",
+      "reason": "多い의 어간과 すぎる를 이어 ‘너무 많다’를 한 단위로 처리한다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 80144,
+            "key": "1euwomy",
+            "start": 2
+          },
+          "from": 2,
+          "to": 6,
+          "pieces": [
+            "多すぎる"
+          ],
+          "reason": "多い의 어간과 すぎる를 이어 ‘너무 많다’를 한 단위로 처리한다."
+        }
+      ]
+    },
+    {
+      "groupId": "070f1d097e99c0fe4f004ca5",
+      "status": "propose",
+      "reason": "오락거리가 많은 큰 도시다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 137379,
+            "key": "1ctr40",
+            "start": 0
+          },
+          "base": "大都市",
+          "reading": "だいとし",
+          "gloss": "대도시",
+          "note": "오락거리가 많은 큰 도시다."
+        }
+      ]
+    },
+    {
+      "groupId": "f2f132b8bfffa8d68ed5123e",
+      "status": "propose",
+      "reason": "입력해야 할 문서의 양이 많음을 뜻한다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 137235,
+            "key": "1bali0w",
+            "start": 0
+          },
+          "base": "大量",
+          "reading": "たいりょう",
+          "gloss": "대량, 많은 양",
+          "note": "입력해야 할 문서의 양이 많음을 뜻한다."
+        }
+      ]
+    },
+    {
+      "groupId": "f226a39c52ecf2baf511b985",
+      "status": "skip",
+      "reason": "타로라는 사람의 이름만 가리킨다."
+    },
+    {
+      "groupId": "5e37ca02a0c33773d53659ad",
+      "status": "propose",
+      "reason": "언니나 누나를 높여 부르는 호칭 전체를 복원한다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 168930,
+            "key": "1x1ipqg",
+            "start": 1
+          },
+          "from": 0,
+          "to": 4,
+          "pieces": [
+            "お姉さん"
+          ],
+          "reason": "언니나 누나를 높여 부르는 호칭 전체를 복원한다."
+        }
+      ]
+    },
+    {
+      "groupId": "b6b4fba6a3c5e20693df1013",
+      "status": "propose",
+      "reason": "생존 여부를 말하는 가족 관계다. 다른 소설에 대응하는 자매편이라는 작품 관계 표현이다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 94757,
+            "key": "hcow2m",
+            "start": 6
+          },
+          "base": "姉妹",
+          "reading": "しまい",
+          "gloss": "자매",
+          "note": "생존 여부를 말하는 가족 관계다."
+        },
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 104138,
+            "key": "palt9x",
+            "start": 5
+          },
+          "from": 5,
+          "to": 8,
+          "pieces": [
+            "姉妹編"
+          ],
+          "reason": "다른 소설에 대응하는 자매편이라는 작품 관계 표현이다."
+        }
+      ]
+    },
+    {
+      "groupId": "e09e81447d7670889a9c09fd",
+      "status": "propose",
+      "reason": "간호사를 가리키던 옛 직명이다. 뜻을 婦 한 글자에 붙이지 않는다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 116991,
+            "key": "92s96t",
+            "start": 17
+          },
+          "from": 15,
+          "to": 18,
+          "pieces": [
+            "看護婦"
+          ],
+          "reason": "간호사를 가리키던 옛 직명이다. 뜻을 婦 한 글자에 붙이지 않는다."
+        }
+      ]
+    },
+    {
+      "groupId": "b1c9c023d42eb75a6a046e2a",
+      "status": "propose",
+      "reason": "옛 직명 명사 전체를 묶는다. 독립 婦의 풀이가 아니다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 90651,
+            "key": "17vvw4t",
+            "start": 5
+          },
+          "from": 3,
+          "to": 6,
+          "pieces": [
+            "看護婦"
+          ],
+          "reason": "옛 직명 명사 전체를 묶는다. 독립 婦의 풀이가 아니다."
+        }
+      ]
+    },
+    {
+      "groupId": "d86af06b501baec66213331d",
+      "status": "propose",
+      "reason": "시험 감독·면접을 하는 사람이라는 직책 복합어다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 210083,
+            "key": "1gyf622",
+            "start": 8
+          },
+          "from": 6,
+          "to": 9,
+          "pieces": [
+            "試験官"
+          ],
+          "reason": "시험 감독·면접을 하는 사람이라는 직책 복합어다."
+        }
+      ]
+    },
+    {
+      "groupId": "d9aec8d9f70f426acc71b9f2",
+      "status": "propose",
+      "reason": "사업가라는 사람 명사를 복원한다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 104720,
+            "key": "eb7mxx",
+            "start": 2
+          },
+          "from": 2,
+          "to": 5,
+          "pieces": [
+            "実業家"
+          ],
+          "reason": "사업가라는 사람 명사를 복원한다."
+        }
+      ]
+    },
+    {
+      "groupId": "e5dc28f6179b533c64d56c91",
+      "status": "propose",
+      "reason": "범죄 혐의를 받는 사람이라는 명사 전체를 묶는다.",
+      "proposals": [
+        {
+          "type": "boundary",
+          "ref": {
+            "id": 78897,
+            "key": "1fay7i9",
+            "start": 0
+          },
+          "from": 0,
+          "to": 3,
+          "pieces": [
+            "容疑者"
+          ],
+          "reason": "범죄 혐의를 받는 사람이라는 명사 전체를 묶는다."
+        }
+      ]
+    },
+    {
+      "groupId": "e4fa0f9d147544fab6165d50",
+      "status": "propose",
+      "reason": "숲속에서 따라 걷는 좁은 길이다.",
+      "proposals": [
+        {
+          "type": "context",
+          "ref": {
+            "id": 145078,
+            "key": "100io7o",
+            "start": 4
+          },
+          "base": "小道",
+          "reading": "こみち",
+          "gloss": "오솔길, 작은 길",
+          "note": "숲속에서 따라 걷는 좁은 길이다."
+        }
+      ]
+    }
+  ]
+}
